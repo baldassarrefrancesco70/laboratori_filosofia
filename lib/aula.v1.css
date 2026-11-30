@@ -140,9 +140,17 @@ body.aula-proiezione{background:#000;overflow:hidden;height:100vh;font-family:va
 .aula-qr-grande .codice{font-family:ui-monospace,Menlo,monospace;font-size:5vh;font-weight:700;letter-spacing:.3em;color:var(--rosso-scuro)}
 .aula-aiuto{left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 28px;font-size:16px;line-height:1.6}
 .aula-aiuto kbd{font-family:ui-monospace,Menlo,monospace;background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 6px}
-.aula-nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+.aula-nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;opacity:.35;transition:opacity .3s}
 .aula-nav:hover,.aula-nav:focus-within{opacity:1}
-.aula-nav button{font-size:22px;width:52px;height:44px;border-radius:8px;border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.aula-nav button{font-size:22px;width:52px;height:44px;border-radius:8px;border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.aula-nav button:active{background:rgba(0,0,0,.8)}
+/* LIM e schermi touch: frecce sempre visibili e grandi da toccare */
+@media (hover:none),(pointer:coarse){
+  .aula-nav{opacity:.9;bottom:14px;gap:28px}
+  .aula-nav button{font-size:40px;width:96px;height:72px;border-radius:14px}
+}
+body.aula-touch .aula-nav{opacity:.9;bottom:14px;gap:28px}
+body.aula-touch .aula-nav button{font-size:40px;width:96px;height:72px;border-radius:14px}
 
 /* ===================== DISPOSITIVO ===================== */
 body.aula-dispositivo{background:#F4F5F7;font-family:var(--sans);color:var(--testo);font-size:18px;-webkit-text-size-adjust:100%}
