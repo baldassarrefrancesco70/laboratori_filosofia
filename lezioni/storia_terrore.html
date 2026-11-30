@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Repubblica e il Terrore (1792-1799)</title>
+<meta name="portale:titolo" content="La Repubblica e il Terrore (1792-1799)">
+<meta name="portale:materia" content="storia">
+<meta name="portale:tipologia" content="lezione">
+<meta name="portale:descrizione" content="Lezione interattiva (Storia IV, Percorso 2, Fase 2): la Convenzione e il suffragio, il processo al re, il 1793 e le misure eccezionali, il Terrore e le sue due letture, la leva in massa, la schiavitù abolita, termidoro, il Direttorio e il 18 brumaio. Fonti minime, una carta e una tabella.">
+<meta name="portale:uso" content="lezione">
+<meta name="portale:classe" content="quarta">
+<link rel="stylesheet" href="../lib/aula.v1.css">
+<style>
+  /* stili comuni alle lezioni di storia sulla Rivoluzione e su Napoleone (slide ricomposte come testo e grafica) */
+  .st{font-size:30px;line-height:1.32;min-height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:30px}
+  .st>.occhiello{position:absolute;top:0;left:0;margin:0}
+  .att-consegna{padding-right:170px}
+  .st .occhiello{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--rosso-scuro);text-transform:uppercase;margin:0 0 14px}
+  .st .intro{font-size:32px;line-height:1.36;margin:0 0 22px;max-width:1440px}
+  .st .intro b{color:var(--rosso-scuro)}
+  .riga-fine{font-family:var(--serif);font-style:italic;font-size:33px;color:var(--rosso-scuro);margin-top:22px;line-height:1.3}
+  .riga-fine small{display:block;font-family:var(--sans);font-style:normal;font-size:24px;color:var(--testo);margin-top:8px;line-height:1.35}
+  .nota-piccola{font-size:20px;color:var(--tenue);margin-top:10px;line-height:1.35}
+  .credito{font-size:15px;color:var(--tenue);line-height:1.35}
+  .domanda-fine{font-family:var(--serif);font-size:50px;line-height:1.25;font-weight:700;margin:40px 0 30px}
+  .lettura .brano u{text-decoration-color:var(--rosso);text-decoration-thickness:2px}
+
+  /* blocchi e linee del tempo */
+  .gx{display:flex;align-items:stretch;gap:16px}
+  .gx>*{min-width:0}
+  .bx{background:var(--grigio);border-radius:14px;padding:16px 20px;line-height:1.25;flex:1;min-width:0}
+  .bx .k{font-size:21px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rosso-scuro);margin-bottom:8px}
+  .bx .s{font-size:27px;line-height:1.28}
+  .bx .s ul{margin:0;padding-left:24px}.bx .s li{margin:0 0 4px}
+  .bx.rs{background:var(--rosso-scuro);color:#fff}.bx.rs .k{color:#fff}
+  .bx.sc{background:#23262D;color:#fff}.bx.sc .k{color:#FFB3B5}
+  .bx.ch{background:#FBEDEE}.bx.gl{background:var(--giallo)}.bx.bi{background:#fff;border:2px solid var(--bordo)}
+  .bx.az{background:#E6EDF4}.bx.az .k{color:var(--blu)}
+  .bx.forte{background:#FBEDEE;box-shadow:0 0 0 4px rgba(196,0,0,.35)}
+  .tl{position:relative;display:grid;gap:16px}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;background:var(--bordo);border-radius:3px}
+  .tn{position:relative;padding-top:44px;display:flex;flex-direction:column}
+  .tn::before{content:"";position:absolute;left:50%;margin-left:-16px;top:5px;width:26px;height:26px;border-radius:50%;background:var(--rosso);border:3px solid #fff;box-shadow:0 0 0 3px var(--rosso)}
+  .tn.ult::before{background:var(--rosso-scuro);box-shadow:0 0 0 3px var(--rosso-scuro)}
+  .tn .dt{text-align:center;font-size:29px;font-weight:700;color:var(--rosso-scuro);line-height:1.1}
+  .tn .bx{margin-top:10px;flex:1}
+  .tn .bx .s{font-size:25px}
+
+  /* barre orizzontali */
+  .bh{display:grid;grid-template-columns:var(--eti,330px) 1fr var(--num,190px);gap:12px 16px;align-items:center;font-size:27px}
+  .bh .e{text-align:right;line-height:1.15}
+  .bh .b{height:42px;background:#F2F3F5;border-radius:6px;overflow:hidden}
+  .bh .b i{display:block;height:100%;border-radius:6px;min-width:4px}
+  .bh .n{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .bh .n small{display:block;font-weight:400;color:var(--tenue);font-size:.7em}
+
+  /* fonti brevi: articoli, citazioni */
+  .art{background:#FFFDF6;border:2px solid #E2D7B5;border-left:12px solid var(--rosso-scuro);border-radius:10px;padding:14px 22px 12px;font-family:var(--serif);font-size:29px;line-height:1.4}
+  .art .n{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rosso-scuro);display:block;margin-bottom:4px}
+  .art mark{background:#FDE7A8;padding:0 3px;border-radius:3px}
+  .cit{font-family:var(--serif);font-size:31px;line-height:1.38;font-style:italic;border-left:8px solid var(--rosso);padding:6px 0 6px 22px;margin:0}
+  .cit .fonte{display:block;font-family:var(--sans);font-style:normal;font-size:18px;color:var(--tenue);margin-top:10px;line-height:1.35}
+  .fonti-riga{font-family:var(--sans);font-size:17px;color:var(--tenue);margin-top:10px;line-height:1.35}
+
+  /* immagini e carte */
+  .fig{display:block;height:100%;width:auto;border:1px solid var(--bordo);border-radius:4px}
+  .riga-fig{display:flex;gap:34px;align-items:stretch}
+  .riga-fig figure{margin:0;display:flex;flex-direction:column;gap:8px}
+  .riga-fig figcaption{font-size:17px;color:var(--tenue);line-height:1.35;max-width:560px}
+  .tabella-dati.media{font-size:27px}
+  .tabella-dati.media th,.tabella-dati.media td{padding:9px 16px}
+</style>
+</head>
+<body>
+<noscript>Questa lezione richiede JavaScript.</noscript>
+<script src="../lib/vendor/qrcode.js"></script>
+<script src="../lib/aula.v1.js"></script>
+<script>
+(function () {
+  'use strict';
+  // ------------------------------------------------------------ strumenti di composizione (comuni alle lezioni Rivoluzione/Napoleone)
+  var MIO = '<span class="taglio taglio-mio" title="taglio per la lezione">[…]</span>';
+  var TRAD = '<span class="etichetta trad">traduzione di lavoro</span>';
+  var DB_URL = 'https://laboratorio-vico-default-rtdb.europe-west1.firebasedatabase.app';
+  function st(occhiello, h) { return '<div class="st">' + (occhiello ? '<div class="occhiello">' + occhiello + '</div>' : '') + h + '</div>'; }
+  function lettura(h) { return '<div class="lettura">' + h + '</div>'; }
+  function fa(f) { return f ? ' data-f="' + f + '"' : ''; }
+  // riquadro: cls (rs, sc, ch, gl, bi, az, forte), titoletto k, testo s, frammento f
+  function bx(cls, k, s, f, stile) {
+    return '<div class="bx ' + (cls || '') + '"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '>' + (k ? '<div class="k">' + k + '</div>' : '') +
+      (s ? '<div class="s">' + s + '</div>' : '') + '</div>';
+  }
+  function riga(celle, stile) { return '<div class="gx"' + (stile ? ' style="' + stile + '"' : '') + '>' + celle.join('') + '</div>'; }
+  // linea del tempo: nodi = [[data, testo, cls, frammento]]
+  function tempo(nodi) {
+    return '<div class="tl" style="grid-template-columns:repeat(' + nodi.length + ',1fr)">' + nodi.map(function (n) {
+      return '<div class="tn' + (n[2] === 'rs' ? ' ult' : '') + '"' + fa(n[3]) + '><div class="dt">' + n[0] + '</div>' + bx(n[2] === 'rs' ? 'ch' : (n[2] || ''), '', n[1]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function finale(testo, f, piccolo) { return '<p class="riga-fine"' + fa(f) + '>' + testo + (piccolo ? '<small>' + piccolo + '</small>' : '') + '</p>'; }
+  // barre orizzontali: righe = [[etichetta, valore, testo del numero, colore, frammento]]
+  function barreH(righe, max, eti, num) {
+    var h = '<div class="bh" style="' + (eti ? '--eti:' + eti + 'px;' : '') + (num ? '--num:' + num + 'px' : '') + '">';
+    righe.forEach(function (r) {
+      var f = fa(r[4]);
+      h += '<div class="e"' + f + '>' + r[0] + '</div><div class="b"' + f + '><i style="width:' + (r[1] / max * 100).toFixed(1) + '%;background:' + r[3] + '"></i></div><div class="n"' + f + '>' + r[2] + '</div>';
+    });
+    return h + '</div>';
+  }
+  function art(n, testo, f, stile) {
+    return '<div class="art"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '><span class="n">' + n + '</span>' + testo + '</div>';
+  }
+  function cit(testo, fonte, f, stile) {
+    return '<p class="cit"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '>«' + testo + '»<span class="fonte">' + fonte + '</span></p>';
+  }
+  function chiusura(righe) {
+    return '<div class="st"><p class="domanda-fine">Da dove viene il diritto<br>di governare uno Stato?<br>Chi ne fa parte?</p>' + finale(righe, 1) + '</div>';
+  }
+  var TITOLO = 'La Repubblica e il Terrore';
+
+  // ------------------------------------------------------------ carta (autoprodotta dai dati Natural Earth, pubblico dominio; contorno attuale)
+  var FRANCIA = '<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-label="Carta della Francia senza nomi"><rect width="1000" height="1000" fill="#EEF4F9"/><path d="M882,1000L881,994L878,989L874,985L870,981L867,977L866,968L867,959L868,956L869,956L874,960L877,960L884,961L890,959L898,955L905,950L915,936L922,933L925,929L926,924L929,923L932,927L937,927L943,930L946,934L949,938L952,939L954,940L955,941L953,943L951,948L952,949L956,951L956,951L960,957L969,978L970,982L969,987L967,991L962,1000L882,1000ZM934,793L933,805L935,809L937,811L938,814L943,846L942,849L936,862L935,866L936,882L935,887L932,891L929,906L925,912L913,905L906,903L903,899L900,897L901,894L904,890L905,887L897,885L894,883L893,880L896,874L894,870L890,870L887,870L886,867L888,864L891,860L891,856L887,854L883,851L882,846L884,843L888,840L885,835L883,835L881,835L882,832L885,828L889,818L895,813L905,809L908,807L911,804L913,801L917,801L921,802L923,803L924,802L925,797L924,793L924,783L925,776L928,776L931,779L931,782L933,789ZM477,0L477,9L474,17L472,25L470,34L469,38L467,41L459,48L454,51L452,50L450,50L450,52L452,56L452,60L447,64L443,65L435,63L425,69L432,73L434,76L432,83L427,85L421,86L416,86L412,88L407,91L413,89L416,91L419,96L421,98L431,100L437,100L450,99L456,100L458,100L458,105L457,116L455,118L438,126L435,133L434,136L424,135L419,139L411,142L405,144L399,148L394,149L373,143L360,143L342,146L337,145L331,142L324,139L316,137L310,134L313,140L304,146L299,147L295,146L285,147L276,146L278,150L280,154L278,156L276,156L259,152L257,152L255,155L249,153L243,148L237,145L231,143L226,143L204,148L199,155L196,165L192,173L187,179L181,180L176,175L165,169L162,165L161,164L160,166L155,167L151,166L144,167L132,170L127,173L116,180L114,181L109,189L103,190L99,184L93,182L87,183L83,185L81,183L82,178L87,173L99,171L111,161L117,155L119,152L122,150L125,149L127,146L143,131L145,127L146,121L148,115L160,112L167,99L169,98L185,97L197,98L209,102L215,103L222,102L227,99L236,87L241,81L247,76L252,71L261,60L256,64L248,69L245,73L232,75L227,78L217,86L215,86L201,83L192,72L186,67L183,66L180,67L174,68L168,67L171,63L176,60L166,58L164,56L161,52L154,51L150,52L144,55L134,59L123,51L121,48L122,43L121,38L118,36L122,31L127,28L138,25L156,18L165,15L174,9L178,5L181,0L477,0ZM67,0L61,3L55,3L48,1L44,0L39,2L38,4L37,3L36,0L67,0ZM33,0L32,2L28,4L21,3L9,3L5,5L3,7L1,11L0,11L0,0ZM1000,775L1000,775L995,774L994,766L995,760L994,755L988,741L979,730L972,703L968,695L959,690L940,685L912,669L907,669L890,664L881,663L868,670L854,689L843,707L839,711L823,718L809,722L795,729L791,732L772,751L764,757L762,760L761,767L756,772L751,775L740,778L729,784L724,781L710,782L702,776L685,772L680,763L673,762L668,763L665,761L664,758L664,755L659,756L655,757L653,758L651,759L649,758L648,759L648,761L643,761L638,760L625,756L623,755L614,753L610,751L607,746L605,745L603,744L595,746L592,750L588,755L556,777L550,787L543,800L543,807L546,827L552,838L553,840L555,846L558,848L559,852L554,855L551,855L550,863L551,865L554,867L555,869L556,881L549,888L541,895L497,920L487,932L483,935L451,942L428,950L417,952L403,966L397,972L402,974L408,980L405,983L397,988L393,989L391,988L389,989L382,1000L0,1000L0,712L12,710L22,717L42,721L54,727L89,737L101,739L119,736L127,734L134,736L144,734L149,735L155,740L177,749L183,744L188,743L203,747L219,755L228,756L240,755L250,751L252,751L262,749L272,739L282,702L290,657L295,649L301,647L297,641L294,644L292,647L291,649L296,608L299,593L304,578L312,584L318,591L322,597L325,615L328,619L333,623L331,619L328,616L324,591L321,584L316,578L300,565L298,562L298,558L303,558L308,561L307,558L306,555L305,545L304,522L304,518L304,513L298,512L294,511L290,509L268,494L262,480L254,469L253,464L253,460L258,450L255,444L251,443L248,439L252,435L254,431L258,431L264,432L270,436L274,437L262,428L240,429L236,428L232,426L231,420L234,418L237,413L234,410L231,408L224,408L218,408L217,406L221,401L218,399L214,400L208,400L203,398L198,392L195,392L192,392L189,389L185,389L182,389L179,385L158,377L149,375L140,377L135,376L132,371L130,363L117,356L120,352L126,352L134,350L137,347L131,343L127,341L125,340L124,336L127,334L128,335L134,337L142,337L140,333L136,331L135,330L128,329L124,330L117,329L116,325L115,322L118,315L129,309L156,304L166,306L174,305L184,302L188,298L201,297L213,302L224,318L229,324L243,316L263,318L267,323L269,319L273,314L275,316L277,320L298,320L301,319L296,315L292,306L293,273L287,264L282,249L279,240L279,237L280,233L288,233L295,235L307,232L312,235L312,241L313,250L315,254L317,259L327,259L337,262L351,264L370,269L378,267L386,261L401,258L403,256L394,256L386,252L385,248L386,245L390,236L413,224L430,220L447,214L456,206L462,197L463,195L466,193L464,189L466,152L468,146L471,140L476,136L484,132L511,126L516,123L538,110L552,102L558,100L562,99L571,98L577,101L586,102L593,98L598,101L604,99L599,98L592,94L583,97L576,94L571,94L567,91L564,87L566,84L569,82L579,82L586,84L599,93L603,93L606,92L604,89L601,88L596,85L592,82L601,80L600,79L599,75L589,64L591,61L593,54L596,49L598,47L602,43L610,32L616,22L620,11L621,0L1000,0ZM244,246L242,251L237,249L237,248L243,245L244,245ZM269,269L269,274L267,274L265,273L261,273L257,273L259,266L266,267ZM300,547L298,554L294,547L289,541L289,535L289,534L295,538ZM327,152L322,154L321,158L320,159L317,159L314,159L303,152L301,152L303,149L310,147L314,144L323,148ZM989,784L991,787L991,789L990,791L991,796L986,792L978,795L974,795L972,792L973,789L980,788L982,787L987,787ZM871,945L869,949L866,949L867,946L870,940L873,938L874,939L873,943ZM589,70L594,74L595,76L596,77L589,79L582,74L578,75L576,72L576,71L581,69Z" fill="#EDEAE2" stroke="#C9C3B5" stroke-width="1"/><path d="M934,793L933,805L935,809L937,811L938,814L943,846L942,849L936,862L935,866L936,882L935,887L932,891L929,906L925,912L913,905L906,903L903,899L900,897L901,894L904,890L905,887L897,885L894,883L893,880L896,874L894,870L890,870L887,870L886,867L888,864L891,860L891,856L887,854L883,851L882,846L884,843L888,840L885,835L883,835L881,835L882,832L885,828L889,818L895,813L905,809L908,807L911,804L913,801L917,801L921,802L923,803L924,802L925,797L924,793L924,783L925,776L928,776L931,779L931,782L933,789ZM798,406L791,410L790,413L787,418L783,420L779,421L775,420L773,419L773,417L771,416L767,416L762,420L758,425L760,427L763,428L764,429L764,430L763,432L762,435L755,444L748,453L747,455L745,457L735,462L734,464L734,472L733,479L727,485L720,491L718,495L717,499L715,504L715,506L718,510L718,514L717,519L714,522L710,524L710,530L712,530L717,530L723,526L727,520L725,516L724,515L725,514L730,509L736,505L744,504L754,506L756,506L755,510L756,514L758,517L756,526L758,529L761,532L764,535L767,538L770,543L771,545L767,550L760,555L759,558L759,561L760,564L764,567L769,574L773,580L780,587L781,588L781,590L779,593L778,602L775,604L772,604L764,611L761,611L755,611L752,613L752,617L756,621L758,625L759,629L763,632L768,634L771,634L773,635L774,636L777,645L776,648L773,649L772,653L769,658L767,663L769,667L770,669L769,673L771,677L775,681L786,687L797,692L800,693L813,689L815,689L817,693L818,695L817,700L814,706L810,710L808,714L808,718L809,722L806,724L805,723L804,722L803,723L802,724L802,725L795,729L791,732L772,751L764,757L762,760L761,767L756,772L751,775L740,778L729,784L724,781L710,782L702,776L685,772L680,763L673,762L668,763L665,761L664,758L664,755L659,756L655,757L653,758L651,759L649,758L648,759L648,761L643,761L638,760L625,756L623,755L614,753L610,751L607,746L605,745L603,744L595,746L592,750L588,755L556,777L550,787L543,800L543,807L546,827L552,838L553,840L550,841L543,839L538,837L534,838L529,841L525,842L522,842L520,843L519,846L519,848L514,847L502,844L491,841L485,844L481,846L478,846L476,843L475,840L471,838L461,834L462,832L463,829L464,828L462,825L453,823L449,822L446,824L444,826L440,818L437,816L431,816L425,813L419,810L405,805L400,804L399,805L398,808L397,816L396,817L389,817L381,816L377,816L373,816L370,813L355,816L353,814L349,810L345,807L342,806L340,804L338,803L334,805L329,805L325,805L323,805L314,795L312,793L308,792L302,792L288,785L281,781L280,779L280,778L279,778L277,781L276,783L274,783L273,783L271,781L269,780L271,777L273,773L275,770L275,766L271,764L266,762L262,762L257,759L254,758L252,754L252,751L262,749L272,739L282,702L290,657L295,649L301,647L297,641L294,644L292,647L291,649L296,608L299,593L304,578L312,584L318,591L322,597L325,615L328,619L333,623L331,619L328,616L324,591L321,584L316,578L300,565L298,562L298,558L303,558L308,561L307,558L306,555L305,545L304,522L304,518L304,513L298,512L294,511L290,509L268,494L262,480L254,469L253,464L253,460L258,450L255,444L251,443L248,439L252,435L254,431L258,431L264,432L270,436L274,437L262,428L240,429L236,428L232,426L231,420L234,418L237,413L234,410L231,408L224,408L218,408L217,406L221,401L218,399L214,400L208,400L203,398L198,392L195,392L192,392L189,389L185,389L182,389L179,385L158,377L149,375L140,377L135,376L132,371L130,363L117,356L120,352L126,352L134,350L137,347L131,343L127,341L125,340L124,336L127,334L128,335L134,337L142,337L140,333L136,331L135,330L128,329L124,330L117,329L116,325L115,322L118,315L129,309L156,304L166,306L174,305L184,302L188,298L201,297L213,302L224,318L229,324L243,316L263,318L267,323L269,319L273,314L275,316L277,320L298,320L301,319L296,315L292,306L293,273L287,264L282,249L279,240L279,237L280,233L288,233L295,235L307,232L312,235L312,241L313,250L315,254L317,259L327,259L337,262L351,264L370,269L378,267L386,261L401,258L403,256L394,256L386,252L385,248L386,245L390,236L413,224L430,220L447,214L456,206L462,197L463,195L466,193L464,189L466,152L468,146L471,140L476,136L484,132L511,126L516,123L516,127L518,132L520,135L518,139L519,142L523,147L528,152L532,155L533,155L536,154L542,151L546,150L548,152L550,154L553,159L553,165L555,170L557,172L565,173L572,175L573,176L576,187L577,189L578,187L580,186L582,185L586,186L591,186L596,187L603,194L602,196L601,199L601,202L602,203L604,206L603,209L601,212L601,214L601,215L602,216L603,217L613,218L623,217L629,213L629,210L631,205L634,202L637,201L639,202L636,217L638,220L639,226L640,231L644,231L648,231L651,233L654,236L659,238L662,239L664,242L667,244L671,249L675,253L677,253L681,251L686,250L690,250L692,253L696,254L698,255L700,257L702,257L706,256L708,254L711,252L715,253L717,254L720,256L722,255L726,256L731,260L732,264L733,266L735,269L742,279L745,280L747,278L748,275L751,275L754,276L757,277L758,281L759,282L760,281L763,281L768,282L774,280L779,278L781,278L785,283L790,285L800,286L812,288L816,289L819,290L820,297L819,299L809,314L805,319L803,327L802,338L799,349L795,359L793,367L795,372L795,380L792,391L792,400L795,405ZM300,547L298,554L294,547L289,541L289,535L289,534L295,538Z" fill="#E4DCC8" stroke="#8C8470" stroke-width="2"/><circle cx="505.0" cy="308.6" r="9" fill="#23262D"/><text x="519.0" y="298.6" font-family="Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#23262D">Parigi</text></svg>';
+
+  // ------------------------------------------------------------ fonti
+  var SAINTJUST = 'Non si può regnare innocentemente: la follia ne è troppo evidente. Ogni re è un ribelle e un usurpatore.';
+  var SAINTJUST_RIF = 'Saint-Just, discorso alla Convenzione sul giudizio del re, 13 novembre 1792. Traduzione di lavoro dal francese.';
+  var SOSPETTI = 'Sono reputati sospetti: 1° coloro che, sia con la loro condotta, sia con le loro relazioni, sia con i loro discorsi o i loro scritti, si sono mostrati partigiani della tirannide o del federalismo e nemici della libertà; 2° coloro che non potranno giustificare, nel modo prescritto dal decreto del 21 marzo, i loro mezzi di sussistenza e l’adempimento dei loro doveri civici; 3° coloro ai quali è stato rifiutato il certificato di civismo; ' + MIO + ' 5° quelli fra gli ex nobili […] che non hanno costantemente manifestato il loro attaccamento alla rivoluzione. ' + MIO;
+  var SOSPETTI_RIF = 'Legge dei sospetti, 17 settembre 1793, art. 2. Traduzione di lavoro dal francese.';
+  var SOSPETTI_DISP = TRAD + '<div class="brano"><p>' + SOSPETTI + '</p></div><div class="fonte">' + SOSPETTI_RIF + '</div>';
+  var LEVA = 'Da questo momento fino a quello in cui i nemici saranno stati cacciati dal territorio della Repubblica, tutti i Francesi sono in requisizione permanente per il servizio degli eserciti. I giovani andranno a combattere; gli uomini sposati fabbricheranno le armi e trasporteranno le sussistenze; le donne faranno tende e abiti e serviranno negli ospedali; i bambini ridurranno la biancheria vecchia in filacce; i vecchi si faranno portare nelle piazze pubbliche per eccitare il coraggio dei guerrieri, l’odio dei re e l’unità della Repubblica.';
+  var LEVA_RIF = 'Decreto della Convenzione sulla leva in massa, 23 agosto 1793, art. 1. Traduzione di lavoro dal francese.';
+  var LEVA_DISP = TRAD + '<div class="brano"><p>' + LEVA + '</p></div><div class="fonte">' + LEVA_RIF + '</div>';
+  var ABOLIZIONE = 'La Convenzione nazionale dichiara abolita la schiavitù dei neri in tutte le colonie; di conseguenza decreta che tutti gli uomini, senza distinzione di colore, domiciliati nelle colonie, sono cittadini francesi e godranno di tutti i diritti assicurati dalla costituzione.';
+  var ABOLIZIONE_RIF = 'Decreto del 16 piovoso anno II (4 febbraio 1794). Traduzione di lavoro dal francese.';
+
+  // ------------------------------------------------------------ slide ricomposte
+  var PRIMA_ADESSO = riga([
+    bx('', 'Prima', 'Cittadini attivi: solo gli uomini che pagavano un’imposta pari a tre giornate di lavoro.'),
+    bx('ch', 'Adesso', 'Suffragio universale maschile. La distinzione fra attivi e passivi è caduta.')
+  ]);
+  var S_VOTO_ATT = '<p class="att-consegna" style="margin-bottom:18px">Sul telefono: settembre 1792, possono votare tutti i maschi adulti. Quanti votano davvero?</p>' + PRIMA_ADESSO;
+  var S_VOTO = st('Settembre 1792 · la Convenzione: chi vota adesso',
+    riga([
+      bx('', 'Prima', 'Cittadini attivi: solo gli uomini che pagavano un’imposta pari a tre giornate di lavoro.'),
+      bx('ch', 'Adesso', 'Suffragio universale maschile. La distinzione fra attivi e passivi è caduta.'),
+      bx('sc', 'Però', 'L’affluenza è bassissima. La maggioranza degli aventi diritto non va a votare.')
+    ]) +
+    finale('Il confine si è allargato di colpo.', 1, 'È il momento in cui la cittadinanza politica si estende di più in tutta la vicenda rivoluzionaria. Nel 1795 il criterio censitario tornerà, e il confine si richiuderà: non è una linea che avanza, è una linea che si muove avanti e indietro.'));
+
+  var S_SCHIERAMENTI = st('Dentro la Convenzione · gli schieramenti in aula',
+    '<p class="intro">Non sono partiti: sono <b>zone dell’emiciclo</b> e alleanze mobili. Un deputato può spostarsi, e molti lo fanno.</p>' +
+    riga([
+      bx('', 'La Montagna', 'Siede in alto a sinistra. Radicali, forti dell’appoggio dei sanculotti parigini. Robespierre, Saint-Just, Danton, Marat.'),
+      bx('', 'La Gironda', 'Repubblicani della borghesia di provincia, ostili al peso politico di Parigi sull’assemblea. Brissot.'),
+      bx('', 'La Pianura', 'Il gruppo più numeroso. Senza una linea propria, decide gli esiti spostandosi. Sieyès, Carnot.')
+    ]) +
+    finale('«Federalisti» è l’accusa con cui i montagnardi giustificheranno l’epurazione dei girondini nel giugno 1793, non un programma che i girondini avessero.', 1));
+
+  var S_RE_ATT = '<p class="att-consegna">Sul telefono: gennaio 1793, la Convenzione vota la pena per Luigi XVI. Con quale margine passa la morte?</p>' +
+    cit(SAINTJUST, SAINTJUST_RIF + ' ' + TRAD, 0, 'margin-top:20px');
+  var S_RE = st('Gennaio 1793 · il processo al re',
+    riga([
+      bx('', 'La domanda', 'Un re può essere giudicato dall’assemblea che ha preso il suo posto? E con quale diritto, se le leggi che avrebbe violato erano le sue?'),
+      bx('', 'La risposta', 'La Convenzione si dichiara competente. Luigi XVI è condannato a morte e giustiziato il 21 gennaio 1793.'),
+      bx('forte', 'La conseguenza', 'Non c’è più ritorno possibile alla monarchia costituzionale, e le monarchie europee hanno un motivo in più per coalizzarsi.')
+    ]) +
+    '<table class="tabella-dati media" style="margin-top:22px" data-f="1"><thead><tr><th>Votazione (gennaio 1793)</th><th>Esito</th></tr></thead><tbody>' +
+    '<tr><td>Colpevolezza</td><td>Maggioranza schiacciante</td></tr>' +
+    '<tr><td>Appello al popolo (ratifica delle assemblee primarie)</td><td>Respinto con margine ampio</td></tr>' +
+    '<tr><td>Pena di morte</td><td><b>Poche decine di voti di scarto su oltre settecento</b></td></tr>' +
+    '<tr><td>Sospensione dell’esecuzione</td><td>Respinta</td></tr></tbody></table>');
+
+  var S_CARTA_ATT = '<p class="att-consegna">Sul telefono: marzo 1793. Dove insorge la Vandea? Toccate un punto della carta.</p>';
+  var S_PRESSIONE = st('1793 · le condizioni: la Francia sotto pressione',
+    riga([
+      bx('', 'La guerra si allarga', 'Alla coalizione si aggiungono Gran Bretagna, Spagna, Province Unite. Le sconfitte si accumulano.'),
+      bx('', 'La guerra civile', 'In marzo insorge la Vandea, contro la coscrizione e per i preti refrattari.'),
+      bx('', 'Le rivolte federaliste', 'Dopo l’epurazione dei girondini, Lione, Marsiglia, Bordeaux e Tolone si sollevano contro Parigi.'),
+      bx('', 'La crisi economica', 'L’assegnato perde valore, i prezzi salgono, nelle città manca il pane.')
+    ]) +
+    bx('az', 'Queste sono le carte da pesare', 'Nell’attività valutata si tratterà di dire quali di queste condizioni pesano di più e perché, non di elencarle. Sono tutte del 1793: la simultaneità è essa stessa un dato.', 1, 'margin-top:22px;flex:none'));
+
+  var S_MISURE = st('1793 · le misure: che cosa viene messo in piedi',
+    tempo([
+      ['Marzo', 'Tribunale rivoluzionario: giudica i reati politici con procedure abbreviate'],
+      ['Aprile', 'Comitato di salute pubblica: un esecutivo di fatto, che concentra il potere di governo', '', 1],
+      ['Agosto', 'Leva in massa: si chiama alle armi l’intera popolazione, non più solo chi si arruola', '', 2],
+      ['Settembre', 'Legge dei sospetti, che allarga enormemente le categorie perseguibili. Calmiere generale sui prezzi', 'rs', 3]
+    ]) +
+    finale('Sono tutti provvedimenti dichiarati eccezionali e temporanei, «fino alla pace».', 4));
+
+  var S_SOSPETTI_ATT = '<p class="att-consegna" style="margin-bottom:12px">Sul telefono: quale parola o espressione di questo testo vi preoccupa di più, e perché? ' + TRAD + '</p>' +
+    cit(SOSPETTI, SOSPETTI_RIF, 0, 'font-size:24px;line-height:1.36');
+
+  var S_COST93 = st('Giugno 1793 · la costituzione che non entrò mai in vigore',
+    riga([
+      bx('', 'Che cosa prevedeva', 'Suffragio universale maschile, diritto al lavoro e all’istruzione, diritto all’insurrezione contro un governo che violi i diritti del popolo.'),
+      bx('sc', 'Che cosa le accadde', 'Approvata dalla Convenzione, ratificata da un voto popolare, e sospesa in ottobre: il governo resterà «rivoluzionario fino alla pace».', 1)
+    ]) +
+    finale('Il testo più democratico della Rivoluzione è anche quello che non ha mai avuto un solo giorno di applicazione.', 2, 'Tenerlo in mente impedisce di leggere questi anni come un progressivo allargamento dei diritti.'));
+
+  var S_TERRORE = st('1793 – 1794 · il Terrore: che cosa è stato',
+    riga([
+      bx('', 'Gli strumenti', 'Tribunale rivoluzionario, comitati di sorveglianza, rappresentanti in missione.'),
+      bx('', 'I numeri', 'Fra 16.000 e 17.000 condanne a morte dai tribunali. Molte altre vittime nelle prigioni e nelle esecuzioni senza processo.'),
+      bx('', 'La Vandea', 'La repressione più sanguinosa. Le stime sono altissime e molto discusse: si contano a parte.'),
+      bx('ch', 'Chi colpisce', 'Non solo aristocratici: la maggioranza dei condannati appartiene al terzo stato.', 1)
+    ]) +
+    finale('Nel giugno 1794 la legge di pratile toglie agli imputati la difesa: le condanne si moltiplicano nelle settimane precedenti la caduta di Robespierre.', 2));
+
+  var S_CONDANNATI = st('Chi fu condannato a morte dai tribunali',
+    '<div style="display:grid;grid-template-columns:1fr 520px;gap:50px;align-items:center">' +
+    '<div><p style="font-size:26px;font-weight:700;margin:0 0 16px">Condannati per gruppo sociale (quota sul totale)</p>' +
+    barreH([
+      ['Operai e artigiani', 31, 'circa 31%', 'var(--rosso)'],
+      ['Contadini', 28, 'circa 28%', 'var(--rosso)'],
+      ['Borghesi', 25, 'circa 25%', '#C9CDD2'],
+      ['Nobili', 8, 'circa 8%', '#9AA0A6'],
+      ['Clero', 6.5, 'circa 6,5%', '#9AA0A6']
+    ], 35, 260, 150) + '<p class="fonti-riga">D. Greer, <i>The Incidence of the Terror during the French Revolution</i>, 1935. Quote arrotondate.</p></div>' +
+    '<table class="tabella-dati" style="font-size:22px"><thead><tr><th>Voce (stime)</th><th class="num">quanti</th></tr></thead><tbody>' +
+    '<tr><td>Condanne a morte dei tribunali</td><td class="num">16-17.000</td></tr>' +
+    '<tr><td>Detenuti come sospetti</td><td class="num">300-500.000</td></tr>' +
+    '<tr><td>Morti in tutto, Vandea esclusa</td><td class="num">30-40.000</td></tr>' +
+    '<tr><td>Vandea, conto separato: perdite</td><td class="num">170-250.000</td></tr></tbody></table></div>');
+
+  var S_LETTURE = st('Lo snodo del percorso · il Terrore: due letture',
+    '<p class="intro">Su che cosa sia stato il Terrore gli storici non concordano. Le due posizioni non sono opinioni: sono <b>tesi</b>, e ciascuna ha le sue prove.</p>' +
+    riga([
+      bx('bi', 'Prodotto delle circostanze', 'La Francia è invasa, in guerra civile, affamata. Un governo qualsiasi, in quelle condizioni, avrebbe sospeso le garanzie. Il Terrore finisce quando finisce l’emergenza.'),
+      bx('bi', 'Esito di una logica interna', 'Se la volontà generale è una sola, chi dissente non è un avversario ma un nemico del popolo. Il Terrore non viene dalle circostanze: viene dall’idea di sovranità che la Rivoluzione ha adottato.')
+    ]) +
+    finale('Non decidiamo qui. Ci si torna nell’attività, dopo aver pesato le condizioni del 1793.', 1));
+
+  var S_LEVA_ATT = '<p class="att-consegna" style="margin-bottom:12px">Sul telefono: nel Settecento la «guerra limitata» poggiava su tre premesse. Quale salta con questo decreto? ' + TRAD + '</p>' +
+    cit(LEVA, LEVA_RIF, 0, 'font-size:25px;line-height:1.38');
+  var S_GUERRA = st('1793 – 1794 · la guerra cambia natura',
+    riga([
+      bx('', 'Prima', 'Eserciti professionali, campagne stagionali, obiettivi limitati: spostare un confine, non annientare l’avversario'),
+      bx('', 'Adesso', 'Leva in massa: la nazione intera è una risorsa militare. Eserciti molto più grandi, guerra che non si ferma d’inverno'),
+      bx('forte', 'Che cosa è cambiato', 'Non le armi, che sono quasi le stesse. È cambiato chi può essere chiamato a morire, e in nome di chi', 1)
+    ]) +
+    finale('Quando la sovranità passa dal re alla nazione, la nazione può chiedere ai propri membri ciò che il re non poteva chiedere ai sudditi.', 2));
+
+  var S_COLONIE = st('Febbraio 1794 · le colonie e la schiavitù',
+    tempo([
+      ['1791', 'A Saint-Domingue, la colonia più ricca del mondo, scoppia la più grande insurrezione di schiavi della storia moderna'],
+      ['1793', 'Sul posto, sotto la pressione della rivolta e della guerra con gli inglesi, i commissari francesi proclamano l’emancipazione', '', 1],
+      ['Febbraio 1794', 'La Convenzione abolisce la schiavitù in tutte le colonie. Applicata dove la Francia controlla il terreno, resta lettera morta altrove', 'rs', 2],
+      ['1802', 'Napoleone mantiene la schiavitù dove non era stata abolita e riapre la tratta. A Saint-Domingue la guerra riprende e porta all’indipendenza di Haiti', '', 4]
+    ]) +
+    cit(ABOLIZIONE, ABOLIZIONE_RIF + ' ' + TRAD, 3, 'margin-top:20px;font-size:25px') +
+    finale('La riga più importante è l’ultima: ciò che è stato conquistato può essere tolto.', 5));
+
+  var S_TERMIDORO = st('Luglio 1794 · termidoro: che cosa finisce',
+    riga([
+      bx('', 'Il 9 termidoro', 'La Convenzione si rivolta contro Robespierre, che viene arrestato e giustiziato il giorno dopo insieme ai suoi.'),
+      bx('forte', 'Chi lo abbatte', 'Non i moderati: deputati che avevano sostenuto il Terrore e temono di esserne le vittime.', 1),
+      bx('', 'Che cosa finisce', 'Il governo rivoluzionario, il calmiere, il Comitato onnipotente. Il club dei giacobini viene chiuso.', 2),
+      bx('sc', 'Che cosa non finisce', 'La violenza politica. Segue il «Terrore bianco»: rappresaglie contro i giacobini, soprattutto nel Sud.', 3)
+    ]) +
+    finale('Termidoro non è il ritorno alla normalità: è un cambio di direzione della violenza.', 4));
+
+  var S_DIRETTORIO = st('1795 – 1799 · il Direttorio, e come si esce',
+    tempo([
+      ['1795', 'Nuova costituzione: due camere, cinque direttori. Torna il criterio censitario: il confine della cittadinanza si richiude'],
+      ['1795 – 1799', 'Un regime stretto fra realisti e giacobini, che si mantiene annullando elezioni e ricorrendo all’esercito', '', 1],
+      ['Le guerre', 'La guerra continua e diventa la principale risorsa dello Stato: paga sé stessa con requisizioni e contributi imposti ai territori occupati', '', 2],
+      ['18 brumaio 1799', 'Colpo di Stato. Bonaparte, il generale che le campagne d’Italia hanno reso popolare, prende il potere', 'rs', 3]
+    ]));
+
+  // ------------------------------------------------------------ i passi
+  var passi = [
+    { tipo: 'copertina', titolo: TITOLO,
+      note: '<p>Lascia il QR sullo schermo mentre la classe entra (Q lo riapre).</p><p>In questa fase cade l’attività valutata sulle cause del Terrore (scheda 6): le slide danno il materiale senza dare la risposta. Nessuna attività di questa lezione chiede di pesare le cause o di scegliere fra le due letture.</p>' },
+
+    { titolo: 'Quanti votano nel 1792?', html: S_VOTO_ATT, minuti: 2,
+      attivita: { id: 'affluenza', tipo: 'sondaggio', minuti: 1,
+        domanda: 'Settembre 1792: possono votare tutti i maschi adulti. Quanti votano davvero?',
+        opzioni: ['Quasi tutti', 'Circa la metà', 'Una minoranza'] },
+      note: '<p><b>Sondaggio</b> (1 min), prima della terza colonna.</p><p><b>Ripresa</b>: una minoranza. <b>Cifra</b>: la Sintesi dice «circa un decimo degli aventi diritto»; le ricostruzioni non concordano (il deck: «da verificare») e per questo l’attività non chiede un numero. <b>Punta</b> sul paradosso: il massimo dell’estensione del diritto coincide con una partecipazione bassissima.</p>' },
+
+    { titolo: 'La Convenzione: chi vota adesso', html: S_VOTO, minuti: 1.5,
+      note: '<p>Clic 1: la riga finale. È il dato che rende visibile che la cittadinanza non si espande progressivamente ma oscilla.</p>' },
+
+    { titolo: 'Gli schieramenti in aula', html: S_SCHIERAMENTI, minuti: 2.5,
+      note: '<p>Clic 1: la riga sul «federalismo», parola nata come accusa e finita come categoria nei manuali. Arrabbiati (Roux, Varlet, Leclerc) ed hébertisti stanno fuori dallo schema: se servono, a voce.</p>' },
+
+    { titolo: 'Il processo al re: il voto', html: S_RE_ATT, minuti: 1.5,
+      attivita: { id: 'processo_re', tipo: 'sondaggio', minuti: 1,
+        domanda: 'Gennaio 1793: con quale margine la Convenzione vota la morte di Luigi XVI?',
+        opzioni: ['All’unanimità', 'Con una larga maggioranza', 'Per poche decine di voti su oltre settecento'] },
+      note: '<p><b>Sondaggio</b> (1 min). Sulla slide Saint-Just, 13 novembre 1792: il re non va giudicato ma eliminato come nemico.</p><p><b>Ripresa</b>: la terza risposta; la tabella del passo successivo mostra che l’assemblea si divide in modo diverso a ogni domanda. <b>Cifre</b> correnti, da dire solo se servono e da collazionare: colpevolezza quasi all’unanimità; appello al popolo respinto 424 a 287; morte 387 contro 334, ma solo 361 su 721 per la morte senza condizioni; sospensione respinta 380 a 310.</p><p><b>Traduzione di lavoro mia, non collazionata.</b></p>' },
+
+    { titolo: 'Il processo al re', html: S_RE, minuti: 2.5,
+      note: '<p>Il processo come problema giuridico: chi ha il diritto di giudicare, e da dove viene quel diritto? È la domanda del percorso applicata a un caso limite. Clic 1: la tabella delle quattro votazioni (dalla Sintesi, paragrafo 1.9). I deputati che votano la morte sanno che nessuna restaurazione li perdonerà: da quel giorno la sopravvivenza della Repubblica e la loro coincidono.</p>' },
+
+    { titolo: 'Dove sono le crisi del 1793?', html: S_CARTA_ATT, minuti: 2.5,
+      attivita: { id: 'crisi_1793', tipo: 'punto', minuti: 1.5, saltabile: true, rapporto: 1,
+        domanda: 'Marzo 1793: dove insorge la Vandea? Tocca un punto della carta.',
+        immagine: FRANCIA,
+        zone: [
+          { x: 299, y: 483, r: 60, etichetta: 'Vandea' },
+          { x: 358, y: 278, r: 40, etichetta: 'Caen', sopra: true },
+          { x: 330, y: 636, r: 40, etichetta: 'Bordeaux' },
+          { x: 646, y: 564, r: 45, etichetta: 'Lione' },
+          { x: 700, y: 773, r: 50, etichetta: 'Marsiglia, Tolone' },
+          { x: 561, y: 181, r: 55, etichetta: 'Frontiera nord', sopra: true },
+          { x: 806, y: 289, r: 50, etichetta: 'Reno', sopra: true },
+          { x: 388, y: 812, r: 50, etichetta: 'Pirenei' }
+        ] },
+      note: '<p><b>Punto sulla carta</b> (90 secondi), saltabile con S. Carta autoprodotta (Natural Earth, pubblico dominio) con il contorno attuale della Francia.</p><p><b>Ripresa</b>: in verde compaiono insieme Vandea, città federaliste e fronti di guerra. <b>Punta</b> solo sulla simultaneità e sulla geografia (l’Ovest, il Sud-Est, i confini), non sul peso delle crisi: pesarle è l’attività valutata. Le quattro crisi hanno nature diverse; la loro somma produce in chi governa la convinzione di un’unica trama.</p>' },
+
+    { titolo: 'La Francia sotto pressione', html: S_PRESSIONE, minuti: 1.5,
+      note: '<p>Materiale diretto della scheda 6: le quattro condizioni sono le carte del dossier. Clic 1: il riquadro che annuncia il compito. Dichiarare il compito in anticipo è parte del metodo.</p>' },
+
+    { titolo: 'Che cosa viene messo in piedi', html: S_MISURE, minuti: 2,
+      note: '<p>Clic 1-4, poi la riga finale. «Fino alla pace»: chi decide quando finisce l’eccezione? Il termine è la pace, che non dipende da chi decide la sospensione.</p>' },
+
+    { titolo: 'La legge dei sospetti', html: S_SOSPETTI_ATT, minuti: 3,
+      attivita: { id: 'sospetti', tipo: 'breve', minuti: 2.5, max: 140,
+        domanda: 'Quale parola o espressione di questo testo vi preoccupa di più, e perché?',
+        segnaposto: 'La parola… perché…',
+        testo: SOSPETTI_DISP, testoAperto: true },
+      note: '<p><b>Risposta breve</b> (2 min e mezzo), il testo anche sui telefoni.</p><p><b>Ripresa</b>: dal muro evidenzia (clic) le risposte che puntano su «relazioni», «discorsi», «costantemente manifestato», «certificato di civismo». <b>Punta il commento</b> su due cose: la legge non descrive un comportamento ma un’impressione, e sposta l’onere della prova sull’accusato, che deve dimostrare la presenza continua di un sentimento. Affidata ai comitati di vicini di casa, si riempie di denunce nate da liti e rancori.</p><p><b>Traduzione di lavoro mia dal francese, non collazionata.</b> Il punto 5° è abbreviato (sono omessi i parenti degli emigrati); il 4° è tagliato.</p>' },
+
+    { titolo: 'La costituzione che non entrò mai in vigore', html: S_COST93, minuti: 2,
+      note: '<p>Clic 1-2. Ratificata in luglio da quasi due milioni di cittadini con un’astensione altissima, proclamata il 10 agosto, depositata in una cassa di cedro nell’aula, sospesa il 10 ottobre. Diventerà la bandiera dei democratici dell’Ottocento: un testo sospeso conserva intatta la propria promessa.</p>' },
+
+    { titolo: 'Il Terrore: che cosa è stato', html: S_TERRORE, minuti: 2,
+      note: '<p>Clic 1-2. Le cifre sono le stime della Sintesi, date come intervallo, e i due conti (tribunali e Vandea) restano separati: chi li somma senza dirlo nasconde due fenomeni con logiche diverse, chi li separa senza spiegarlo lascia credere che il secondo sia marginale.</p>' },
+
+    { titolo: 'Chi fu condannato?', minuti: 1.5,
+      html: '<p class="att-consegna">Sul telefono: fra i condannati a morte dai tribunali rivoluzionari, quale gruppo è il più numeroso?</p>',
+      attivita: { id: 'condannati', tipo: 'sondaggio', minuti: 1,
+        domanda: 'Fra i condannati a morte dai tribunali rivoluzionari, quale gruppo è il più numeroso?',
+        opzioni: ['Nobili', 'Clero', 'Borghesi', 'Operai e artigiani', 'Contadini'] },
+      note: '<p><b>Sondaggio-stima</b> (1 min).</p><p><b>Ripresa</b>: operai e artigiani, seguiti a poca distanza dai contadini; il passo successivo dà le quote. <b>Punta</b> sul fatto che il Terrore colpì per oltre l’ottanta per cento il terzo stato, cioè le persone in nome delle quali era stato dichiarato, e sulle due ragioni che lo spiegano: la legge dei sospetti, che permetteva di denunciare chiunque, e la geografia (dove si combatteva una guerra civile, gli arrestati erano gli abitanti).</p>' },
+
+    { titolo: 'Chi fu condannato a morte', html: S_CONDANNATI, minuti: 1.5,
+      note: '<p><b>Attenzione alle cifre</b>. Le quote sono quelle di Greer (1935), arrotondate. La Sintesi (paragrafo 1.12) dà il clero a poco più dell’8% e i nobili a poco più del 6%: nelle citazioni correnti di Greer è il contrario (nobili circa 8%, clero circa 6,5%). Ho seguito le citazioni correnti; <b>controlla sul volume</b> e correggi la Sintesi o la slide. Le stime della tabella a destra vengono dalla Sintesi; le 16.594 condanne a morte sono il totale di Greer.</p>' },
+
+    { titolo: 'Il Terrore: due letture', html: S_LETTURE, minuti: 2.5,
+      note: '<p><b>Nessuna attività, e nessuna presa di posizione</b>: le due tesi restano aperte. Sono il materiale della scheda 8, dove si chiede di ricostruire nei suoi termini migliori la lettura che non si condivide prima di obiettare. Clic 1: la riga finale.</p>' },
+
+    { titolo: 'La leva in massa', html: S_LEVA_ATT, minuti: 2.5,
+      attivita: { id: 'leva', tipo: 'sondaggio', minuti: 1.5,
+        domanda: 'Nel Settecento la «guerra limitata» poggiava su tre premesse. Quale salta con la leva in massa?',
+        opzioni: ['Eserciti professionali, costosissimi da rimpiazzare', 'Reclutamento limitato: non si chiama alle armi la popolazione', 'Logistica dei magazzini: campagne corte e stagionali'],
+        testo: LEVA_DISP, testoAperto: true },
+      note: '<p><b>Secondo tempo dell’attività sulla guerra</b> (il primo è la lezione sul Settecento, dove la classe ha costruito l’argomento della «guerra limitata»). Sondaggio di 90 secondi, il decreto anche sui telefoni.</p><p><b>Ripresa</b>: la seconda premessa. <b>Punta</b> sul fatto che salta senza che cambino le armi: cambia chi può essere chiamato a morire, e in nome di che cosa. Entro il 1794 circa ottocentomila uomini in campo (Sintesi, paragrafo 1.13).</p><p><b>Traduzione di lavoro mia dal francese, non collazionata.</b></p>' },
+
+    { titolo: 'La guerra cambia natura', html: S_GUERRA, minuti: 1.5,
+      note: '<p>Clic 1-2. Il soldato-cittadino è il rovescio della domanda del percorso: chi fa parte della nazione è anche chi è tenuto a combattere per essa. Un dovere verso sé stessi, però, quando è scritto in una legge viene applicato da un gendarme.</p>' },
+
+    { titolo: 'Le colonie e la schiavitù', html: S_COLONIE, minuti: 2,
+      note: '<p>Clic 1-2: 1793 e 1794. Clic 3: il decreto. Clic 4-5: il 1802 e la riga finale. Il 4 febbraio 1794 non fu una concessione: fu la ratifica di un fatto compiuto dagli insorti e da due commissari, Sonthonax e Polverel, e la trasformazione in principio di una necessità militare. Il giorno prima erano stati ammessi alla Convenzione tre deputati eletti nella colonia, fra cui Jean-Baptiste Belley, nato in Africa ed ex schiavo.</p><p><b>Traduzione di lavoro mia, non collazionata.</b> Nell’originale il testo dice «l’esclavage des nègres»: in proiezione ho tradotto «dei neri». Se vuoi la parola dell’epoca, va spiegata a voce.</p>' },
+
+    { titolo: 'Termidoro: che cosa finisce', html: S_TERMIDORO, minuti: 2,
+      note: '<p>Clic 1-4, poi la riga finale. La seconda colonna è la correzione più importante: una manovra di sopravvivenza interna al gruppo dirigente, non una reazione moralizzatrice. L’immagine di Robespierre unico responsabile nasce nelle settimane dopo la sua morte, opera dei vincitori.</p>' },
+
+    { titolo: 'Il Direttorio, e come si esce', html: S_DIRETTORIO, minuti: 2,
+      note: '<p>Clic 1-3. La terza tappa è la cerniera verso la Fase 3: la guerra che si autofinanzia sui territori occupati è già l’ambivalenza napoleonica, prima di Napoleone. Il meccanismo del quadriennio: si vota, il risultato è inaccettabile, lo si annulla con l’esercito. Il 18 brumaio è il quinto colpo di Stato in quattro anni.</p>' },
+
+    { titolo: TITOLO, html: chiusura('In dieci anni il confine della cittadinanza si è allargato fino al suffragio universale maschile e si è richiuso due volte. Alla fine, a decidere è un generale.'), minuti: 1,
+      note: '<p>Chiusura della Fase 2. Clic 1: le righe finali. Il movimento della cittadinanza non è una linea che avanza; l’ultima frase apre su Napoleone senza anticiparne il giudizio.</p>' }
+  ];
+
+  Aula.avvia({
+    titolo: TITOLO,
+    sottotitolo: '1792 – 1799 · Dalla Repubblica al 18 brumaio · Storia IV · Percorso 2, Fase 2',
+    percorso: 'lezioni_storia_terrore',
+    database: DB_URL,
+    passi: passi
+  });
+})();
+</script>
+</body>
+</html>
