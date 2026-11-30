@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’apertura della Rivoluzione (1789-1792)</title>
+<meta name="portale:titolo" content="L'apertura della Rivoluzione (1789-1792)">
+<meta name="portale:materia" content="storia">
+<meta name="portale:tipologia" content="lezione">
+<meta name="portale:descrizione" content="Lezione interattiva (Storia IV, Percorso 2, Fase 1): società di ordini, cahiers, 1789, la Dichiarazione, rifare la Francia, la frattura religiosa, cittadini attivi e passivi, la costituzione del 1791, la guerra e la caduta della monarchia. Fonti minime e una tabella.">
+<meta name="portale:uso" content="lezione">
+<meta name="portale:classe" content="quarta">
+<link rel="stylesheet" href="../lib/aula.v1.css">
+<style>
+  /* stili comuni alle lezioni di storia sulla Rivoluzione e su Napoleone (slide ricomposte come testo e grafica) */
+  .st{font-size:30px;line-height:1.32;min-height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:30px}
+  .st>.occhiello{position:absolute;top:0;left:0;margin:0}
+  .att-consegna{padding-right:170px}
+  .st .occhiello{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--rosso-scuro);text-transform:uppercase;margin:0 0 14px}
+  .st .intro{font-size:32px;line-height:1.36;margin:0 0 22px;max-width:1440px}
+  .st .intro b{color:var(--rosso-scuro)}
+  .riga-fine{font-family:var(--serif);font-style:italic;font-size:33px;color:var(--rosso-scuro);margin-top:22px;line-height:1.3}
+  .riga-fine small{display:block;font-family:var(--sans);font-style:normal;font-size:24px;color:var(--testo);margin-top:8px;line-height:1.35}
+  .nota-piccola{font-size:20px;color:var(--tenue);margin-top:10px;line-height:1.35}
+  .credito{font-size:15px;color:var(--tenue);line-height:1.35}
+  .domanda-fine{font-family:var(--serif);font-size:50px;line-height:1.25;font-weight:700;margin:40px 0 30px}
+  .lettura .brano u{text-decoration-color:var(--rosso);text-decoration-thickness:2px}
+
+  /* blocchi e linee del tempo */
+  .gx{display:flex;align-items:stretch;gap:16px}
+  .gx>*{min-width:0}
+  .bx{background:var(--grigio);border-radius:14px;padding:16px 20px;line-height:1.25;flex:1;min-width:0}
+  .bx .k{font-size:21px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rosso-scuro);margin-bottom:8px}
+  .bx .s{font-size:27px;line-height:1.28}
+  .bx .s ul{margin:0;padding-left:24px}.bx .s li{margin:0 0 4px}
+  .bx.rs{background:var(--rosso-scuro);color:#fff}.bx.rs .k{color:#fff}
+  .bx.sc{background:#23262D;color:#fff}.bx.sc .k{color:#FFB3B5}
+  .bx.ch{background:#FBEDEE}.bx.gl{background:var(--giallo)}.bx.bi{background:#fff;border:2px solid var(--bordo)}
+  .bx.az{background:#E6EDF4}.bx.az .k{color:var(--blu)}
+  .bx.forte{background:#FBEDEE;box-shadow:0 0 0 4px rgba(196,0,0,.35)}
+  .tl{position:relative;display:grid;gap:16px}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;background:var(--bordo);border-radius:3px}
+  .tn{position:relative;padding-top:44px;display:flex;flex-direction:column}
+  .tn::before{content:"";position:absolute;left:50%;margin-left:-16px;top:5px;width:26px;height:26px;border-radius:50%;background:var(--rosso);border:3px solid #fff;box-shadow:0 0 0 3px var(--rosso)}
+  .tn.ult::before{background:var(--rosso-scuro);box-shadow:0 0 0 3px var(--rosso-scuro)}
+  .tn .dt{text-align:center;font-size:29px;font-weight:700;color:var(--rosso-scuro);line-height:1.1}
+  .tn .bx{margin-top:10px;flex:1}
+  .tn .bx .s{font-size:25px}
+
+  /* barre orizzontali */
+  .bh{display:grid;grid-template-columns:var(--eti,330px) 1fr var(--num,190px);gap:12px 16px;align-items:center;font-size:27px}
+  .bh .e{text-align:right;line-height:1.15}
+  .bh .b{height:42px;background:#F2F3F5;border-radius:6px;overflow:hidden}
+  .bh .b i{display:block;height:100%;border-radius:6px;min-width:4px}
+  .bh .n{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .bh .n small{display:block;font-weight:400;color:var(--tenue);font-size:.7em}
+
+  /* fonti brevi: articoli, citazioni */
+  .art{background:#FFFDF6;border:2px solid #E2D7B5;border-left:12px solid var(--rosso-scuro);border-radius:10px;padding:14px 22px 12px;font-family:var(--serif);font-size:29px;line-height:1.4}
+  .art .n{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rosso-scuro);display:block;margin-bottom:4px}
+  .art mark{background:#FDE7A8;padding:0 3px;border-radius:3px}
+  .cit{font-family:var(--serif);font-size:31px;line-height:1.38;font-style:italic;border-left:8px solid var(--rosso);padding:6px 0 6px 22px;margin:0}
+  .cit .fonte{display:block;font-family:var(--sans);font-style:normal;font-size:18px;color:var(--tenue);margin-top:10px;line-height:1.35}
+  .fonti-riga{font-family:var(--sans);font-size:17px;color:var(--tenue);margin-top:10px;line-height:1.35}
+
+  /* immagini e carte */
+  .fig{display:block;height:100%;width:auto;border:1px solid var(--bordo);border-radius:4px}
+  .riga-fig{display:flex;gap:34px;align-items:stretch}
+  .riga-fig figure{margin:0;display:flex;flex-direction:column;gap:8px}
+  .riga-fig figcaption{font-size:17px;color:var(--tenue);line-height:1.35;max-width:560px}
+  .tabella-dati.media{font-size:27px}
+  .tabella-dati.media th,.tabella-dati.media td{padding:9px 16px}
+</style>
+</head>
+<body>
+<noscript>Questa lezione richiede JavaScript.</noscript>
+<script src="../lib/vendor/qrcode.js"></script>
+<script src="../lib/aula.v1.js"></script>
+<script>
+(function () {
+  'use strict';
+  // ------------------------------------------------------------ strumenti di composizione (comuni alle lezioni Rivoluzione/Napoleone)
+  var MIO = '<span class="taglio taglio-mio" title="taglio per la lezione">[…]</span>';
+  var TRAD = '<span class="etichetta trad">traduzione di lavoro</span>';
+  var DB_URL = 'https://laboratorio-vico-default-rtdb.europe-west1.firebasedatabase.app';
+  function st(occhiello, h) { return '<div class="st">' + (occhiello ? '<div class="occhiello">' + occhiello + '</div>' : '') + h + '</div>'; }
+  function lettura(h) { return '<div class="lettura">' + h + '</div>'; }
+  function fa(f) { return f ? ' data-f="' + f + '"' : ''; }
+  // riquadro: cls (rs, sc, ch, gl, bi, az, forte), titoletto k, testo s, frammento f
+  function bx(cls, k, s, f, stile) {
+    return '<div class="bx ' + (cls || '') + '"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '>' + (k ? '<div class="k">' + k + '</div>' : '') +
+      (s ? '<div class="s">' + s + '</div>' : '') + '</div>';
+  }
+  function riga(celle, stile) { return '<div class="gx"' + (stile ? ' style="' + stile + '"' : '') + '>' + celle.join('') + '</div>'; }
+  // linea del tempo: nodi = [[data, testo, cls, frammento]]
+  function tempo(nodi) {
+    return '<div class="tl" style="grid-template-columns:repeat(' + nodi.length + ',1fr)">' + nodi.map(function (n) {
+      return '<div class="tn' + (n[2] === 'rs' ? ' ult' : '') + '"' + fa(n[3]) + '><div class="dt">' + n[0] + '</div>' + bx(n[2] === 'rs' ? 'ch' : (n[2] || ''), '', n[1]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function finale(testo, f, piccolo) { return '<p class="riga-fine"' + fa(f) + '>' + testo + (piccolo ? '<small>' + piccolo + '</small>' : '') + '</p>'; }
+  // barre orizzontali: righe = [[etichetta, valore, testo del numero, colore, frammento]]
+  function barreH(righe, max, eti, num) {
+    var h = '<div class="bh" style="' + (eti ? '--eti:' + eti + 'px;' : '') + (num ? '--num:' + num + 'px' : '') + '">';
+    righe.forEach(function (r) {
+      var f = fa(r[4]);
+      h += '<div class="e"' + f + '>' + r[0] + '</div><div class="b"' + f + '><i style="width:' + (r[1] / max * 100).toFixed(1) + '%;background:' + r[3] + '"></i></div><div class="n"' + f + '>' + r[2] + '</div>';
+    });
+    return h + '</div>';
+  }
+  function art(n, testo, f, stile) {
+    return '<div class="art"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '><span class="n">' + n + '</span>' + testo + '</div>';
+  }
+  function cit(testo, fonte, f, stile) {
+    return '<p class="cit"' + fa(f) + (stile ? ' style="' + stile + '"' : '') + '>«' + testo + '»<span class="fonte">' + fonte + '</span></p>';
+  }
+  function chiusura(righe) {
+    return '<div class="st"><p class="domanda-fine">Da dove viene il diritto<br>di governare uno Stato?<br>Chi ne fa parte?</p>' + finale(righe, 1) + '</div>';
+  }
+  var TITOLO = 'L’apertura della Rivoluzione';
+
+  // ------------------------------------------------------------ fonti
+  var DICH_1 = 'Gli uomini nascono e rimangono liberi e uguali nei diritti. Le distinzioni sociali possono essere fondate solo sull’utilità comune.';
+  var DICH_3 = 'Il principio di ogni sovranità risiede essenzialmente nella Nazione. Nessun corpo, nessun individuo può esercitare un’autorità che non ne emani espressamente.';
+  var DICH_6 = 'La legge è l’espressione della volontà generale. Tutti i cittadini hanno il diritto di concorrere, personalmente o per mezzo dei loro rappresentanti, alla sua formazione. ' + MIO;
+  var DICH_RIF = 'Dichiarazione dei diritti dell’uomo e del cittadino, 26 agosto 1789, artt. 1, 3, 6. Traduzione di lavoro dal francese.';
+  var DICH_DISP = TRAD + '<div class="brano"><p><b>Art. 1.</b> ' + DICH_1 + '</p><p><b>Art. 3.</b> ' + DICH_3 + '</p><p><b>Art. 6.</b> ' + DICH_6 + '</p></div><div class="fonte">' + DICH_RIF + '</div>';
+  var ROBESPIERRE = 'La più stravagante idea che possa nascere nella testa di un politico è credere che basti a un popolo entrare a mano armata presso un popolo straniero per fargli adottare le sue leggi e la sua costituzione. Nessuno ama i missionari armati.';
+  var ROBESPIERRE_RIF = 'Robespierre, discorso al club dei Giacobini, 2 gennaio 1792. Traduzione di lavoro dal francese.';
+  var BRUNSWICK = '…se sarà fatta la minima violenza, il minimo oltraggio alle Loro Maestà il re, la regina e la famiglia reale, se non si provvederà immediatamente alla loro sicurezza, alla loro conservazione e alla loro libertà, esse ne trarranno una vendetta esemplare e per sempre memorabile, abbandonando la città di Parigi a un’esecuzione militare e a una sovversione totale… ';
+  var BRUNSWICK_RIF = 'Manifesto del duca di Brunswick, comandante degli eserciti austriaco e prussiano, Coblenza, 25 luglio 1792; noto a Parigi il 1° agosto. Traduzione di lavoro dal francese.';
+  var BRUNSWICK_DISP = TRAD + '<div class="brano"><p>' + BRUNSWICK + '</p></div><div class="fonte">' + BRUNSWICK_RIF + '</div>';
+
+  // ------------------------------------------------------------ slide ricomposte
+  var S_ORDINI = st('Il punto di partenza',
+    '<p class="intro">Non una società di classi ma <b>di ordini</b>: si appartiene a un corpo giuridico, e da quello dipendono i diritti, i doveri e le tasse che si pagano.</p>' +
+    riga([
+      bx('', 'Clero', '<ul><li>Riscossione delle decime</li><li>Giustizia separata</li><li>Esenzione fiscale</li></ul><p class="nota-piccola" style="font-size:22px">Al suo interno: alto clero nobile, basso clero povero</p>'),
+      bx('', 'Nobiltà', '<ul><li>Grandi proprietà fondiarie</li><li>Giustizia signorile minore</li><li>Cariche militari e statali</li></ul><p class="nota-piccola" style="font-size:22px">Al suo interno: nobiltà di spada e nobiltà di toga</p>'),
+      bx('ch', 'Terzo stato', '<ul><li>La quasi totalità della popolazione</li><li>Porta il peso fiscale</li></ul><p class="nota-piccola" style="font-size:22px">Al suo interno: dalla grande borghesia alle masse povere</p>')
+    ]) +
+    finale('L’ordine non è un livello di reddito: un borghese ricco resta terzo stato, un nobile squattrinato resta nobile.', 1));
+
+  var S_CHIEDE = st('Primavera 1789 · i cahiers de doléances',
+    '<p class="intro">In vista degli Stati generali si redigono in tutto il paese decine di migliaia di <b>quaderni di lamentele</b>, scritti da parrocchie, corporazioni, comunità rurali.</p>' +
+    riga([
+      bx('', 'Chiedono', 'Sgravi fiscali e uguaglianza davanti all’imposta, fine degli abusi signorili, una giustizia più vicina, un re che ascolti'),
+      bx('sc', 'Non chiedono', 'La fine della monarchia. Quasi nessuno la mette in discussione')
+    ]) +
+    finale('Chi farà la rivoluzione non ne aveva il programma.', 1, 'Nel gennaio 1789 nessuno di questi documenti prevede ciò che accadrà entro tre anni. La rivoluzione non è l’esecuzione di un piano: è quello che succede mentre si prova a fare altro.'));
+
+  var S_ASSEMBLEA = st('Maggio – ottobre 1789',
+    tempo([
+      ['5 maggio', 'Si aprono gli Stati generali a Versailles. All’ordine del giorno c’è una tassa'],
+      ['17 – 20 giugno', 'Il terzo stato si proclama <b>Assemblea nazionale</b> e giura di non sciogliersi prima di aver dato una costituzione al paese', '', 1],
+      ['14 luglio', 'Presa della Bastiglia. La rivolta parigina salva l’Assemblea dallo scioglimento', '', 2],
+      ['Luglio – agosto', 'La Grande Paura nelle campagne. Nella notte del 4 agosto l’Assemblea abolisce i privilegi feudali', '', 3],
+      ['5 – 6 ottobre', 'Le donne di Parigi marciano su Versailles: il re è riportato in città', 'rs', 4]
+    ]));
+
+  var S_DICH_ATT = '<p class="att-consegna" style="margin-bottom:12px">Sul telefono: chi è cittadino, secondo questi articoli? ' + TRAD + '</p>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">' + art('Art. 1', DICH_1, 0, 'font-size:21px') + art('Art. 3', DICH_3, 0, 'font-size:21px') + art('Art. 6', DICH_6, 0, 'font-size:21px') + '</div>' +
+    '<p class="fonti-riga">' + DICH_RIF + '</p>';
+
+  var S_DICH = st('26 agosto 1789 · la Dichiarazione dei diritti',
+    '<p class="intro" style="font-family:var(--serif);font-style:italic">Gli uomini nascono e restano liberi e uguali nei diritti. La sovranità risiede nella nazione. La legge è espressione della volontà generale. Nessuno può essere arrestato se non nei casi previsti dalla legge.</p>' +
+    '<p style="font-weight:700;margin:0 0 12px">Che cosa fa, questo testo</p>' +
+    riga([
+      bx('', 'Sposta la sovranità', 'Non è più del re, che la deteneva per nascita e per diritto divino. È della nazione.'),
+      bx('', 'Rende i diritti anteriori', 'Non sono concessi dal potere: gli preesistono. Il potere serve a garantirli.', 1),
+      bx('forte', 'Parla al mondo', 'Non dice «i francesi». Dice «gli uomini». È una pretesa universale.', 2)
+    ]));
+
+  var S_RIFARE = st('1789 – 1791 · rifare la Francia',
+    riga([
+      bx('', 'Amministrazione', 'Ottantatré dipartimenti uguali al posto delle province ereditate. Cariche elettive.'),
+      bx('', 'Economia', 'Aboliti dogane interne, corporazioni e vincoli al commercio.'),
+      bx('', 'Finanze', 'Nazionalizzati e venduti i beni della Chiesa. Emissione degli assegnati.'),
+      bx('', 'Misure', 'Avviata la riforma dei pesi e delle misure verso il sistema decimale.')
+    ]) +
+    bx('forte', 'Una cosa e il suo rovescio', 'Le stesse riforme che spezzano i privilegi creano anche i vincitori del nuovo ordine: chi ha denaro compra i beni nazionali, chi non ne ha resta fuori. L’abolizione delle corporazioni toglie protezioni agli artigiani insieme ai loro monopoli.', 1, 'margin-top:22px;flex:none'));
+
+  var S_CHIESA = st('1790 – 1791 · la Chiesa, la prima frattura profonda',
+    tempo([
+      ['Luglio 1790', 'La Costituzione civile del clero fa dei sacerdoti funzionari dello Stato, eletti come le altre cariche'],
+      ['Novembre 1790', 'Viene imposto un giuramento di fedeltà. Giurano sette vescovi su circa centotrenta; il basso clero si spacca a metà', '', 1],
+      ['1791', 'Roma condanna. Nascono due Chiese: i costituzionali che giurano, i refrattari che rifiutano', 'rs', 2]
+    ]) +
+    finale('È qui che la rivoluzione perde una parte del paese.', 3, 'Intere regioni si schierano con i preti refrattari. Da questa frattura, non da un generico «oscurantismo», nascerà la guerra civile in Vandea.'));
+
+  var S_FILTRI = st('1791 · i filtri del voto',
+    '<p class="titolo-g" style="font-size:26px;font-weight:700;margin:0 0 18px">Chi vota per l’Assemblea legislativa (milioni di persone, stime)</p>' +
+    barreH([
+      ['Abitanti della Francia', 28, 'circa 28', '#C9CDD2'],
+      ['Maschi adulti', 7, 'circa 7', '#9AA0A6', 1],
+      ['Cittadini attivi: votano', 4.3, 'circa 4,3', 'var(--rosso)', 2],
+      ['Elettori di secondo grado: scelgono i deputati', 0.05, 'poche decine di migliaia', 'var(--rosso-scuro)', 3]
+    ], 28, 470, 300) +
+    '<p class="fonti-riga" style="margin-top:22px">Stime correnti: le cifre sui cittadini attivi variano fra le ricostruzioni. Il criterio (un’imposta pari a tre giornate di lavoro) è invece certo.</p>');
+
+  var S_CITTADINO = st('Lo snodo del percorso · chi è cittadino, davvero',
+    '<p class="intro">La Dichiarazione dice «gli uomini». Le leggi che la traducono in pratica disegnano un confine <b>molto più stretto</b>.</p>' +
+    riga([
+      bx('', 'Cittadini attivi', 'Uomini oltre i 25 anni che pagano un’imposta pari a tre giornate di lavoro. Votano.'),
+      bx('', 'Cittadini passivi', 'Hanno i diritti civili, non quelli politici.', 1),
+      bx('ch', 'Le donne', 'Fuori del tutto. Nel 1791 Olympe de Gouges riscrive la Dichiarazione al femminile.', 2),
+      bx('ch', 'Le colonie', 'La schiavitù resta in vigore. Dall’agosto 1791 Saint-Domingue insorge.', 3)
+    ]) +
+    finale('L’esclusione non è una dimenticanza da correggere più tardi: è scritta nella legge, ed è contestata già allora.', 4));
+
+  var S_COST91 = st('3 settembre 1791 · la Costituzione',
+    riga([
+      bx('', 'Legislativo', 'Un’Assemblea eletta, che fa le leggi. Il re non può scioglierla.'),
+      bx('', 'Esecutivo', 'Il re, che conserva un diritto di veto sospensivo sulle leggi.'),
+      bx('', 'Giudiziario', 'Magistratura elettiva, separata dagli altri due poteri.')
+    ]) +
+    bx('forte', 'Una macchina che ha bisogno di un re che ci creda', 'La monarchia costituzionale funziona solo se il sovrano accetta di essere un potere fra i tre. Luigi XVI ha già mostrato di non accettarlo: nel giugno 1791 ha tentato di lasciare il paese ed è stato fermato a Varennes. Viene rimesso sul trono da un’assemblea che ormai sa di non potersi fidare di lui.', 1, 'margin-top:22px;flex:none'));
+
+  var S_CLUB = st('1791 · i club: dove si fa politica fuori dall’aula',
+    '<p class="intro">Non sono partiti e non sono gruppi parlamentari: sono <b>associazioni</b> che discutono, stampano giornali e influenzano l’assemblea dall’esterno.</p>' +
+    riga([
+      bx('', 'Giacobini', 'Il club più esteso, con centinaia di sedi in tutta la Francia. Robespierre vi si afferma.'),
+      bx('', 'Foglianti', 'Nati da una scissione dei giacobini nel 1791. Difendono la monarchia costituzionale. La Fayette, Bailly.'),
+      bx('', 'Cordiglieri', 'Più radicali, radicati nei quartieri popolari di Parigi. Danton, Desmoulins, Marat.')
+    ]) +
+    '<p class="nota-piccola" style="font-size:23px;margin-top:20px">I raggruppamenti dentro l’assemblea (Montagna, Gironda, Pianura) sono un’altra cosa, e nascono dopo: si vedono nella prossima fase.</p>');
+
+  var S_GUERRA = st('Aprile 1792 · la guerra, e perché tutti la vogliono',
+    riga([
+      bx('', 'I girondini', 'Pensano che la guerra smaschererà i traditori e farà propagare la rivoluzione in Europa'),
+      bx('', 'Il re e la corte', 'Sperano nel contrario: che una sconfitta francese riporti il sovrano al potere pieno'),
+      bx('forte', 'Robespierre', 'È fra i pochi a opporsi: teme che la guerra produca un generale vittorioso e la fine della libertà')
+    ]) +
+    cit(ROBESPIERRE, ROBESPIERRE_RIF + ' ' + TRAD, 1, 'margin-top:22px;font-size:27px') +
+    finale('Il 20 aprile 1792 la Francia dichiara guerra all’Austria. Da qui in avanti nulla di ciò che accade è comprensibile senza la guerra.', 2));
+
+  var S_BRUNSWICK_ATT = '<p class="att-consegna" style="margin-bottom:12px">Sul telefono: il manifesto arriva a Parigi il 1° agosto 1792. Che effetto ottiene?</p>' +
+    cit(BRUNSWICK, BRUNSWICK_RIF + ' ' + TRAD, 0, 'font-size:26px');
+
+  var S_MONARCHIA = st('Estate 1792 · cade la monarchia',
+    tempo([
+      ['Luglio', 'Le sconfitte si accumulano. Il comandante austro-prussiano minaccia Parigi di rappresaglie se il re subirà violenza: l’effetto è opposto a quello voluto'],
+      ['10 agosto', 'Insurrezione parigina, assalto alle Tuileries. La monarchia è sospesa', '', 1],
+      ['2 – 6 settembre', 'Massacri nelle prigioni di Parigi: oltre un migliaio di detenuti uccisi nel panico dell’invasione', '', 2],
+      ['20 – 21 settembre', 'Vittoria di Valmy. Si riunisce la Convenzione, eletta a suffragio universale maschile, e proclama la Repubblica', 'rs', 3]
+    ]));
+
+  // ------------------------------------------------------------ attività
+  var ORDINI = { id: 'ordini', tipo: 'abbinamento', minuti: 2,
+    consegna: 'A quale ordine appartiene ciascuno?',
+    categorie: ['Clero', 'Nobiltà', 'Terzo stato'],
+    voci: [
+      { testo: 'Un banchiere parigino, fra gli uomini più ricchi del regno', atteso: 2 },
+      { testo: 'Il figlio cadetto di una famiglia nobile di provincia, senza terre né denaro', atteso: 1 },
+      { testo: 'Un vescovo, figlio di un marchese', atteso: 0 },
+      { testo: 'Un bracciante della Beauce', atteso: 2 },
+      { testo: 'Un magistrato che ha comprato una carica che dà la nobiltà', atteso: 1 },
+      { testo: 'Un curato di campagna che vive di uno stipendio modesto', atteso: 0 }
+    ] };
+  var CAHIERS = { id: 'cahiers', tipo: 'abbinamento', minuti: 2.5,
+    consegna: 'Inverno 1789: secondo voi, i cahiers de doléances chiedono queste cose o no?',
+    categorie: ['Lo chiedono', 'Non lo chiedono'],
+    voci: [
+      { testo: 'Che anche nobili e clero paghino le imposte', atteso: 0 },
+      { testo: 'La fine della monarchia', atteso: 1 },
+      { testo: 'Una giustizia più rapida e meno costosa', atteso: 0 },
+      { testo: 'Che la sovranità appartenga alla nazione', atteso: 1 },
+      { testo: 'Che si stabilisca chi ha diritto di votare', atteso: 1 },
+      { testo: 'L’abolizione dei diritti signorili più odiosi (caccia, monopoli)', atteso: 0 }
+    ] };
+
+  // ------------------------------------------------------------ i passi
+  var passi = [
+    { tipo: 'copertina', titolo: TITOLO,
+      note: '<p>Lascia il QR sullo schermo mentre la classe entra (Q lo riapre). Il portale apre la lezione già con il codice della classe.</p>' },
+
+    { titolo: 'Una società di ordini', html: S_ORDINI, minuti: 2.5,
+      note: '<p>Clic 1: la riga finale. Il privilegio è giuridico, non economico: spiega perché la ricchezza borghese non si traduce in potere politico. Il passo successivo lo mette alla prova con sei persone.</p>' },
+
+    { titolo: 'A quale ordine appartiene?', minuti: 2.5,
+      html: '<p class="att-consegna">Sul telefono: sei persone della Francia del 1788. A quale ordine appartiene ciascuna?</p>',
+      attivita: ORDINI,
+      note: '<p><b>Abbinamento</b> (2 min).</p><p><b>Ripresa</b>: in verde la collocazione attesa. <b>Punta il commento</b> sulle due voci che mettono alla prova la riga finale: il banchiere ricchissimo resta terzo stato, il cadetto squattrinato resta nobile. Poi il vescovo: è nobile di nascita ma appartiene al clero (alto clero nobile, basso clero povero). Il magistrato è nobiltà di toga: la nobiltà si poteva anche comprare con una carica.</p>' },
+
+    { titolo: 'Che cosa chiedono i cahiers?', minuti: 3,
+      html: '<p class="att-consegna">Sul telefono: inverno 1789. Che cosa chiedono i cahiers, e che cosa no?</p>',
+      attivita: CAHIERS,
+      note: '<p><b>Abbinamento</b> (2 min e mezzo), prima della slide che dà la risposta. Le sei voci vengono dalla tabella della Sintesi (paragrafo 1.1).</p><p><b>Ripresa</b>: <b>punta il commento</b> sulle voci «non lo chiedono» che la classe ha messo fra le richieste: sovranità della nazione, fine della monarchia, chi deve votare. Sono le cose che accadranno, e i quaderni non le chiedono. Poi la cautela della Sintesi: l’assenza di una richiesta prova che non era formulabile in quella sede, non che nessuno la pensasse. I cahiers mostrano il perimetro del dicibile, non un sondaggio d’opinione.</p><p>Non ho usato un cahier come fonte: la lettura ravvicinata di un quaderno resta alla scheda 3, se la userai.</p>' },
+
+    { titolo: 'Che cosa chiede la Francia', html: S_CHIEDE, minuti: 1.5,
+      note: '<p>Rilettura rapida dopo l’attività. Clic 1: la riga finale, principale antidoto anti-teleologico della Fase 1.</p>' },
+
+    { titolo: 'Come un’assemblea fiscale diventa altro', html: S_ASSEMBLEA, minuti: 3,
+      note: '<p>Clic 1-4: le tappe. Il 17 giugno è l’atto decisivo: una ridefinizione di chi rappresenta chi, compiuta con un voto. La rivoluzione politica è tenuta in vita due volte dall’intervento popolare (14 luglio, 5-6 ottobre): va detto che senza la piazza l’Assemblea sarebbe stata sciolta, e che quella piazza non vi è rappresentata.</p>' },
+
+    { titolo: 'Che cosa dice la Dichiarazione?', html: S_DICH_ATT, minuti: 2.5,
+      attivita: { id: 'dichiarazione', tipo: 'sondaggio', minuti: 1.5,
+        domanda: 'Chi è cittadino, secondo questi articoli?',
+        opzioni: ['Tutti gli esseri umani', 'Tutti i francesi, uomini e donne', 'I francesi maschi adulti', 'Chi paga le imposte', 'Il testo non lo dice'],
+        testo: DICH_DISP, testoAperto: true },
+      note: '<p><b>Sondaggio</b> (90 secondi) sui tre articoli, anche sui telefoni.</p><p><b>Ripresa</b>: l’ultima risposta. L’articolo 6 nomina «tutti i cittadini» ma non dice chi siano: il testo distingue diritti dell’uomo e diritti del cittadino e lascia alla legge di stabilire chi è cittadino. <b>Punta</b> sul fatto che in quello spazio passeranno tutte le esclusioni: è l’aggancio al passo sui cittadini attivi e passivi.</p><p><b>Traduzione di lavoro mia dal francese, non collazionata</b> con un’edizione italiana.</p>' },
+
+    { titolo: 'La Dichiarazione dei diritti', html: S_DICH, minuti: 2,
+      note: '<p>Il testo in alto è una parafrasi del deck: le parole della Dichiarazione sono nel passo precedente. Clic 1 e 2: seconda e terza colonna. La terza prepara il passo sul confine della cittadinanza: la pretesa universale rende misurabile la distanza fra ciò che il testo dice e ciò che la legge fa.</p>' },
+
+    { titolo: 'Rifare la Francia', html: S_RIFARE, minuti: 2.5,
+      note: '<p>Clic 1: il riquadro finale. L’ambivalenza non è un giudizio ma un fatto documentabile: i beni nazionali li compra chi ha capitale e credito; la legge Le Chapelier (1791) vieta coalizioni e sciopero. Prepara il modo in cui il percorso tratterà l’ambivalenza napoleonica.</p>' },
+
+    { titolo: 'La Chiesa: la prima frattura profonda', html: S_CHIESA, minuti: 2,
+      note: '<p>Clic 1-3. Il clero è su entrambi i fronti, e così le masse contadine. Il provvedimento nasce da una conseguenza contabile (un clero stipendiato dallo Stato è un corpo di funzionari), non da un disegno anticlericale. I sette vescovi su circa centotrenta vengono dalla Sintesi (paragrafo 1.5).</p>' },
+
+    { titolo: 'Quanti votano?', minuti: 1.5,
+      html: '<p class="att-consegna">Sul telefono: nel 1791, su 100 maschi adulti, quanti hanno il diritto di voto?</p>',
+      attivita: { id: 'quanti_votano', tipo: 'sondaggio', minuti: 1,
+        domanda: 'Nel 1791, su 100 maschi adulti francesi, quanti hanno il diritto di voto?',
+        opzioni: ['Circa 10', 'Circa 30', 'Circa 60', 'Circa 90'] },
+      note: '<p><b>Sondaggio-stima</b> (1 min). La risposta è nel passo successivo: circa 60 (4,3 milioni su circa 7).</p><p><b>Ripresa</b>: la sorpresa di solito va nei due sensi. Sono molti gli uomini che votano, più di quanto ci si aspetti; ma il passo successivo mostra quanti sono rispetto agli abitanti, e chi sceglie davvero i deputati.</p>' },
+
+    { titolo: 'I filtri del voto', html: S_FILTRI, minuti: 1.5,
+      note: '<p>Clic 1-3: le barre. <b>Punta</b> su due cose: i cittadini attivi sono circa sei uomini adulti su dieci, ma circa uno su sei abitanti; e il voto è a due gradi, quindi i deputati li scelgono poche decine di migliaia di elettori con un censo assai più alto.</p><p><b>Cifre</b>: 4,3 milioni su circa 7 vengono dalla Sintesi (paragrafo 1.6); i 28 milioni di abitanti sono la stima corrente per il 1789. Il deck avverte che le stime sui cittadini attivi variano: per questo sulla slide stanno come stime.</p>' },
+
+    { titolo: 'Chi è cittadino, davvero', html: S_CITTADINO, minuti: 2.5,
+      note: '<p><b>Slide-snodo</b>. Clic 1-4: le colonne, poi la riga finale. Il deck dice che i passivi sono «la maggioranza degli uomini adulti»: con le cifre della Sintesi (4,3 milioni attivi su circa 7) non è così, e ho tolto l’espressione dalla slide. <b>Controlla</b> quale delle due versioni vuoi tenere.</p><p>Gli argomenti per includere le donne (Condorcet, 1790; Olympe de Gouges, 1791) e i liberi di colore erano pubblici, formulati nella stessa lingua della Dichiarazione, e furono respinti. Il confine si muove anche nella direzione opposta: protestanti ed ebrei ottengono la piena cittadinanza fra il 1789 e il 1791.</p>' },
+
+    { titolo: 'La Costituzione del 1791', html: S_COST91, minuti: 2,
+      note: '<p>Clic 1: il riquadro. Varennes è qui perché conta ciò che fa alla costituzione: il re rientra il 25 giugno 1791 e la costituzione entra in vigore due mesi dopo, con tutti che sanno come stanno le cose.</p>' },
+
+    { titolo: 'I club', html: S_CLUB, minuti: 1.5,
+      note: '<p>I club stanno fuori dall’aula e nascono prima; gli schieramenti si formano nella Convenzione dal settembre 1792. Sono piani diversi.</p>' },
+
+    { titolo: 'Chi è contrario alla guerra?', minuti: 1.5,
+      html: '<p class="att-consegna">Sul telefono: aprile 1792, la Francia sta per dichiarare guerra all’Austria. Chi è contrario?</p>',
+      attivita: { id: 'guerra', tipo: 'sondaggio', minuti: 1,
+        domanda: 'Aprile 1792: chi è contrario alla guerra?',
+        opzioni: ['I girondini di Brissot', 'Il re e la corte', 'La Fayette', 'Robespierre', 'Nessuno: la vogliono tutti'] },
+      note: '<p><b>Sondaggio</b> (1 min), prima della slide.</p><p><b>Ripresa</b>: Robespierre, quasi solo. <b>Punta</b> sul fatto che girondini, corte e La Fayette vogliono la stessa guerra per ragioni opposte: la stessa decisione presa da schieramenti che ne attendono esiti incompatibili. Prepara la carta-condizione «guerra» della scheda 6.</p>' },
+
+    { titolo: 'La guerra, e perché tutti la vogliono', html: S_GUERRA, minuti: 2,
+      note: '<p>Clic 1: Robespierre. Clic 2: la riga finale. Sul generale vittorioso Robespierre aveva ragione con vent’anni di anticipo: si può dire, ma come aggancio alla Fase 3.</p><p><b>Traduzione di lavoro mia dal francese, non collazionata.</b></p>' },
+
+    { titolo: 'Il manifesto di Brunswick', html: S_BRUNSWICK_ATT, minuti: 2,
+      attivita: { id: 'brunswick', tipo: 'sondaggio', minuti: 1.5, saltabile: true,
+        domanda: 'Il manifesto arriva a Parigi il 1° agosto 1792. Che effetto ottiene?',
+        opzioni: ['Protegge il re: nessuno osa più toccarlo', 'Divide i parigini fra chi ha paura e chi no', 'Lega la sorte del re a quella del nemico e ne accelera la caduta'],
+        testo: BRUNSWICK_DISP, testoAperto: true },
+      note: '<p><b>Sondaggio</b> (90 secondi), saltabile con S.</p><p><b>Ripresa</b>: la terza risposta. Il manifesto, legando la sorte del re a quella delle armate nemiche, diede l’argomento migliore a chi voleva abbattere la monarchia; nove giorni dopo, il 10 agosto. <b>Punta</b> su un meccanismo che tornerà: la minaccia straniera non intimidisce una popolazione mobilitata, la radicalizza.</p><p><b>Traduzione di lavoro mia dal francese, non collazionata.</b></p>' },
+
+    { titolo: 'Cade la monarchia', html: S_MONARCHIA, minuti: 2,
+      note: '<p>Clic 1-3. I massacri di settembre vanno detti: fanno parte del passaggio alla repubblica. <b>Cifra</b>: il deck dà 1.100-1.400 vittime, la Sintesi «fra mille e millecinquecento»; sulla slide ho messo «oltre un migliaio», che sta in entrambe. In maggioranza detenuti comuni; le autorità non intervengono.</p><p>Nessuno, nell’aprile 1792, aveva dichiarato guerra per fondare una repubblica.</p>' },
+
+    { titolo: TITOLO, html: chiusura('In tre anni la sovranità è passata dal re alla nazione. Ma il confine di chi vi appartiene è stato disegnato stretto, e la guerra ha appena cominciato a spostarlo.'), minuti: 1,
+      note: '<p>Chiusura che consegna alla Fase 2. Clic 1: le righe finali. La sovranità ha cambiato titolare (prima metà della domanda); il confine della cittadinanza resta aperto (seconda metà); la guerra è la variabile che la fase successiva eredita.</p>' }
+  ];
+
+  Aula.avvia({
+    titolo: TITOLO,
+    sottotitolo: '1789 – 1792 · Da un’assemblea sulle tasse alla caduta della monarchia · Storia IV · Percorso 2, Fase 1',
+    percorso: 'lezioni_storia_rivoluzione_apertura',
+    database: DB_URL,
+    passi: passi
+  });
+})();
+</script>
+</body>
+</html>
