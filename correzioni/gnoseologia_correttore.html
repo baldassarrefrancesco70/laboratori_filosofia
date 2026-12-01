@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Correttore gnoseologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, classroom projection
+   IDEA a lavagna shown on the LIM: one question at a time, revealed by the teacher's clicks
+   PICTURE the question itself, set large, with the philosopher's colour as a vertical band
+   COLOUR ground white / night #17181a, ink near-black, philosopher colours (Cartesio blue, Locke green, Hume ochre, Kant violet), green for the right answer
+   TYPE Source Serif 4 for the text on the board + IBM Plex Sans for options and controls
+   LAYOUT full-height board: small header line, the text, then options/elements growing below; command bar fixed at the bottom; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181a);--ink:light-dark(#1b1b1d,#ececee);--mut:light-dark(#5e5f66,#a3a4ab);--line:light-dark(#dcdde2,#34363b);--soft:light-dark(#f4f4f6,#212226);
+--cartesio:light-dark(#2F5D8A,#86b0dc);--locke:light-dark(#3C7A4B,#86c897);--hume:light-dark(#A8661A,#e3a964);--kant:light-dark(#7A3E8A,#c79ad6);--ok:light-dark(#1d7a3a,#6fd18d);--okbg:light-dark(#e6f4ea,#1d3325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding-block:clamp(20px,3.5vw,48px) 24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.board{max-width:1120px;margin:0 auto;position:relative;padding-left:22px}
+.band{position:absolute;left:0;top:4px;bottom:4px;width:8px;border-radius:4px;background:var(--strip)}
+.head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;color:var(--mut);font-size:15px;margin-bottom:14px}
+.head b{color:var(--ink);font-weight:600}
+.aut{font-weight:600}
+.testo{font:400 clamp(24px,3.2vw,40px)/1.28 "Source Serif 4",Georgia,serif;margin:0 0 10px;max-width:34em}
+.q{font-size:clamp(17px,1.7vw,21px);color:var(--mut);margin:0 0 18px}
+.opz{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.opz li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:clamp(17px,1.7vw,22px);line-height:1.4;transition:background .25s,border-color .25s,opacity .25s}
+.opz .l{font-weight:600;color:var(--mut)}
+.opz li.ok{background:var(--okbg);border-color:var(--ok)}
+.opz li.ok .l{color:var(--ok)}
+.opz li.no{opacity:.45}
+.sp{margin-top:16px;padding:14px 18px;border-left:4px solid var(--ok);background:var(--soft);border-radius:0 10px 10px 0;font-size:clamp(16px,1.5vw,19px)}
+.sp b{color:var(--ok)}
+.el{list-style:none;counter-reset:e;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.el li{counter-increment:e;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 16px;background:var(--soft);border-radius:10px;font-size:clamp(18px,1.8vw,23px);line-height:1.4;animation:in .3s ease-out}
+.el li::before{content:counter(e);font-weight:600;color:var(--strip-solid)}
+.rif{margin-top:14px;color:var(--mut);font-size:15px}
+.wait{margin-top:22px;color:var(--mut);font-size:15px;font-style:italic}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.el li{animation:none}.opz li{transition:none}}
+.bar{border-top:1px solid var(--line);background:var(--bg);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid var(--kant);outline-offset:2px}
+.pos{margin-left:auto;color:var(--mut);font-size:15px;white-space:nowrap}
+select{max-width:100%}
+@media(max-width:600px){.board{padding-left:16px}.band{width:6px}.pos{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<main><div class="board" id="board"></div></main>
+<div class="bar">
+<button id="prev" aria-label="Indietro">← Indietro</button>
+<button id="next" class="pri">Avanti →</button>
+<select id="vai" aria-label="Vai alla domanda"></select>
+<span class="pos" id="pos"></span>
+</div>
+<script>
+{
+const S = [{"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.1", "aut": ["Cartesio"], "testo": "Accogliere come vero solo ciò che si presenta alla mente in modo chiaro e distinto.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Analisi", "Evidenza", "Sintesi", "Enumerazione"], "g": 1, "sp": "È la prima e fondamentale regola del metodo di Cartesio. L’analisi divide i problemi, la sintesi procede dal semplice al complesso, l’enumerazione controlla che nulla sia stato tralasciato.", "rif": "1.3"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.2", "aut": ["Cartesio"], "testo": "Dubbio che si estende a ogni cosa, anche alle verità matematiche.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Dubbio metodico", "Scetticismo", "Dubbio iperbolico", "Genio maligno"], "g": 2, "sp": "Il dubbio diventa universale, cioè iperbolico, quando l’ipotesi del genio maligno rende dubbie anche le verità matematiche. Il dubbio metodico è il dubbio come strumento; il genio maligno è l’ipotesi che lo rende iperbolico; lo scetticismo fa del dubbio un punto d’arrivo.", "rif": "1.4"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.3", "aut": ["Cartesio"], "testo": "Per Cartesio, idee che sembrano venire dall’esterno, estranee all’io, come quelle di albero o di pietra.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Innate", "Fattizie", "Chiare e distinte", "Avventizie"], "g": 3, "sp": "Le idee avventizie sembrano venire dall’esterno. Le innate sono presenti in noi da sempre (per esempio l’idea di Dio); le fattizie le formiamo noi combinando altre idee (l’ippogrifo).", "rif": "1.5"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.4", "aut": ["Cartesio"], "testo": "Divisione della realtà in due sostanze eterogenee, pensante ed estesa.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Dualismo", "Meccanicismo", "Razionalismo", "Determinismo"], "g": 0, "sp": "È il dualismo cartesiano: res cogitans e res extensa. Il meccanicismo (e il determinismo che ne segue) riguarda solo il mondo fisico; il razionalismo è la corrente che vede nella ragione lo strumento della verità.", "rif": "1.7"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.5", "aut": ["Locke"], "testo": "Qualità che esistono realmente nei corpi, come estensione, figura e movimento.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Qualità secondarie", "Idee di sensazione", "Qualità primarie", "Modi"], "g": 2, "sp": "Le qualità primarie esistono nei corpi; le secondarie (colori, suoni, sapori) esistono solo finché c’è un soggetto che le percepisce. Locke riprende la distinzione da Galilei e Cartesio.", "rif": "1.10"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.6", "aut": ["Hume"], "testo": "Percezione vivida e forte, come una sensazione o un’emozione nel momento in cui la si prova.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Idea", "Credenza", "Associazione", "Impressione"], "g": 3, "sp": "Per Hume le impressioni sono le percezioni vivide e forti; le idee ne sono le copie sbiadite, nel pensiero e nel ricordo.", "rif": "1.11"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.7", "aut": ["Kant"], "testo": "Ipotesi per cui non è la conoscenza a regolarsi sugli oggetti, ma gli oggetti sul soggetto.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Criticismo", "Rivoluzione copernicana", "Io penso", "Deduzione trascendentale"], "g": 1, "sp": "È la rivoluzione copernicana di Kant: come Copernico fa ruotare lo spettatore anziché le stelle, Kant ribalta il rapporto tra soggetto e oggetto. Il criticismo è il nome dell’intera filosofia kantiana.", "rif": "1.13"}, {"k": "chiusa", "sez": "Parte 0 · Concetti chiave", "n": "0.8", "aut": ["Kant"], "testo": "Ciò che riguarda le condizioni a priori che rendono possibile l’esperienza.", "q": "Quale termine corrisponde a questa definizione?", "opz": ["Regolativo", "Sintetico", "Trascendentale", "Dialettico"], "g": 2, "sp": "Trascendentale non significa «che va oltre l’esperienza»: indica ciò che riguarda le condizioni a priori del conoscere, cioè il nostro modo di conoscere gli oggetti.", "rif": "1.13"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 1 · La realtà simulata", "aut": ["Cartesio"], "testo": "Marco, dopo aver visto un film sulla realtà simulata, dice: «Se tutto ciò che vedo potrebbe essere una simulazione, non posso essere certo di niente». Che cosa gli risponderebbe Cartesio?", "q": "", "opz": ["Ha ragione: se il dubbio arriva fino alla matematica, nessuna certezza resiste e conviene sospendere ogni giudizio, come gli scettici.", "Ha torto: i sensi, controllati con attenzione e confrontati fra loro, permettono di distinguere con sicurezza la realtà dalla simulazione.", "Ha torto: anche se tutto fosse simulato, è certo che lui, mentre dubita, esiste come cosa che pensa; il dubbio stesso lo conferma.", "Ha torto: anche nel sogno due più tre fa cinque, e le verità matematiche bastano a escludere che tutto sia un inganno."], "g": 2, "sp": "Per essere ingannato devo esistere: il dubbio stesso conferma la mia esistenza (cogito). Il dubbio di Cartesio è metodico, non un punto d’arrivo come per gli scettici; tra sogno e veglia non c’è un criterio sicuro; con l’ipotesi del genio maligno anche le verità matematiche diventano dubbie.", "rif": "1.4"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 1", "aut": ["Cartesio"], "testo": "Perché, per Cartesio, questa prima certezza riguarda la mente e non il corpo?", "el": ["dell’esistenza dei corpi, compreso il proprio, si può ancora dubitare;", "sono certo di esistere solo come cosa che pensa (res cogitans)."], "rif": "1.4"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 2 · La risposta affrettata", "aut": ["Cartesio"], "testo": "Durante un’interrogazione Sara risponde subito, sicura di sé, prima di aver capito bene la domanda, e sbaglia. Come spiegherebbe Cartesio il suo errore?", "q": "", "opz": ["La volontà, più estesa dell’intelletto, ha dato l’assenso a qualcosa che non le appariva ancora chiaro e distinto.", "L’intelletto le ha presentato come chiara e distinta un’idea falsa, perché Dio ha dato all’uomo facoltà conoscitive imperfette.", "I sensi l’hanno ingannata, perché colori, suoni e sapori non esistono nei corpi e così confondono il giudizio.", "Ha applicato al giudizio la seconda massima della morale provvisoria: restare ferma e risoluta anche sull’opinione più dubbia."], "g": 0, "sp": "L’errore nasce dall’incontro tra un intelletto limitato e una volontà libera e più estesa: è una precipitazione della volontà, che dà l’assenso a ciò che non è evidente. Dio non può averci dato facoltà che sbagliano se usate bene; la fermezza della morale provvisoria vale per l’azione, non per la ricerca della verità.", "rif": "1.6 (e 1.8)"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 2", "aut": ["Cartesio"], "testo": "Perché, per Cartesio, l’errore non dipende da Dio?", "el": ["Dio è perfetto e non inganna: le facoltà che ci ha dato non sbagliano, se usate bene;", "l’errore è un cattivo uso del libero arbitrio."], "rif": "1.6 (e 1.8)"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 3 · Scritto nella mente?", "aut": ["Locke"], "testo": "In un dibattito qualcuno sostiene: «Il principio di non contraddizione è scritto nella mente di ogni uomo fin dalla nascita». Che cosa risponderebbe Locke?", "q": "", "opz": ["È vero per i principi logici, che sono uguali ovunque, ma non per quelli morali, che cambiano da un popolo all’altro.", "È vero, ma il principio diventa cosciente solo con l’età della ragione, quando la mente è abbastanza matura da coglierlo.", "Non si può decidere: della mente, come di ogni sostanza, abbiamo solo un’idea supposta ma sconosciuta, e la questione resta aperta.", "Se fosse innato, ne sarebbero coscienti anche i bambini e chi non ha istruzione; ma non è così: la mente nasce come un foglio bianco."], "g": 3, "sp": "Un’idea esiste solo quando è pensata: le idee innate dovrebbero trovarsi in tutti, anche nei bambini, che invece non ne hanno coscienza. La critica vale sia per i principi logici sia per quelli morali, e l’argomento dell’età della ragione non basta, perché con l’età della ragione si acquistano anche conoscenze che nessuno ritiene innate.", "rif": "1.10"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 3", "aut": ["Locke"], "testo": "Da dove vengono allora, per Locke, tutte le nostre idee?", "el": ["dall’esperienza esterna (sensazione) e interna (riflessione);", "la mente riceve passivamente le idee semplici e le combina in idee complesse."], "rif": "1.10"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 4 · L’interruttore", "aut": ["Hume"], "testo": "«Ogni volta che ho premuto questo interruttore, la luce si è accesa: domani sarà lo stesso.» Che cosa direbbe Hume di questa previsione?", "q": "", "opz": ["È certa, perché dall’idea di un interruttore collegato a una lampada si può dedurre con la sola ragione che la luce deve accendersi.", "Non è certa, ma solo attesa: nasce dall’abitudine di vedere i due fatti uno dopo l’altro, e pensare il contrario non è contraddittorio.", "È certa, perché l’esperienza ripetuta tante volte dimostra che tra la pressione e la luce esiste una connessione necessaria.", "Non è certa, perché Hume dimostra che interruttore e luce non esistono davvero: esistono solo le nostre impressioni di essi."], "g": 1, "sp": "La causalità non si fonda sulla logica (l’effetto non si deduce dalla causa) né sull’esperienza (che mostra solo successioni): la connessione necessaria nasce dall’abitudine. Hume non dimostra che il mondo esterno non esiste: mostra che non si può giustificare.", "rif": "1.11"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 4", "aut": ["Hume"], "testo": "Perché, per Hume, l’esperienza passata non basta a garantire il futuro?", "el": ["l’esperienza mostra solo che un fatto è seguito a un altro, non che deve seguirlo;", "ogni argomento tratto dall’esperienza presuppone già che il futuro somigli al passato."], "rif": "1.11"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 5 · Sempre io?", "aut": ["Hume"], "testo": "Giulia guarda le sue foto di quando aveva dieci anni: «Sono cambiata in tutto, eppure sono sempre io». Che cosa direbbe Hume?", "q": "", "opz": ["Ha ragione: sotto i cambiamenti resta una sostanza spirituale identica, anche se non la percepiamo direttamente con i sensi.", "Ha ragione: l’identità della persona sta nella coscienza che accompagna i suoi stati, perché non solo percepisce, ma percepisce di percepire.", "Non ha alcuna impressione di un io stabile: percepisce solo stati che si succedono, e l’io che si attribuisce è un fascio di percezioni.", "L’io che sente di essere è la struttura comune che unifica tutte le rappresentazioni: non una sostanza, ma un’attività di sintesi."], "g": 2, "sp": "Per Hume non c’è alcuna impressione della sostanza spirituale: percepiamo solo stati che passano sulla coscienza come su un teatro, e l’io è un fascio di percezioni. La sostanza pensante è la posizione di Cartesio, l’identità fondata sulla coscienza quella di Locke, l’io come attività di sintesi quella di Kant.", "rif": "1.11"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 5", "aut": ["Hume"], "testo": "Perché, secondo Hume, continuiamo comunque a credere in un io stabile e in un mondo esterno?", "el": ["la credenza è un sentimento, una disposizione istintiva della natura umana, non un atto della ragione;", "è ineliminabile: Hume mostra che non si può giustificare, non che sia falsa."], "rif": "1.11"}, {"k": "chiusa", "sez": "Parte A · L’essenziale", "n": "Caso 6 · La causa che non si conosce", "aut": ["Kant"], "testo": "Un fisico osserva un fenomeno che nessuno sa ancora spiegare, ma è sicuro che una causa ci sia. Che cosa direbbe Kant?", "q": "", "opz": ["Fa bene: la causalità è una categoria a priori dell’intelletto e vale per ogni fenomeno; quale sia la causa va invece chiesto all’esperienza.", "Sbaglia: la causalità è un’abitudine, e per un fenomeno mai osservato prima l’abitudine non si è ancora potuta formare.", "Fa bene: la causa sta nella cosa in sé, e la ragione, se procede con metodo, può arrivare a conoscerla con certezza.", "Fa bene: la ragione unifica tutti i fenomeni nell’idea di mondo, e questa idea garantisce a priori che ogni singolo fenomeno abbia la sua causa."], "g": 0, "sp": "Lo scienziato kantiano non sa a priori quali siano le cause dei fenomeni, ma sa con certezza che ogni fenomeno avrà una causa: la causalità è una categoria dell’intelletto. La causalità come abitudine è la tesi di Hume; la cosa in sé non è conoscibile; le idee della ragione hanno solo funzione regolativa e non danno conoscenza.", "rif": "1.13"}, {"k": "aperta", "sez": "Parte A · Motivazione", "n": "Caso 6", "aut": ["Kant"], "testo": "Perché questa certezza vale per i fenomeni ma non per la cosa in sé?", "el": ["le categorie sono forme del soggetto e funzionano solo applicate ai dati dei sensi;", "la cosa in sé è indipendente dalle nostre forme: pensabile, ma non conoscibile."], "rif": "1.13"}, {"k": "aperta", "sez": "Parte B · Capire e collegare", "n": "B1", "aut": ["Hume", "Kant"], "testo": "Per Hume la matematica è certa ma non dice nulla del mondo; per Kant vale necessariamente per la natura. Spiega le due posizioni e che cosa le distingue.", "el": ["per Hume la matematica è fatta di relazioni di idee, fondate sul solo pensiero e sul principio di non contraddizione;", "per questo è certa, ma non parla del mondo: le verità di Euclide varrebbero anche se non esistessero cerchi o triangoli;", "per Kant la matematica è sintetica a priori e si fonda su spazio e tempo, forme a priori della sensibilità;", "poiché i fenomeni ci appaiono sempre nello spazio e nel tempo, la matematica vale necessariamente per essi, ma solo per il fenomeno."], "rif": "1.11, 1.13"}, {"k": "aperta", "sez": "Parte B · Capire e collegare", "n": "B2", "aut": ["Cartesio", "Locke"], "testo": "Cartesio e Locke sono entrambi certi che esistano cose fuori di noi, ma per vie diverse. Spiega le due vie e che cosa, per Locke, resta soltanto probabile.", "el": ["per Cartesio il cogito rende certo solo l’io: sul mondo esterno pesa ancora l’ipotesi del genio maligno;", "Dio, che è perfetto e non inganna, garantisce le idee chiare e distinte e quindi l’esistenza del mondo (dall’io a Dio, da Dio al mondo);", "per Locke l’esistenza delle cose esterne è certa per sensazione, ma solo nell’istante in cui le percepiamo;", "che le cose continuino a esistere quando non le percepiamo è ragionevole, ma soltanto probabile."], "rif": "1.5, 1.10"}];
+const V = {Cartesio:'--cartesio',Locke:'--locke',Hume:'--hume',Kant:'--kant'};
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const L = 'abcd';
+const passi = s => s.k==='chiusa' ? 3 : 1 + s.el.length;
+let i = 0, p = 0;
+function strip(a){ if(a.length===1) return 'var('+V[a[0]]+')'; const n=a.length; return 'linear-gradient(to bottom,'+a.map((x,j)=>'var('+V[x]+') '+(100*j/n)+'% '+(100*(j+1)/n)+'%').join(',')+')'; }
+function draw(){
+  const s = S[i], b = document.getElementById('board');
+  b.style.setProperty('--strip', strip(s.aut));
+  b.style.setProperty('--strip-solid', 'var('+V[s.aut[0]]+')');
+  let h = '<div class="band"></div><div class="head"><b>'+esc(s.sez)+'</b><span>'+esc(s.n)+'</span><span class="aut" style="color:var('+V[s.aut[0]]+')">'+s.aut.map(esc).join(' · ')+'</span></div>';
+  h += '<p class="testo">'+esc(s.testo)+'</p>';
+  if (s.k==='chiusa'){
+    if (s.q) h += '<p class="q">'+esc(s.q)+'</p>';
+    if (p>=1){
+      h += '<ol class="opz">'+s.opz.map((o,j)=>'<li class="'+(p>=2?(j===s.g?'ok':'no'):'')+'"><span class="l">'+L[j]+')</span><span>'+esc(o)+'</span></li>').join('')+'</ol>';
+    } else h += '<p class="wait">Leggete con attenzione. Al clic successivo compaiono le opzioni.</p>';
+    if (p>=2) h += '<div class="sp"><b>Risposta: '+L[s.g]+'.</b> '+esc(s.sp)+'</div><p class="rif">Sintesi, § '+esc(s.rif)+'</p>';
+  } else {
+    if (p===0) h += '<p class="wait">Che cosa doveva contenere una buona risposta? Al clic successivo compare il primo elemento.</p>';
+    else h += '<ol class="el">'+s.el.slice(0,p).map(e=>'<li><span>'+esc(e.replace(/;$/,'').replace(/^./,c=>c.toUpperCase()))+'</span></li>').join('')+'</ol>';
+    if (p===s.el.length) h += '<p class="rif">Sintesi, § '+esc(s.rif)+'</p>';
+  }
+  b.innerHTML = h;
+  const last = b.querySelector('.sp') || b.querySelector('.el li:last-child');
+  if (last && p>0) last.scrollIntoView({block:'nearest'});
+  document.getElementById('prev').disabled = i===0 && p===0;
+  const fine = i===S.length-1 && p===passi(s)-1;
+  const nx = document.getElementById('next');
+  nx.disabled = fine;
+  nx.textContent = p===passi(s)-1 ? 'Domanda successiva →' : (s.k==='chiusa' ? (p===0?'Mostra le opzioni →':'Mostra la risposta →') : 'Elemento successivo →');
+  document.getElementById('pos').textContent = (i+1)+' di '+S.length;
+  document.getElementById('vai').value = i;
+  try{ localStorage.setItem('corr-gnos', JSON.stringify([i,p])); }catch(e){}
+}
+function avanti(){ if (p < passi(S[i])-1) p++; else if (i < S.length-1){ i++; p=0; document.querySelector('main').scrollTop=0; } draw(); }
+function indietro(){ if (p>0) p--; else if (i>0){ i--; p=passi(S[i])-1; } draw(); }
+document.getElementById('next').onclick = avanti;
+document.getElementById('prev').onclick = indietro;
+const sel = document.getElementById('vai');
+sel.innerHTML = S.map((s,j)=>'<option value="'+j+'">'+esc((s.k==='aperta' && s.sez.startsWith('Parte A') ? 'Motivazione '+s.n : s.n))+'</option>').join('');
+sel.onchange = () => { i = +sel.value; p = 0; draw(); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName==='SELECT') return;
+  if (['ArrowRight',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); avanti(); }
+  if (['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); indietro(); }
+});
+try{ const s = JSON.parse(localStorage.getItem('corr-gnos')||'null'); if (s && S[s[0]]){ i=s[0]; p=Math.min(s[1],passi(S[i])-1); } }catch(e){}
+draw();
+}
+</script>
+</body>
+</html>
