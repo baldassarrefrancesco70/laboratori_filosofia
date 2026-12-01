@@ -73,12 +73,36 @@
       "percorso": "lezioni_filosofia_popper_societa_aperta"
     },
     {
+      "file": "storia_napoleone.html",
+      "titolo": "Napoleone (1796-1815)",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Storia IV, Percorso 2, Fase 3): come si diventa Napoleone, Campoformio, brumaio, il Consolato, i plebisciti, il Codice civile, la schiavitù ripristinata, l'Europa napoleonica, la coscrizione, la Spagna, il crollo e le due letture. Fonti minime, due dipinti, una tabella.",
+      "percorso": "lezioni_storia_napoleone"
+    },
+    {
+      "file": "storia_rivoluzione_apertura.html",
+      "titolo": "L'apertura della Rivoluzione (1789-1792)",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Storia IV, Percorso 2, Fase 1): società di ordini, cahiers, 1789, la Dichiarazione, rifare la Francia, la frattura religiosa, cittadini attivi e passivi, la costituzione del 1791, la guerra e la caduta della monarchia. Fonti minime e una tabella.",
+      "percorso": "lezioni_storia_rivoluzione_apertura"
+    },
+    {
       "file": "storia_settecento.html",
       "titolo": "L'Europa del Settecento",
       "materia": "storia",
       "classe": "quarta",
       "descrizione": "Lezione interattiva (Storia IV, Percorso 2, Fase 0): guerra ed equilibrio, le cinque macchine di potere, l'Illuminismo come metodo, le riforme e i privilegi, perché in Francia la strada si chiude. Fonti minime, carte e una tabella.",
       "percorso": "lezioni_storia_settecento"
+    },
+    {
+      "file": "storia_terrore.html",
+      "titolo": "La Repubblica e il Terrore (1792-1799)",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Storia IV, Percorso 2, Fase 2): la Convenzione e il suffragio, il processo al re, il 1793 e le misure eccezionali, il Terrore e le sue due letture, la leva in massa, la schiavitù abolita, termidoro, il Direttorio e il 18 brumaio. Fonti minime, una carta e una tabella.",
+      "percorso": "lezioni_storia_terrore"
     },
     {
       "file": "storia_costituzione_genere.html",
