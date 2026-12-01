@@ -49,6 +49,14 @@
       "percorso": "lezioni_filosofia_marx_capitale"
     },
     {
+      "file": "filosofia_marx_correzione_verifica.html",
+      "titolo": "Marx · correzione della verifica",
+      "materia": "filosofia",
+      "classe": "quinta",
+      "descrizione": "Correzione in classe (Filosofia V) della verifica scritta su Marx: sei casi, una risposta per volta con il perché è sbagliata o giusta e un passo di Marx, poi la guida alla Parte B sulle Tesi su Feuerbach. Non raccoglie risposte.",
+      "percorso": ""
+    },
+    {
       "file": "filosofia_marx_liberalismo.html",
       "titolo": "Marx · la critica del liberalismo",
       "materia": "filosofia",
