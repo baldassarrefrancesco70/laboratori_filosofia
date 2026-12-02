@@ -1,0 +1,48 @@
+/* Portali «Lezioni interattive» e «Quiz»: stile comune. Ogni pagina sceglie il suo colore con --po e --po-scuro. */
+body.portale{margin:0;background:#F6F6F4;color:var(--testo);font-family:var(--sans);font-size:17px}
+.p-testata{background:var(--po);color:#fff;padding:18px 32px}
+.p-testata h1{margin:0;font-size:28px}
+.p-testata p{margin:4px 0 0;opacity:.9;font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:20px 20px 60px}
+.tenue{color:var(--tenue)}
+
+/* PIN */
+.pin{max-width:360px;margin:60px auto;text-align:center}
+.pin input{font-size:32px;width:200px;text-align:center;letter-spacing:10px;padding:8px;border:2px solid var(--bordo);border-radius:8px}
+.pin .err{color:var(--po-scuro);min-height:1.4em;margin-top:10px;font-weight:700}
+
+button.p{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:2px solid var(--po);background:#fff;color:var(--po-scuro);cursor:pointer}
+button.p.pieno{background:var(--po);color:#fff}
+button.p:disabled{opacity:.5;cursor:default}
+
+/* Scelta di anno e disciplina */
+.po-scelta{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:flex-end;background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.po-gruppo .po-et{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--tenue);margin:0 0 6px}
+.po-bottoni{display:flex;gap:8px;flex-wrap:wrap}
+.po-bottoni button{font:inherit;font-weight:700;font-size:19px;min-height:52px;min-width:84px;padding:8px 18px;border-radius:10px;border:2px solid var(--po);background:#fff;color:var(--po-scuro);cursor:pointer}
+.po-bottoni button small{font-weight:400;font-size:14px;opacity:.8;margin-left:4px}
+.po-bottoni button[aria-pressed=true]{background:var(--po);color:#fff}
+.po-bottoni button:disabled{opacity:.35;cursor:default}
+.po-invito{text-align:center;color:var(--tenue);font-size:18px;padding:36px 12px;border:2px dashed var(--bordo);border-radius:12px}
+.po-titolo{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px;border-bottom:3px solid var(--po);padding-bottom:4px}
+.po-titolo h2{margin:0;font-size:24px;color:var(--po-scuro)}
+.po-titolo span{color:var(--tenue);font-size:15px}
+
+/* Schede compatte */
+.po-voce{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--bordo);border-left:5px solid var(--po);border-radius:0;padding:10px 14px;margin-bottom:8px}
+.po-voce .t{font-weight:700;font-size:17px;line-height:1.3}
+.po-voce .d{color:var(--tenue);font-size:14px;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.po-voce .classi{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.po-voce .classi a{display:inline-block;min-width:58px;text-align:center;font-weight:700;font-size:18px;padding:9px 14px;border-radius:8px;background:var(--po);color:#fff;text-decoration:none}
+.po-voce .classi a:hover,.po-voce .classi a:focus{background:var(--po-scuro)}
+.po-voce .classi .vuoto{color:var(--tenue);font-size:14px}
+
+.msg{padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}
+.msg.err{background:#FDECEC;color:#8A1414}
+.msg.ok{background:#EAF5EA;color:#1E5E22}
+
+@media (max-width:640px){
+  .p-testata{padding:14px 16px}
+  .po-voce{grid-template-columns:1fr}
+  .po-voce .classi{justify-content:flex-start}
+}
