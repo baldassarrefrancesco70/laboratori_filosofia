@@ -15,7 +15,7 @@ def leggi(f, tipologia='lezione'):
     if campi.get('tipologia') != tipologia:
         return None
     m = PERCORSO.search(testo)
-    return {
+    voce = {
         'file': f.name,
         'titolo': campi.get('titolo') or f.stem,
         'materia': campi.get('materia', ''),
@@ -23,6 +23,10 @@ def leggi(f, tipologia='lezione'):
         'descrizione': campi.get('descrizione', ''),
         'percorso': m.group(1) if m else '',
     }
+    # le correzioni delle verifiche (portale:uso = correzione) stanno in una sezione a parte del portale
+    if campi.get('uso') == 'correzione':
+        voce['uso'] = 'correzione'
+    return voce
 
 def scrivi(nome, chiave, tipologia):
     voci = [v for v in (leggi(f, tipologia) for f in sorted(CARTELLA.glob('*.html')) if f.name != 'index.html') if v]
@@ -35,7 +39,7 @@ def scrivi(nome, chiave, tipologia):
         print(f'{nome} aggiornato: {len(voci)} voci')
     else:
         print(f'{nome} invariato: {len(voci)} voci')
-    senza = [v['file'] for v in voci if not v['classe'] or not v['percorso']]
+    senza = [v['file'] for v in voci if not v['classe'] or (not v['percorso'] and v.get('uso') != 'correzione')]
     if senza:
         print('ATTENZIONE, manca portale:classe o percorso in:', ', '.join(senza), file=sys.stderr)
 

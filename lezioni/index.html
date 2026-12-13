@@ -65,11 +65,17 @@
   function disegna() {
     main.innerHTML = '';
     main.appendChild(el('p', 'tenue', 'Anno scolastico ' + Portale.AS_LEGGIBILE + '. Scegli anno e disciplina, poi tocca la classe: la lezione si apre con il QR per gli studenti. ' +
-      'Riaprendo la stessa classe, anche da un altro computer, la lezione riprende dal passo in cui ti eri fermato.'));
+      'Riaprendo la stessa classe, anche da un altro computer, la lezione riprende dal passo in cui ti eri fermato. Le correzioni delle verifiche sono in fondo e si aprono con «Apri».'));
     var c = el('div'); main.appendChild(c);
     Portale.scelta({
       contenitore: c, voci: INDICE, classi: CLASSI, nome: ['lezione', 'lezioni'], chiave: 'portale-lezioni:scelta',
+      gruppi: [
+        { filtro: function (l) { return l.uso !== 'correzione'; } },
+        { titolo: 'Correzioni delle verifiche', nome: ['correzione', 'correzioni'], filtro: function (l) { return l.uso === 'correzione'; } }
+      ],
       pulsanti: function (l, elenco) {
+        // le correzioni si proiettano soltanto: niente sessione di classe
+        if (l.uso === 'correzione') return [{ testo: 'Apri', href: l.file, title: 'Apri la correzione' }];
         return elenco.map(function (k) {
           var cod = codiceSessione(k.codice);
           return { testo: k.etichetta, href: l.file + '?s=' + encodeURIComponent(cod) + (PROVA ? '&db=' + encodeURIComponent(DB) : ''), title: 'Apri per la ' + k.etichetta + ' (sessione ' + cod + ')' };
