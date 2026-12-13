@@ -1,6 +1,22 @@
 {
   "lezioni": [
     {
+      "file": "filosofia_gnoseologia_correzione_verifica_a.html",
+      "titolo": "Problema gnoseologico · correzione della verifica A",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Correzione in classe (Filosofia IV) della verifica A sul problema gnoseologico: concetti chiave, sei casi con la motivazione e Parte B, una risposta per volta. Non raccoglie risposte.",
+      "percorso": ""
+    },
+    {
+      "file": "filosofia_gnoseologia_correzione_verifica_b.html",
+      "titolo": "Problema gnoseologico · correzione della verifica B",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Correzione in classe (Filosofia IV) della verifica B sul problema gnoseologico: concetti chiave, casi e risposte brevi, analisi di un testo, confronto, argomentazione e Parte B. Non raccoglie risposte.",
+      "percorso": ""
+    },
+    {
       "file": "filosofia_hume_causalita.html",
       "titolo": "Domani sorgerà il sole? Hume e la causalità",
       "materia": "filosofia",
