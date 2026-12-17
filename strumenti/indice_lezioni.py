@@ -23,6 +23,10 @@ def leggi(f, tipologia='lezione'):
         'descrizione': campi.get('descrizione', ''),
         'percorso': m.group(1) if m else '',
     }
+    # portale:sezioni (facoltativo, es. "4A" o "4A, 4D"): il portale mostra i pulsanti solo per quelle classi
+    sezioni = [x.strip().upper() for x in campi.get('sezioni', '').split(',') if x.strip()]
+    if sezioni:
+        voce['sezioni'] = sezioni
     # le correzioni delle verifiche (portale:uso = correzione) stanno in una sezione a parte del portale
     if campi.get('uso') == 'correzione':
         voce['uso'] = 'correzione'
