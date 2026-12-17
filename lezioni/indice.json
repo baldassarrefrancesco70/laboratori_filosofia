@@ -100,6 +100,39 @@
       "percorso": "lezioni_storia_napoleone"
     },
     {
+      "file": "storia_rf_1789.html",
+      "titolo": "La Rivoluzione francese · 1. Dalla società degli ordini alla Dichiarazione",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione sulle slide del docente (1-12 e 15) con tre analisi di fonti: la caricatura dei tre ordini (1789), le parole del 1787-1789 e il giuramento della Pallacorda, diritti civili e politici fra la Dichiarazione e la Costituzione del 1791.",
+      "percorso": "lezioni_storia_rf_1789",
+      "sezioni": [
+        "4A"
+      ]
+    },
+    {
+      "file": "storia_rf_convenzione.html",
+      "titolo": "La Rivoluzione francese · 2. Dalla monarchia costituzionale al Termidoro",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione sulle slide del docente (13-14 e 16-21) con due analisi di fonti: le immagini del ritorno da Varennes (1791) e il Terrore fra il discorso di Robespierre del 5 febbraio 1794 e una stampa contro di lui.",
+      "percorso": "lezioni_storia_rf_convenzione",
+      "sezioni": [
+        "4A"
+      ]
+    },
+    {
+      "file": "storia_rf_guerre.html",
+      "titolo": "La Rivoluzione francese · 3. Guerre, partiti, assemblee, costituzioni",
+      "materia": "storia",
+      "classe": "quarta",
+      "descrizione": "Lezione sulle slide del docente (22-39) con due analisi di fonti: il dibattito sulla guerra fra Isnard e Robespierre (1791-1792) e sei passi delle costituzioni dal 1791 al 1799.",
+      "percorso": "lezioni_storia_rf_guerre",
+      "sezioni": [
+        "4A"
+      ]
+    },
+    {
       "file": "storia_rivoluzione_apertura.html",
       "titolo": "L'apertura della Rivoluzione (1789-1792)",
       "materia": "storia",
