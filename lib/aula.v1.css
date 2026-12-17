@@ -27,6 +27,13 @@ body.aula-proiezione{background:#000;overflow:hidden;height:100vh;font-family:va
 .aula-piede .punto{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
 .aula-piede .punto.ok{background:#2E7D32}.aula-piede .punto.ko{background:var(--rosso)}
 .aula-piede .avanzamento{font-variant-numeric:tabular-nums}
+/* passo con slide:'immagine' (la slide del docente a tutto palco) */
+.aula-con-slide .aula-testata{display:none}
+.aula-con-slide .aula-corpo{top:0;bottom:0;padding:0}
+.aula-slide{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.aula-con-slide .aula-piede{height:30px;font-size:14px;padding:0 14px;gap:14px;background:transparent;opacity:.75}
+.aula-con-slide .aula-piede .firma{display:none}
+.aula-con-slide .aula-piede .punto{width:9px;height:9px}
 .aula-timer{position:absolute;right:40px;top:132px;background:var(--blu);color:#fff;font-size:34px;font-weight:700;padding:6px 18px;border-radius:10px;font-variant-numeric:tabular-nums;z-index:5}
 .aula-timer.pausa{background:#777}.aula-timer.fine{background:var(--rosso);animation:aula-lampo 1s ease-in-out 3}
 @keyframes aula-lampo{50%{opacity:.35}}
