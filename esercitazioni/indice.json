@@ -1,0 +1,426 @@
+{
+  "esercitazioni": [
+    {
+      "labId": "filosofia_logica_concetti",
+      "url": "laboratorio_concetti.html",
+      "titolo": "Laboratorio — Aristotele, la logica",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sui concetti: Estensione, comprensione, definizione",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_concetti2",
+      "url": "laboratorio_concetti2.html",
+      "titolo": "Laboratorio 2 — Aristotele, la logica",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sui concetti — 2: Estensione, comprensione, definizione",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_foglio_sillogismi",
+      "url": "laboratorio_foglio_sillogismi.html",
+      "titolo": "Il foglio che ragiona — Laboratorio",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Costruire in Google Sheets un validatore di sillogismi aristotelici, passo per passo, con verifica a ogni passaggio.",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_stoica1",
+      "url": "laboratorio_logica_stoica.html",
+      "titolo": "Laboratorio — La Logica Stoica",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Zenone, Crisippo e la scienza dei discorsi: dai connettivi ai cinque indimostrabili. Un percorso di teoria ed esercizi.",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_stoica_modulare",
+      "url": "laboratorio_logica_stoica_modulare.html",
+      "titolo": "Laboratorio — La Logica Stoica · Percorso modulare",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Percorso modulare: ogni concetto viene prima spiegato e poi messo subito alla prova. Quattro moduli, dalla teoria del significato ai paradossi.",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_proposizioni",
+      "url": "laboratorio_proposizioni.html",
+      "titolo": "Laboratorio — Aristotele, le proposizioni",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sulle proposizioni: Qualità, quantità, modalità",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_quadrato_logico",
+      "url": "laboratorio_quadrato_logico.html",
+      "titolo": "Laboratorio — Il quadrato logico",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sul quadrato logico: Relazioni tra proposizioni",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_sillogismo1",
+      "url": "laboratorio_sillogismo1_firebase.html",
+      "titolo": "Laboratorio — Induzione, deduzione e sillogismo",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sul sillogismo — 1: Induzione, deduzione, struttura",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_sillogismo2",
+      "url": "laboratorio_sillogismo2_firebase.html",
+      "titolo": "Laboratorio — Figure, modi e diagrammi di Eulero-Venn",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sul sillogismo — 2: Figure, modi e diagrammi di Eulero-Venn",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_sillogismo3",
+      "url": "laboratorio_sillogismo3_firebase.html",
+      "titolo": "Laboratorio — Diagrammi di Eulero-Venn",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Laboratorio sul sillogismo — 3: Diagrammi di Eulero-Venn",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_logica_stoici_foglio",
+      "url": "laboratorio_stoici_foglio_calcolo.html",
+      "titolo": "Laboratorio — Dalla Logica Stoica al Foglio di Calcolo",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Gli operatori AND, OR, NOT e il costrutto SE… ALLORA… nascono dagli indimostrabili di Crisippo. In questo laboratorio costruirai, passo dopo passo, un foglio di calcolo che li mette al lavoro.",
+      "anni": [
+        "terza"
+      ]
+    },
+    {
+      "labId": "filosofia_cartesio_cogito_dio_garante",
+      "url": "addestramento/filosofia_cartesio_cogito_dio_garante.html",
+      "titolo": "Che cosa posso conoscere con certezza? Cartesio, il cogito e Dio garante",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Ricostruire passo per passo la catena delle Meditazioni: dal cogito alla regola della chiarezza e distinzione, fino a Dio garante. Con correzione immediata.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_cartesio_risponde_obiezioni",
+      "url": "addestramento/filosofia_cartesio_risponde_obiezioni.html",
+      "titolo": "Cartesio risponde: tre obiezioni, tre round",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "A coppie o in tre: Gassendi, Hobbes ed Elisabetta di Boemia obiettano, uno studente risponde come Cartesio, poi si confronta con la risposta vera.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_che_cosa_ci_mette_il_soggetto",
+      "url": "addestramento/filosofia_che_cosa_ci_mette_il_soggetto.html",
+      "titolo": "Che cosa ci mette il soggetto?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Kant, estetica e analitica trascendentale: classificare giudizi e applicare forme a priori e categorie a casi nuovi, con correzione immediata.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_correggi_l_ia_individuale",
+      "url": "addestramento/filosofia_correggi_l_ia_individuale.html",
+      "titolo": "Correggi l'intelligenza artificiale (individuale)",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Individuale, a casa: controllare sulla Sintesi quattro spiegazioni di un assistente AI su Cartesio, Locke, Hume e Kant, correggere e citare il paragrafo.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_correggi_l_intelligenza_artificiale",
+      "url": "addestramento/filosofia_correggi_l_intelligenza_artificiale.html",
+      "titolo": "Correggi l'intelligenza artificiale",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "A coppie: controllare sulla Sintesi due spiegazioni di un assistente AI su Cartesio, Locke, Hume e Kant, correggere e citare il paragrafo. Segnalazioni in diretta alla LIM.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_locke_che_cosa_resta_mela",
+      "url": "addestramento/filosofia_locke_che_cosa_resta_mela.html",
+      "titolo": "Che cosa resta della mela?",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "L'inventario delle idee di una mela, la sottrazione delle qualità e il confronto con il testo di Locke sulla sostanza.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_locke_da_dove_viene_idea",
+      "url": "addestramento/filosofia_locke_da_dove_viene_idea.html",
+      "titolo": "Da dove viene questa idea?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Otto idee con due etichette, Cartesio e Locke, poi una scala della certezza, prima da soli e poi a coppie.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_quattro_filosofi_stessa_esperienza",
+      "url": "addestramento/filosofia_quattro_filosofi_stessa_esperienza.html",
+      "titolo": "Quattro filosofi davanti alla stessa esperienza",
+      "materia": "filosofia",
+      "tipologia": "contestualizzare",
+      "descrizione": "A coppie: come interpretano Cartesio, Locke, Hume e Kant la stessa situazione, e quanto è certa la conoscenza in gioco. Risposte in diretta alla LIM.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_cristiana_1_crederepercapire",
+      "url": "filosofia_cristiana/lab_filcristiana_1_crederepercapire.html",
+      "titolo": "Credere per capire",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Agostino: fede e ragione — identificazione della tesi",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_cristiana_2_sediobuono",
+      "url": "filosofia_cristiana/lab_filcristiana_2_sediobuono.html",
+      "titolo": "Se Dio è buono",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Agostino, il male e la libertà — ricostruzione argomentativa",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_cristiana_3_quaestio",
+      "url": "filosofia_cristiana/lab_filcristiana_3_quaestio.html",
+      "titolo": "Come si costruisce una quaestio",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Il metodo della Scolastica — ricostruzione argomentativa",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_cristiana_4_provaontologica",
+      "url": "filosofia_cristiana/lab_filcristiana_4_provaontologica.html",
+      "titolo": "La prova ontologica",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Anselmo d'Aosta, Proslogion II — ricostruzione argomentativa",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_kant_in_dialogo",
+      "url": "kant/laboratorio_kant.html",
+      "titolo": "Laboratorio — In dialogo con Kant",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Quattro sezioni, venti domande, tre riflessioni scritte: un percorso attraverso le tre Critiche di Kant.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quarta1_platonearistotele",
+      "url": "palestre-apertura/quarta/palestra_quarta1_platonearistotele.html",
+      "titolo": "Platone e Aristotele: i due sistemi",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia IV): Qual è la vera realtà, e dove si trova?",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quarta2_ellenismo",
+      "url": "palestre-apertura/quarta/palestra_quarta2_ellenismo.html",
+      "titolo": "L'ellenismo: la filosofia come terapia",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia IV): Come si raggiunge la serenità, quando il mondo è diventato troppo grande per capirlo?",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quarta3_mitologos",
+      "url": "palestre-apertura/quarta/palestra_quarta3_mitologos.html",
+      "titolo": "Dal mito al logos: nasce la domanda filosofica",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia IV): Che cosa hanno in comune i primi filosofi, anche quando sono in totale disaccordo?",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_hegel_gemma",
+      "url": "addestramento/filosofia_hegel_gemma_fiore.html",
+      "titolo": "Il fiore confuta la gemma",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Gemma, fiore e frutto nella Prefazione alla Fenomenologia dello spirito: che cosa viene eliminato e che cosa resta. Il concetto di superamento (Aufhebung).",
+      "anni": [
+        "quarta",
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_hegel_astratto",
+      "url": "addestramento/filosofia_hegel_pensare_astratto.html",
+      "titolo": "Chi pensa astrattamente?",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Hegel rovescia l'uso comune: che cosa vuol dire, per lui, pensare in astratto e pensare in concreto? Lettura di un breve scritto ironico.",
+      "anni": [
+        "quarta",
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_hegel_signoria",
+      "url": "addestramento/filosofia_palestra_hegel_signoria_servitu.html",
+      "titolo": "Signoria e servitù — palestra su Hegel",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Palestra di analisi del testo: il passo di Hegel su signoria e servitù. Lessico, struttura delle mediazioni, che cosa dice davvero il testo.",
+      "anni": [
+        "quarta",
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_hegel1_controchiscrivono",
+      "url": "modulo_hegel/lab_hegel1_controchiscrivono.html",
+      "titolo": "Contro chi scrivono? — parole chiave e confronto",
+      "materia": "filosofia",
+      "tipologia": "contestualizzare",
+      "descrizione": "Tre frammenti romantici a confronto con un passo di Kant: parole chiave, rapporto con la realtà, confronto e scelta in coppia.",
+      "anni": [
+        "quarta",
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_marx_dialettica_casa",
+      "url": "addestramento/filosofia_marx_dialettica_casa.html",
+      "titolo": "Rimetti la dialettica sui piedi (versione a casa)",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Marx, Prefazione del 1859: quattro esercizi a casa per ricostruire lo schema del materialismo storico, applicarlo alla prima rivoluzione industriale e trovarne il limite. Circa 35 minuti.",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_marx_dialettica_sui_piedi",
+      "url": "addestramento/filosofia_marx_dialettica_sui_piedi.html",
+      "titolo": "Rimetti la dialettica sui piedi (versione in classe)",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Marx, Prefazione del 1859: ricostruire lo schema del materialismo storico, applicarlo alla prima rivoluzione industriale e trovarne il limite. Determina o condiziona?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quinta1_metodo",
+      "url": "palestre-apertura/quinta/palestra_quinta1_metodo.html",
+      "titolo": "Caratteri del metodo scientifico: induzione e deduzione",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia V): Come procede un ragionamento scientifico, e dove rischia di inciampare?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quinta2_cartesio_locke_hume",
+      "url": "palestre-apertura/quinta/palestra_quinta2_cartesio_locke_hume.html",
+      "titolo": "Da Cartesio a Hume: la conoscenza ha un fondamento sicuro?",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia V): Ragione o esperienza: da dove viene ciò che sappiamo?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quinta3_politica",
+      "url": "palestre-apertura/quinta/palestra_quinta3_politica.html",
+      "titolo": "Due problemi della filosofia politica moderna",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia V): Che cosa legittima il potere, e che cosa lo deve limitare?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quinta4_kantpratica",
+      "url": "palestre-apertura/quinta/palestra_quinta4_kantpratica.html",
+      "titolo": "Kant, Critica della ragion pratica",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia V): Che cosa devo fare, e perché la legge morale non viene da fuori di me?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_palestra_quinta5_kantpura",
+      "url": "palestre-apertura/quinta/palestra_quinta5_kantpura.html",
+      "titolo": "Kant, Critica della ragion pura",
+      "materia": "filosofia",
+      "tipologia": "comprendere",
+      "descrizione": "Palestra di apertura (Filosofia V): Che cosa possiamo conoscere, e che cosa resta fuori dalla nostra portata?",
+      "anni": [
+        "quinta"
+      ]
+    }
+  ]
+}

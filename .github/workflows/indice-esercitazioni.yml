@@ -1,0 +1,28 @@
+# Rigenera esercitazioni/indice.json (l'elenco delle esercitazioni) quando cambia una pagina, in qualunque cartella.
+# Il commit dell'azione tocca solo il file .json, che non è tra i percorsi qui sotto: l'azione non si riattiva da sola.
+name: indice-esercitazioni
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'strumenti/indice_esercitazioni.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: indice-esercitazioni
+jobs:
+  indice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/indice_esercitazioni.py
+      - name: Salva l'indice se è cambiato
+        run: |
+          if [ -n "$(git status --porcelain esercitazioni/indice.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add esercitazioni/indice.json
+            git commit -m "Esercitazioni: indice aggiornato"
+            git pull --rebase
+            git push
+          fi
