@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La verità effettuale</title>
+<meta name="portale:titolo" content="La verità effettuale">
+<meta name="portale:materia" content="filosofia">
+<meta name="portale:tipologia" content="analizzare">
+<meta name="portale:descrizione" content="Un brano del Principe in quattro blocchi, con parafrasi a richiesta: trovare la tesi centrale, l’argomento che la sostiene e un’evidenza che lo conferma.">
+<meta name="portale:uso" content="addestramento">
+<meta name="portale:classe" content="quarta">
+<style>
+:root{--bg:#f4f9f5;--card:#fff;--fg:#1c2a22;--muted:#4d6155;--pri:#1e6b45;--pri-fg:#fff;--line:#c9dccf;--ok:#1e6b45;--okbg:#e3f3e8;--ko:#a32020;--kobg:#fbe7e7;--acc:#2b6cb0;--neu:#eef3ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a14;--card:#16251d;--fg:#e6f0e9;--muted:#a3b9ab;--pri:#4fb583;--pri-fg:#0f1a14;--line:#2c4337;--ok:#6fd6a0;--okbg:#17382a;--ko:#f19a9a;--kobg:#3a1c1c;--acc:#7fb2f0;--neu:#1d2f26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:680px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25}
+h1{font-size:1.45rem;margin:.3rem 0 .2rem}
+h2{font-size:1.18rem;margin:.2rem 0 .6rem}
+h3{font-size:1.02rem;margin:.9rem 0 .4rem}
+p{margin:.45rem 0}
+.sub{color:var(--muted);margin:0 0 .7rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:1px 10px}
+.pill{font-size:.85rem;font-weight:700;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.bar>i{display:block;height:100%;background:var(--pri)}
+.grp{margin:12px 0}
+.grp>.lb{font-weight:700;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;min-height:46px;margin:6px 0;padding:9px 13px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--pri);background:var(--okbg);font-weight:600}
+.opt[aria-pressed=true]::before{content:"✓ "}
+.scale{display:flex;gap:6px}
+.scale .opt{text-align:center;flex:1;min-width:0;padding:8px 0;margin:4px 0}
+.scale .opt[aria-pressed=true]::before{content:""}
+.opt:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--pri);background:var(--pri);color:var(--pri-fg);font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--pri)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+textarea,input[type=text]{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.cnt{font-size:.85rem;color:var(--muted);text-align:right}
+.note{font-size:.92rem;color:var(--muted);border-left:4px solid var(--pri);padding:4px 10px;margin:10px 0}
+.res{border-radius:10px;padding:9px 13px;margin:7px 0}
+.res.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.res.ko{background:var(--kobg);border-left:5px solid var(--ko)}
+.res.neu{background:var(--neu);border-left:5px solid var(--muted)}
+.lbl{font-weight:700}
+ul.chk{margin:.4rem 0 .4rem 1.1rem;padding:0}
+.err{color:var(--ko);font-size:.9rem;min-height:1.3em}
+.mine{white-space:pre-wrap;overflow-wrap:anywhere}
+.seg{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--neu)}
+.seg .or{font-family:Georgia,serif}
+.seg .pf{border-top:1px dashed var(--muted);margin-top:8px;padding-top:6px}
+.let{display:inline-block;font-weight:700;color:var(--acc);margin-right:6px}
+.lnk{min-height:44px;background:none;border:0;padding:6px 0;color:var(--pri);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.lnk:focus-visible,summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+summary{min-height:44px;padding:8px 0;font-weight:600;color:var(--pri);cursor:pointer}
+.def{border-left:4px solid var(--acc);background:var(--neu);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+.opt:disabled{cursor:default;color:var(--fg);opacity:1}
+.voce{border:1px solid var(--line);border-radius:10px;background:var(--neu);padding:10px 12px;margin:10px 0}
+.voce h3{margin:0 0 .2rem}
+.sep{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+h2:focus{outline:none}
+label.lbl{display:block;margin-bottom:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://laboratorio-vico.web.app/addestramento.v1.js"></script>
+<script>
+(function () {
+  var D = {"labId": "filosofia_machiavelli_verita_effettuale", "titolo": "La verità effettuale", "sottotitolo": "Machiavelli, *Il principe*, capitolo XV", "tipologiaNome": "Analizzare testi", "seg": [["A", "Ma essendo l’intento mio scrivere cosa utile a chi l’intende, mi è parso più conveniente andare dietro alla verità effettuale della cosa, che all’immaginazione di essa:", "Voglio scrivere qualcosa di utile per chi sa capirlo. Per questo mi è sembrato meglio seguire la realtà dei fatti, e non l’idea che ce ne facciamo."], ["B", "e molti si sono immaginate Repubbliche e Principati, che non si sono mai visti né cognosciuti essere in vero;", "Molti hanno immaginato Stati che nessuno ha mai visto e che non sono mai esistiti davvero."], ["C", "perché egli è tanto discosto da come si vive, a come si doveria vivere, che colui che lascia quello che si fa per quello che si doveria fare, impara piuttosto la rovina, che la preservazione sua; perché un uomo che voglia fare in tutte le parti professione di buono, conviene che rovini fra tanti che non sono buoni.", "Fra come si vive e come si dovrebbe vivere c’è una grande distanza. Chi trascura ciò che si fa davvero per seguire ciò che si dovrebbe fare va verso la rovina, non verso la salvezza. Infatti chi vuole essere buono in ogni occasione è destinato a rovinarsi, in mezzo a tanti che buoni non sono."], ["D", "Onde è necessario ad un Principe, volendosi mantenere, imparare a potere essere non buono, ed usarlo e non usarlo secondo la necessità.", "Perciò un principe che vuole conservare il potere deve imparare a poter essere non buono, e a servirsene oppure no a seconda della necessità."]], "intro": "Lavori da solo per circa 15-20 minuti. Prima controlli di aver capito il brano, poi ricostruisci il ragionamento dell’autore. Alla consegna vedrai la correzione.", "sapere": "Machiavelli scrive *Il principe* nel 1513, dopo aver perso il suo incarico a Firenze. Si chiede come si conquista e come si conserva uno Stato.", "leggi": "L’italiano è quello del Cinquecento. Prova prima da solo; se un blocco non ti è chiaro, apri la parafrasi.", "q21": {"id": "q2_1", "q": "Che cosa intende Machiavelli con «verità effettuale della cosa»?", "g": 2, "o": [["Come le cose dovrebbero andare, se tutti fossero giusti", "È l’opposto: ciò che «si doveria fare» è proprio quello che Machiavelli mette da parte."], ["Come le cose vengono descritte da chi ha immaginato Stati perfetti", "Sono gli autori da cui Machiavelli prende le distanze nel blocco B."], ["Come vanno davvero le cose, guardando ai fatti", "Machiavelli la oppone all’«immaginazione»: vuole partire da ciò che accade, non da ciò che si vorrebbe."], ["Come le cose appaiono ai sudditi, che le vedono da lontano", "Il brano non parla di apparenze. Il contrasto è fra i fatti e l’immaginazione."]]}, "q22": {"q": "Per ogni affermazione decidi: si ricava dal brano oppure no? Non conta se sei d’accordo.", "v": [["q2_2a", "Molti autori hanno descritto Stati che non sono mai esistiti.", 0, "Lo dice il blocco B: Stati «che non si sono mai visti»."], ["q2_2b", "Un principe deve comportarsi sempre in modo malvagio.", 1, "Deve imparare a «usarlo e non usarlo»: quando la necessità non lo chiede, può essere buono (blocco D)."], ["q2_2c", "Fra come si vive e come si dovrebbe vivere c’è una grande distanza.", 0, "Lo dice il blocco C: «è tanto discosto da come si vive, a come si doveria vivere»."], ["q2_2d", "I sudditi hanno il dovere morale di obbedire al principe.", 1, "Il brano dice come il principe conserva il potere. Dei doveri dei sudditi non parla."]]}, "tre": {"intro": "Hai controllato che cosa dice il brano. Ora ricostruisci come ragiona l’autore.", "righe": [["Tesi", "Ciò che l’autore sostiene. La tesi **centrale** è quella a cui portano gli altri passaggi.", "Di che cosa vuole convincermi?"], ["Argomento", "Il ragionamento che sostiene la tesi.", "Perché dovrei crederci?"], ["Evidenza", "Un fatto che si può controllare (un episodio, un esempio, un dato) e che conferma l’argomento.", "Da che cosa si vede?"]], "es": [["Tesi", "la scuola dovrebbe cominciare un’ora più tardi."], ["Argomento", "chi dorme di più sta più attento."], ["Evidenza", "i risultati di una scuola che ha provato a farlo."]]}, "def": {"tesi": ["Tesi", "ciò che l’autore sostiene. La tesi centrale è quella a cui portano gli altri passaggi."], "arg": ["Argomento", "il ragionamento che sostiene la tesi. Risponde alla domanda «perché dovrei crederci?»."], "evi": ["Evidenza", "un fatto che si può controllare e che conferma l’argomento. Risponde alla domanda «da che cosa si vede?»."]}, "q4": {"id": "q4", "q": "Tutte queste affermazioni si ricavano dal brano, ma solo una è la tesi centrale. Quale?", "g": 1, "o": [["Chi segue gli ideali e trascura i fatti va incontro alla rovina, invece di riuscire a salvarsi.", "È vicina, ma sostiene un’altra affermazione. Chiediti: che cosa ne ricava Machiavelli per il principe?"], ["Per conservare il potere, un principe deve saper essere anche non buono, quando è necessario.", "È la conclusione. Il blocco D comincia con «Onde», cioè «perciò»: tutto quello che precede porta qui."], ["Per scrivere qualcosa di utile bisogna partire dai fatti, e non dall’idea che ce ne siamo fatti noi.", "È il metodo dell’autore, importante per tutto il libro. In questo brano è il punto di partenza, non quello di arrivo."], ["Molti hanno immaginato Stati che non sono mai esistiti e che nessuno ha mai potuto vedere davvero.", "È un’osservazione su altri autori. Serve a dire da chi Machiavelli si allontana."]]}, "q51": {"id": "q5_1", "q": "Quale argomento porta Machiavelli a sostegno della sua tesi?", "g": 3, "o": [["Gli Stati immaginati dai filosofi sono ingiusti, perché non tengono conto di chi ci deve vivere.", "Machiavelli dice che non sono mai esistiti, non che sono ingiusti."], ["Gli uomini dovrebbero vivere in modo diverso da come vivono, perché così si farebbero meno male.", "È un giudizio su come dovrebbero andare le cose. Machiavelli ragiona su come vanno."], ["I sudditi rispettano di più un principe che non è buono, perché hanno paura delle sue punizioni.", "Il brano non dice che cosa pensano i sudditi."], ["Chi vuole essere buono in ogni occasione si rovina, perché vive fra molti che non lo sono.", "È il passaggio che spiega perché al principe non basta essere buono."]]}, "q52": {"id": "q5_2", "q": "In quale blocco si trova?", "g": 2, "o": [["A", "Il blocco A presenta il metodo."], ["B", "Il blocco B parla di altri autori."], ["C", "«conviene che rovini fra tanti che non sono buoni». La parola spia è «perché»."], ["D", "Il blocco D contiene la conclusione, non ciò che la sostiene."]]}, "introEvi": "In questo brano Machiavelli si richiama all’esperienza di tutti («come si vive»), ma non porta un caso preciso. In altri capitoli lo fa spesso.", "q6": {"id": "q6", "q": "Quale di queste frasi potrebbe essere un’evidenza per l’argomento «chi vuole essere buono in ogni occasione si rovina»?", "g": 0, "o": [["L’imperatore Alessandro Severo era mite e giusto: i suoi soldati lo disprezzarono e lo uccisero.", "È un episodio preciso, e mostra un uomo buono che si rovina fra altri che non lo sono. Lo racconta Machiavelli stesso nel capitolo XIX."], ["Di solito gli uomini troppo buoni finiscono male, perché gli altri se ne accorgono e se ne approfittano.", "Ripete l’argomento con altre parole. Manca un caso che lo confermi."], ["Platone, nella *Repubblica*, descrive uno Stato governato dai filosofi, perché solo loro conoscono il bene.", "È un fatto che si può controllare, ma non riguarda l’argomento: non mostra nessuno che si rovina perché è buono."], ["Un buon capo dovrebbe sempre mantenere la parola data, anche quando gli altri non la mantengono con lui.", "Dice come le cose dovrebbero andare. Non è un fatto."]]}, "notaEvi": "Un solo caso non dimostra che l’argomento valga sempre: lo rende più credibile. Per metterlo in dubbio basterebbe cercare un caso contrario.", "aperta": "Chi vive sotto un principe abile ha il dovere di obbedirgli o è soltanto costretto a farlo? Sostieni la tua tesi con almeno un argomento.", "indic": "Bastano tre o quattro righe (minimo 40 caratteri). Non c’è una risposta unica: conta l’argomento che porti. Ne parleremo in classe.", "modello": {"testa": "Che cosa controllare nella tua risposta", "punti": ["Si capisce qual è la tua tesi: dovere, costrizione oppure una distinzione fra i due casi.", "C’è almeno un argomento, non solo un’opinione ripetuta.", "Hai distinto due domande: come un principe conserva il potere e perché bisognerebbe obbedirgli. In questo brano Machiavelli risponde solo alla prima."]}, "blocca": "Quando vai avanti, le risposte di questa schermata non si possono più cambiare. Potrai solo rileggerle.", "blocca6": "Quando vai avanti, le risposte date finora non si possono più cambiare e non si torna indietro. Il brano resta sempre a disposizione.", "bloccata": "Hai già confermato queste risposte: puoi rileggerle, ma non cambiarle.", "fine": "Da qui non si torna alle domande precedenti: quelle risposte sono definitive. Puoi ancora riaprire il brano.", "fonte": "Testo dell’edizione Italia, 1814 (Wikisource), con accenti adattati all’uso di oggi. Parafrasi didattica."};
+  var KEY = "addestr_state_" + D.labId, VER = 2;   // VER: uno stato salvato dal prototipo non viene ripreso
+  var MAXC = 1500, MINC = 40;
+  var SN = ["Si ricava", "Non si ricava"];
+  var LEGGI = 1, COMPR = 2, PAROLE = 3, TESI = 4, ARG = 5, EVI = 6, AP = 7, N = 8;
+  var app, S;
+
+  function loadS() {
+    S = { v: VER, i: 0, max: 0, pf: {}, a: {}, t: "", sub: false, ok: null };
+    try { var p = JSON.parse(localStorage.getItem(KEY)); if (p && p.v === VER) S = Object.assign(S, p); } catch (e) {}
+  }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  // testo con *corsivo* e **grassetto**, senza mai usare innerHTML
+  function rich(e, t) {
+    t.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
+      if (/^\*\*/.test(p)) { var b = document.createElement("strong"); b.textContent = p.slice(2, -2); e.appendChild(b); }
+      else if (/^\*/.test(p)) { var i = document.createElement("em"); i.textContent = p.slice(1, -1); e.appendChild(i); }
+      else if (p) e.appendChild(document.createTextNode(p));
+    });
+    return e;
+  }
+  function piano(t) { return t.replace(/\*/g, ""); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) rich(e, text); return e; }
+  function clear() { while (app.firstChild) app.removeChild(app.firstChild); }
+
+  function header() {
+    var h = el("div");
+    h.appendChild(el("span", "tag", D.tipologiaNome));
+    h.appendChild(el("h1", null, D.titolo));
+    h.appendChild(el("p", "sub", D.sottotitolo));
+    return h;
+  }
+  function titolo(c, t) { var h = el("h2", null, t); h.tabIndex = -1; c.appendChild(h); }
+  function definizione(c, k) {
+    var d = el("div", "def"); d.appendChild(el("span", "lbl", D.def[k][0] + ": ")); d.appendChild(document.createTextNode(D.def[k][1])); c.appendChild(d);
+  }
+
+  // gruppo di opzioni: si aggiorna sul posto, così chi usa la tastiera non perde la posizione
+  function scelta(c, label, opts, id, chiusa, dopo, riga) {
+    var g = el("fieldset", "grp"), box = el("div", riga ? "scale" : null), bs = [];
+    g.appendChild(el("legend", null, label));
+    opts.forEach(function (t, k) {
+      var b = el("button", "opt", t); b.type = "button"; b.disabled = chiusa;
+      if (riga) b.setAttribute("aria-label", "Blocco " + t);
+      b.onclick = function () { S.a[id] = k; persist(); segna(); dopo(); };
+      bs.push(b); box.appendChild(b);
+    });
+    function segna() { bs.forEach(function (b, k) { b.setAttribute("aria-pressed", S.a[id] === k ? "true" : "false"); }); }
+    segna(); g.appendChild(box); c.appendChild(g);
+  }
+  function testi(q) { return q.o.map(function (o) { return o[0]; }); }
+
+  function brano(cont) {
+    D.seg.forEach(function (s) {
+      var b = el("div", "seg"), o = el("div", "or"), pf = el("div", "pf", s[2]), k = el("button", "lnk");
+      o.appendChild(el("span", "let", s[0])); o.appendChild(document.createTextNode(s[1])); b.appendChild(o);
+      k.type = "button";
+      function agg() {
+        var ap = !!S.pf[s[0]]; pf.hidden = !ap;
+        k.textContent = ap ? "Nascondi la parafrasi" : "Mostra la parafrasi";
+        k.setAttribute("aria-expanded", ap ? "true" : "false"); k.setAttribute("aria-label", k.textContent + " del blocco " + s[0]);
+      }
+      k.onclick = function () { S.pf[s[0]] = !S.pf[s[0]]; persist(); agg(); };
+      agg(); b.appendChild(k); b.appendChild(pf); cont.appendChild(b);
+    });
+  }
+  function rileggi(cont, fonte) {
+    var d = el("details"); d.appendChild(el("summary", null, "Rileggi il brano")); brano(d);
+    if (fonte) d.appendChild(el("p", "note", D.fonte));
+    cont.appendChild(d);
+  }
+
+  function vai(i) { S.i = i; if (i > S.max) S.max = i; persist(); render(); window.scrollTo(0, 0); var h = app.querySelector("h2"); if (h) h.focus({ preventScroll: true }); }
+
+  function render() {
+    clear(); app.appendChild(header());
+    if (S.sub) return renderReview();
+    var c = el("div", "card"), i = S.i, chiusa = S.max > i;
+    var back = el("button", "btn sec", "Indietro"); back.type = "button";
+    var next = el("button", "btn", i === N - 1 ? "Consegna" : "Avanti"); next.type = "button";
+    var err = el("div", "err"); err.setAttribute("role", "status");
+    back.disabled = i === 0 || i === AP;
+    function serve(ids) { next.disabled = !ids.every(function (x) { return S.a[x] != null; }); }
+    if (i > 0) {
+      c.appendChild(el("div", "pill", "Passo " + i + " di " + (N - 1)));
+      var bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.round(i / (N - 1) * 100) + "%"; bar.appendChild(fill); c.appendChild(bar);
+    }
+
+    if (i === 0) {
+      titolo(c, "Prima di cominciare");
+      c.appendChild(el("p", null, D.intro));
+      c.appendChild(el("h3", null, "Che cosa ti serve sapere"));
+      c.appendChild(el("p", null, D.sapere));
+    } else if (i === LEGGI) {
+      titolo(c, "Leggi il brano");
+      c.appendChild(el("p", null, D.leggi)); brano(c);
+    } else if (i === COMPR) {
+      titolo(c, "Che cosa dice il brano?"); rileggi(c);
+      var ids = [D.q21.id].concat(D.q22.v.map(function (v) { return v[0]; })), f2 = function () { serve(ids); };
+      scelta(c, D.q21.q, testi(D.q21), D.q21.id, chiusa, f2);
+      c.appendChild(el("p", "sep lbl", D.q22.q));
+      D.q22.v.forEach(function (v) { scelta(c, v[1], SN, v[0], chiusa, f2); });
+      f2();
+    } else if (i === PAROLE) {
+      titolo(c, "Tre parole per ricostruire il ragionamento");
+      c.appendChild(el("p", null, D.tre.intro)); rileggi(c);
+      D.tre.righe.forEach(function (r) {
+        var v = el("div", "voce"); v.appendChild(el("h3", null, r[0])); v.appendChild(el("p", null, r[1]));
+        var p = el("p"); p.appendChild(el("span", "lbl", "La domanda da farti: ")); p.appendChild(document.createTextNode(r[2])); v.appendChild(p); c.appendChild(v);
+      });
+      c.appendChild(el("h3", null, "Un esempio"));
+      var ul = el("ul", "chk"); D.tre.es.forEach(function (r) { var li = el("li"); li.appendChild(el("span", "lbl", r[0] + ": ")); li.appendChild(document.createTextNode(r[1])); ul.appendChild(li); }); c.appendChild(ul);
+    } else if (i === TESI) {
+      titolo(c, "Trova la tesi centrale"); definizione(c, "tesi"); rileggi(c);
+      var f4 = function () { serve([D.q4.id]); };
+      scelta(c, D.q4.q, testi(D.q4), D.q4.id, chiusa, f4); f4();
+    } else if (i === ARG) {
+      titolo(c, "Trova l’argomento"); definizione(c, "arg"); rileggi(c);
+      var f5 = function () { serve([D.q51.id, D.q52.id]); };
+      scelta(c, D.q51.q, testi(D.q51), D.q51.id, chiusa, f5);
+      scelta(c, D.q52.q, testi(D.q52), D.q52.id, chiusa, f5, true); f5();
+    } else if (i === EVI) {
+      titolo(c, "Cerca un’evidenza"); definizione(c, "evi"); rileggi(c);
+      c.appendChild(el("p", null, D.introEvi));
+      var f6 = function () { serve([D.q6.id]); };
+      scelta(c, D.q6.q, testi(D.q6), D.q6.id, chiusa, f6); f6();
+    } else {
+      titolo(c, "E chi obbedisce?"); c.appendChild(el("p", "note", D.fine)); rileggi(c);
+      var g = el("div", "grp"), lb = el("label", "lbl", D.aperta), ta = el("textarea"), cnt = el("div", "cnt");
+      ta.id = "ap"; lb.htmlFor = "ap"; ta.maxLength = MAXC; ta.value = S.t;
+      var agg = function () { cnt.textContent = ta.value.length + " / " + MAXC; next.disabled = ta.value.trim().length < MINC; };
+      ta.oninput = function () { S.t = ta.value; persist(); agg(); };
+      g.appendChild(lb); g.appendChild(ta); g.appendChild(cnt); c.appendChild(g);
+      c.appendChild(el("p", "note", D.indic)); agg();
+    }
+    if (i === COMPR || i === TESI || i === ARG || i === EVI) c.appendChild(el("p", "note", chiusa ? D.bloccata : (i === EVI ? D.blocca6 : D.blocca)));
+    c.appendChild(err);
+    var row = el("div", "row"); row.appendChild(back); row.appendChild(next); c.appendChild(row);
+    back.onclick = function () { vai(S.i - 1); };
+    next.onclick = function () { if (S.i < N - 1) vai(S.i + 1); else consegna(next, ta, err); };
+    app.appendChild(c);
+  }
+
+  function buildAnswers() {
+    var list = [], right = 0, tot = 0;
+    function mc(id, prompt, testo, good) { tot++; if (good) right++; list.push({ id: id, prompt: piano(prompt), type: "mc", answer: piano(testo), correct: good }); }
+    function dom(q, pre) { var k = S.a[q.id]; if (k != null) mc(q.id, q.q, (pre || "") + q.o[k][0], k === q.g); }
+    dom(D.q21);
+    D.q22.v.forEach(function (v) { var k = S.a[v[0]]; if (k != null) mc(v[0], v[1], SN[k], k === v[2]); });
+    dom(D.q4); dom(D.q51); dom(D.q52, "Blocco "); dom(D.q6);
+    if (S.t.trim()) list.push({ id: "q7", prompt: D.aperta, type: "essay", answer: S.t.trim(), correct: null });
+    return { list: list, score: tot ? Math.round(right / tot * 100) : null };
+  }
+
+  var sending = false, tentativi = 0;
+  function consegna(btn, ta, err) {
+    if (sending) return; sending = true; btn.disabled = true; ta.readOnly = true; err.textContent = "Consegna in corso…";
+    var r = buildAnswers();   // il punteggio va nel registro del docente; allo studente non si mostra
+    var invio = window.Addestramento ? Promise.resolve(window.Addestramento.completa(r.list, r.score)).catch(function () { return false; }) : Promise.resolve(false);
+    invio.then(function (ok) {
+      if (ok === false && window.Addestramento && ++tentativi < 2) {
+        sending = false; btn.disabled = false; ta.readOnly = false; err.textContent = "Invio non riuscito: controlla la connessione e riprova."; return;
+      }
+      S.sub = true; S.ok = (ok !== false); persist(); sending = false; render(); window.scrollTo(0, 0);
+    });
+  }
+
+  function esito(c, good, testo, giusta) {
+    var m = el("div", "res " + (good ? "ok" : "ko"));
+    m.appendChild(el("span", "lbl", good ? "Corretto: " : "Non corretto: ")); rich(m, testo); c.appendChild(m);
+    return good ? null : function () { var g = el("div", "res ok"); g.appendChild(el("span", "lbl", "Risposta giusta: ")); rich(g, giusta); c.appendChild(g); };
+  }
+  function correggi(c, q, pre) {
+    var k = S.a[q.id], p = pre || "";
+    c.appendChild(el("h3", null, q.q));
+    var giusta = esito(c, k === q.g, p + q.o[k][0], p + q.o[q.g][0]);
+    if (giusta) { c.appendChild(el("p", null, q.o[k][1])); giusta(); }
+    c.appendChild(el("p", null, q.o[q.g][1]));
+  }
+  function scheda(t) { var c = el("div", "card"); titolo(c, t); app.appendChild(c); return c; }
+
+  function renderReview() {
+    var h = scheda("Correzione");
+    h.appendChild(el("p", null, "Serve a capire che cosa ti manca, non a prendere un voto."));
+    h.appendChild(el("p", "note", S.ok === false ? "Attenzione: il risultato NON è stato registrato (connessione assente o bloccata). Avvisa il docente." : "Risultato registrato."));
+    rileggi(h, true);
+    var c = scheda("Che cosa dice il brano?"); correggi(c, D.q21);
+    c.appendChild(el("p", "sep lbl", D.q22.q));
+    D.q22.v.forEach(function (v) {
+      c.appendChild(el("h3", null, v[1])); var g = esito(c, S.a[v[0]] === v[2], SN[S.a[v[0]]], SN[v[2]]); if (g) g(); c.appendChild(el("p", null, v[3]));
+    });
+    c = scheda("Trova la tesi centrale"); definizione(c, "tesi"); correggi(c, D.q4);
+    c = scheda("Trova l’argomento"); definizione(c, "arg"); correggi(c, D.q51); correggi(c, D.q52, "Blocco ");
+    c = scheda("Cerca un’evidenza"); definizione(c, "evi"); correggi(c, D.q6); c.appendChild(el("p", "note", D.notaEvi));
+    c = scheda("E chi obbedisce?"); c.appendChild(el("h3", null, D.aperta));
+    c.appendChild(el("div", "lbl", "La tua risposta"));
+    var m = el("p", "mine"); m.textContent = S.t; c.appendChild(m);
+    c.appendChild(el("div", "lbl", D.modello.testa));
+    var ul = el("ul", "chk"); D.modello.punti.forEach(function (t) { ul.appendChild(el("li", null, t)); }); c.appendChild(ul);
+  }
+
+  function parti() { app = document.getElementById("app"); loadS(); render(); }
+  if (!window.Addestramento) { parti(); return; }   // senza adattatore: funziona, ma senza registrazione
+  window.Addestramento.start({
+    labId: D.labId, title: D.titolo,
+    salvaRisposte: true,      // deciso dal docente: le risposte finali vengono registrate
+    tempoAtteso: 900, caratteriAttesi: 250,
+    onReady: parti
+  });
+})();
+</script>
+</body>
+</html>
