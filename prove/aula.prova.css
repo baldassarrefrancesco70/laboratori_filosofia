@@ -1,0 +1,344 @@
+/* COPIA DI PROVA di lib/aula.v1.css, usata solo dalla cartella prove/. Le aggiunte sono in fondo. */
+/* aula.v1.css — stili della libreria condivisa per lezioni e laboratori.
+   Due viste: .aula-proiezione (palco 1600×900 scalato) e .aula-dispositivo (telefono). */
+
+:root{
+  --rosso:#E3141C; --rosso-scuro:#C40000; --rosso-testo:#D7141C;
+  --giallo:#FBF3B4; --giallo-chiaro:#FDF4D6; --grigio:#ECEEF1; --verde:#DCE8CC; --verde-testo:#2E7D32;
+  --blu:#1F4E79; --testo:#1A1A1A; --tenue:#6B6B6B; --bordo:#D5D8DC; --freccia:#D9D9D9;
+  --sans:"Arial","Helvetica Neue",Helvetica,sans-serif;
+  --cond:"Fira Sans Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --c0:#E3141C; --c1:#1F4E79; --c2:#2E7D32; --c3:#B26A00; --c4:#6A3D9A; --c5:#00838F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+.aula-nascosto{display:none!important}
+
+/* ===================== PROIEZIONE ===================== */
+body.aula-proiezione{background:#000;overflow:hidden;height:100vh;font-family:var(--sans);color:var(--testo)}
+.aula-cornice{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.aula-palco{position:absolute;left:0;top:0;width:1600px;height:900px;background:#fff;transform-origin:0 0;overflow:hidden}
+.aula-testata{position:absolute;left:0;top:0;right:0;height:118px;background:var(--rosso);color:#fff;display:flex;align-items:center;padding:0 66px}
+.aula-testata h1{margin:0;font-size:50px;font-weight:700;letter-spacing:.2px;line-height:1.1}
+.aula-corpo{position:absolute;left:0;right:0;top:118px;bottom:56px;padding:34px 66px 10px}
+.aula-piede{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:22px;padding:0 40px 0 66px;font-size:19px;color:var(--tenue)}
+.aula-piede .firma{margin-left:auto;color:var(--rosso-testo);font-weight:700;font-size:20px}
+.aula-piede .stato-conn{display:inline-flex;align-items:center;gap:8px}
+.aula-piede .punto{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}
+.aula-piede .punto.ok{background:#2E7D32}.aula-piede .punto.ko{background:var(--rosso)}
+.aula-piede .avanzamento{font-variant-numeric:tabular-nums}
+/* passo con slide:'immagine' (la slide del docente a tutto palco) */
+.aula-con-slide .aula-testata{display:none}
+.aula-con-slide .aula-corpo{top:0;bottom:0;padding:0}
+.aula-slide{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.aula-con-slide .aula-piede{height:30px;font-size:14px;padding:0 14px;gap:14px;background:transparent;opacity:.75}
+.aula-con-slide .aula-piede .firma{display:none}
+.aula-con-slide .aula-piede .punto{width:9px;height:9px}
+.aula-timer{position:absolute;right:40px;top:132px;background:var(--blu);color:#fff;font-size:34px;font-weight:700;padding:6px 18px;border-radius:10px;font-variant-numeric:tabular-nums;z-index:5}
+.aula-timer.pausa{background:#777}.aula-timer.fine{background:var(--rosso);animation:aula-lampo 1s ease-in-out 3}
+@keyframes aula-lampo{50%{opacity:.35}}
+
+/* frammenti della mappa */
+[data-f]{transition:opacity .35s ease,transform .35s ease}
+.aula-f-off{opacity:0!important;transform:translateY(8px);pointer-events:none}
+
+/* mappa ricomposta */
+.aula-corpo > .mappa{position:absolute;inset:0}
+.nuovo{box-shadow:0 0 0 5px rgba(227,20,28,.38)}
+.box.testo-libero{background:transparent}
+.mappa{position:relative;width:100%;height:100%}
+.box{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 18px;line-height:1.18}
+.box.giallo{background:var(--giallo)}.box.giallo-chiaro{background:var(--giallo-chiaro)}
+.box.grigio{background:var(--grigio)}.box.verde{background:var(--verde)}
+.box.rosso{background:var(--rosso-scuro);color:#fff}.box.bordo{border:2.5px solid #111;background:#fff}
+.box.tratteggio{border:2px dashed #333;background:#fff;align-items:flex-start;justify-content:flex-start;text-align:left;flex-direction:column}
+.t-grande{font-size:40px;font-weight:700}.t-medio{font-size:34px}.t-forte{font-weight:700}
+.t-rosso{color:var(--rosso-testo)}.t-verde{color:var(--verde-testo)}
+.t-cond{font-family:var(--cond)}.t-corsivo{font-style:italic}
+.freccia{position:absolute}
+.freccia svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* lettura */
+.lettura{max-width:1380px;margin:0 auto}
+.lettura .brano{font-family:var(--serif);font-size:31px;line-height:1.48;margin:0}
+.lettura .brano p{margin:0 0 14px}
+.lettura .brano.piccolo{font-size:27px}
+.lettura .fonte{margin-top:22px;font-size:20px;color:var(--tenue);border-top:1px solid var(--bordo);padding-top:12px;line-height:1.4}
+.lettura .fonte b{color:var(--testo)}
+.etichetta{display:inline-block;font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:6px;padding:3px 10px;margin:0 0 14px;vertical-align:middle}
+.etichetta.autore{background:#FDE7E8;color:var(--rosso-scuro)}
+.etichetta.manuale{background:#E6EDF4;color:var(--blu)}
+.etichetta.trad{background:#FFF2CC;color:#7A5A00;border:1px dashed #B38F00}
+.voce-manuale{font-family:var(--sans);color:#33475B;background:#EEF3F8;padding:0 4px;border-radius:3px}
+.voce-autore{font-family:var(--serif);font-style:italic}
+.taglio{color:var(--tenue);font-family:var(--sans);font-size:.8em;white-space:nowrap}
+.taglio-mio{color:#B26A00;font-weight:700}
+.chiusa{margin-top:18px;font-family:var(--serif);font-size:32px;font-style:italic;color:var(--rosso-scuro)}
+
+/* attività in proiezione */
+.att{display:flex;flex-direction:column;height:100%}
+.att-consegna{font-size:30px;line-height:1.3;margin:0 0 6px;font-weight:700}
+.att-sotto{font-size:21px;color:var(--tenue);margin:0 0 16px;display:flex;gap:24px;align-items:center}
+.att-sotto .modo{font-weight:700;color:var(--blu)}
+.att-sotto .modo.ripresa{color:var(--rosso-scuro)}
+.att-risultati{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.vuoto{color:var(--tenue);font-size:26px;font-style:italic;padding:30px 0}
+
+.barre{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.barra{display:grid;grid-template-columns:400px 1fr 120px;align-items:center;gap:18px;font-size:27px}
+.barra .bar{height:46px;background:#F2F3F5;border-radius:6px;overflow:hidden;position:relative}
+.barra .bar i{display:block;height:100%;background:var(--blu);transition:width .4s ease}
+.barra .bar.prima i{background:#9FB7CE}
+/* confronto prima/dopo: due barre per opzione, più basse, perché stiano anche quattro opzioni */
+.barre.confronto{gap:8px}
+.barre.confronto .barra .bar{height:34px}
+.barra .num{font-variant-numeric:tabular-nums;font-weight:700}
+.barra .num small{font-weight:400;color:var(--tenue)}
+.legenda{display:flex;gap:26px;font-size:20px;color:var(--tenue);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:3px;margin-right:8px;vertical-align:-3px;background:var(--q,#999)}
+
+.abb{display:flex;flex-direction:column;gap:12px}
+.abb-riga{display:grid;grid-template-columns:1fr 520px;gap:20px;align-items:center;font-size:23px;line-height:1.25}
+.abb-riga .voce{padding:4px 0}
+.abb-riga .voce small{color:var(--tenue);font-size:17px}
+.abb-pila{display:flex;height:44px;border-radius:6px;overflow:hidden;background:#F2F3F5;position:relative}
+.abb-pila b{display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;transition:flex-grow .4s ease;min-width:0;overflow:hidden;white-space:nowrap}
+.abb-atteso{font-size:17px;font-weight:700;margin-top:4px}
+.abb-legenda{display:flex;gap:22px;flex-wrap:wrap;font-size:20px;margin-bottom:12px}
+.abb-legenda span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:3px;margin-right:8px;vertical-align:-3px;background:var(--q)}
+
+.muro{columns:3;column-gap:18px;font-size:var(--fs,24px)}
+.muro .bigl{break-inside:avoid;background:#FFF8D6;border:1px solid #EADFA6;border-radius:8px;padding:10px 14px;margin:0 0 14px;line-height:1.3;cursor:pointer}
+.muro .bigl.evid{background:#FDE7E8;border-color:var(--rosso);outline:3px solid var(--rosso)}
+.muro .bigl.nasc{opacity:.15}
+
+.schema{display:grid;gap:22px;flex:1;min-height:0}
+.schema .casella{border:3px solid var(--blu);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;min-height:0;background:#FAFCFE}
+.schema .casella h3{margin:0 0 10px;font-size:26px;color:var(--blu)}
+.schema .casella .sotto{font-size:18px;color:var(--tenue);margin:-6px 0 10px}
+.schema .gettoni{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;overflow:hidden}
+.gettone{background:#fff;border:2px solid var(--blu);border-radius:30px;padding:4px 14px;font-size:22px;line-height:1.3;display:inline-flex;gap:8px;align-items:center;animation:aula-entra .35s ease}
+.gettone i{font-style:normal;background:var(--blu);color:#fff;border-radius:20px;padding:0 9px;font-size:18px;font-weight:700}
+.gettone.atteso{border-color:var(--verde-testo)}.gettone.atteso i{background:var(--verde-testo)}
+.gettone.fuori{opacity:.45;border-style:dashed}
+@keyframes aula-entra{from{transform:scale(.6);opacity:0}}
+
+/* copertina */
+.copertina{display:grid;grid-template-columns:1fr 430px;gap:50px;height:100%;align-items:center}
+.copertina h2{font-size:58px;margin:0 0 16px;line-height:1.1}
+.copertina .sott{font-size:30px;color:var(--tenue);margin:0 0 30px}
+.copertina .dati{font-size:24px;line-height:1.6}
+.copertina .codice{font-family:ui-monospace,Menlo,monospace;font-size:44px;font-weight:700;letter-spacing:6px;color:var(--rosso-scuro)}
+.copertina .qr{background:#fff;border:1px solid var(--bordo);padding:14px;border-radius:12px}
+.copertina .qr svg{width:100%;height:auto;display:block}
+.copertina .comandi{margin-top:22px;font-size:18px}
+.copertina button,.aula-pannello button{font:inherit;font-size:18px;padding:6px 12px;border-radius:6px;border:1px solid #999;background:#fff;cursor:pointer}
+.avviso{background:#FFF2CC;border:1px solid #E0C060;border-radius:8px;padding:10px 14px;font-size:19px;margin-top:16px}
+
+/* sovrapposizioni (fuori dal palco, non scalate) */
+.aula-velo{position:fixed;inset:0;background:#000;z-index:50}
+.aula-pannello{position:fixed;z-index:40;background:rgba(255,255,255,.98);box-shadow:0 8px 40px rgba(0,0,0,.4);border-radius:12px;font-family:var(--sans);color:var(--testo)}
+.aula-note{right:16px;bottom:16px;width:min(560px,46vw);max-height:70vh;overflow:auto;padding:16px 20px;font-size:16px;line-height:1.45}
+.aula-note h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--tenue)}
+.aula-note .min{float:right;font-weight:700;color:var(--blu)}
+.aula-note p{margin:0 0 8px}
+.aula-qr-grande{left:50%;top:50%;transform:translate(-50%,-50%);padding:24px;text-align:center;width:min(80vh,90vw)}
+.aula-qr-grande svg{width:100%;height:auto}
+.aula-qr-grande .codice{font-family:ui-monospace,Menlo,monospace;font-size:5vh;font-weight:700;letter-spacing:.3em;color:var(--rosso-scuro)}
+.aula-aiuto{left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 28px;font-size:16px;line-height:1.6}
+.aula-aiuto kbd{font-family:ui-monospace,Menlo,monospace;background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 6px}
+.aula-nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;opacity:.35;transition:opacity .3s}
+.aula-nav:hover,.aula-nav:focus-within{opacity:1}
+.aula-nav button{font-size:22px;width:52px;height:44px;border-radius:8px;border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.aula-nav button:active{background:rgba(0,0,0,.8)}
+/* LIM e schermi touch: frecce sempre visibili e grandi da toccare */
+@media (hover:none),(pointer:coarse){
+  .aula-nav{opacity:.9;bottom:14px;gap:28px}
+  .aula-nav button{font-size:40px;width:96px;height:72px;border-radius:14px}
+}
+body.aula-touch .aula-nav{opacity:.9;bottom:14px;gap:28px}
+body.aula-touch .aula-nav button{font-size:40px;width:96px;height:72px;border-radius:14px}
+
+/* ===================== DISPOSITIVO ===================== */
+body.aula-dispositivo{background:#F4F5F7;font-family:var(--sans);color:var(--testo);font-size:18px;-webkit-text-size-adjust:100%}
+.disp-testata{background:var(--rosso);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:2}
+.disp-testata .t{font-weight:700;font-size:17px;line-height:1.2}
+.disp-testata .c{font-size:13px;opacity:.9;margin-top:2px}
+.disp-corpo{padding:16px;max-width:640px;margin:0 auto}
+.disp-attesa{text-align:center;color:var(--tenue);padding:40px 10px;font-size:19px;line-height:1.5}
+.disp-attesa .grande{font-size:22px;color:var(--testo);font-weight:700;margin-bottom:8px}
+.disp-card{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:16px;margin-bottom:14px}
+.disp-card h2{font-size:20px;margin:0 0 10px;line-height:1.3}
+.disp-card .istr{color:var(--tenue);font-size:15px;margin:0 0 12px}
+.disp-btn{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:13px 14px;border-radius:10px;border:2px solid var(--bordo);background:#fff;margin:0 0 10px;cursor:pointer;line-height:1.3;color:var(--testo)}
+.disp-btn.scelto{border-color:var(--blu);background:#E8F0F8;font-weight:700}
+.disp-btn:disabled{opacity:.6}
+.disp-voce{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid #eee}
+.disp-voce:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.disp-voce p{margin:0 0 8px;font-size:17px;line-height:1.35}
+.disp-opz{display:flex;flex-wrap:wrap;gap:8px}
+.disp-opz button{flex:1 1 auto;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--bordo);background:#fff;cursor:pointer;min-width:42%;color:var(--testo)}
+.disp-opz button.scelto{border-color:var(--blu);background:#E8F0F8;font-weight:700}
+.disp-card textarea,.disp-card input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--bordo);border-radius:10px;resize:vertical}
+.disp-card textarea{min-height:110px}
+.disp-invia{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;border-radius:10px;border:none;background:var(--blu);color:#fff;cursor:pointer;margin-top:10px;width:100%}
+.disp-invia:disabled{background:#9AA7B4}
+.disp-esito{font-size:15px;margin-top:8px;min-height:1.2em}
+.disp-esito.ok{color:var(--verde-testo)}.disp-esito.ko{color:var(--rosso-scuro)}
+.disp-conta{font-size:13px;color:var(--tenue);text-align:right}
+.disp-lettura{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:16px}
+.disp-lettura .brano{font-family:var(--serif);font-size:18px;line-height:1.55}
+.disp-lettura .brano p{margin:0 0 10px}
+.disp-lettura .fonte{font-size:13px;color:var(--tenue);border-top:1px solid #eee;margin-top:12px;padding-top:8px;line-height:1.4}
+.disp-lettura .etichetta{font-size:11px;margin-bottom:10px}
+.disp-lettura .chiusa{font-size:19px}
+.disp-chiusa{background:#EEF2F5;border-radius:10px;padding:10px 12px;font-size:15px;color:var(--tenue);margin-bottom:12px}
+.disp-ingresso input{font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:6px;text-transform:uppercase;text-align:center}
+.disp-pie{font-size:12px;color:var(--tenue);text-align:center;padding:18px 10px 30px}
+.disp-testo-att summary{cursor:pointer;font-weight:700;color:var(--blu);font-size:16px;padding:2px 0}
+.disp-testo-att[open] summary{margin-bottom:10px}
+/* frammento che evidenzia invece di far comparire (es. lettura a due voci) */
+.evid-f.aula-f-off{opacity:1!important;transform:none;pointer-events:auto;background:transparent!important}
+
+/* prima schermata: codice della classe e ripresa */
+.scelta-classe{max-width:1100px;margin:40px auto 0;font-size:26px}
+.scelta-classe h2{font-size:54px;margin:0 0 12px;line-height:1.1}
+.scelta-classe .sott{font-size:28px;color:var(--tenue);margin:0 0 34px}
+.scelta-classe label{display:block;font-weight:700;margin-bottom:10px}
+.scelta-classe .riga{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.scelta-classe input{font-family:ui-monospace,Menlo,monospace;font-size:52px;font-weight:700;letter-spacing:8px;text-transform:uppercase;width:420px;padding:10px 18px;border:3px solid var(--bordo);border-radius:10px;color:var(--rosso-scuro)}
+.scelta-classe input::placeholder{text-transform:none;letter-spacing:2px;font-weight:400;color:#B5B5B5}
+.scelta-classe input:focus{outline:none;border-color:var(--rosso)}
+.scelta-classe button{font:inherit;font-size:26px;font-weight:700;padding:16px 28px;border-radius:10px;border:2px solid var(--rosso);background:#fff;color:var(--rosso-scuro);cursor:pointer}
+.scelta-classe button[type=submit],.scelta-classe .riprendi{background:var(--rosso);color:#fff}
+.scelta-classe button:focus{outline:4px solid #F2B8BC;outline-offset:2px}
+.scelta-classe .aiuto{font-size:21px;color:var(--tenue);margin-top:26px;line-height:1.5}
+.scelta-classe .avviso-codice{font-size:22px;color:var(--rosso-scuro);font-weight:700;min-height:1em}
+
+/* elenco dei passi (tasto G) */
+.aula-elenco{left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 28px;font-size:22px;max-height:86vh;overflow:auto;min-width:min(640px,90vw)}
+.aula-elenco ol{list-style:none;margin:10px 0 0;padding:0}
+.aula-elenco li button{display:block;width:100%;text-align:left;border:0;border-radius:6px;background:none;padding:3px 12px;font-size:22px}
+.aula-elenco li button:focus,.aula-elenco li button:hover{background:#FBE3E5;outline:none}
+.aula-elenco li.qui button{font-weight:700}
+.aula-elenco .fatta{color:#2E7D32;font-size:17px}
+.aula-elenco .dafare{color:var(--tenue);font-size:17px}
+
+/* ===================== QUIZ (a squadre) ===================== */
+.quiz{font-size:var(--fs,30px);display:flex;flex-direction:column;gap:.45em}
+.quiz-domanda{font-weight:700;line-height:1.28}
+.quiz-opz{display:flex;flex-direction:column;gap:.3em}
+.quiz-riga{display:grid;grid-template-columns:1fr 470px;gap:24px;align-items:center;padding:.2em .4em;border-radius:10px;border:3px solid transparent;line-height:1.25}
+.quiz.aperta .quiz-riga{grid-template-columns:1fr}
+.quiz-testo{display:flex;gap:.45em;align-items:baseline}
+.lettera{display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--blu);color:#fff;font-size:.85em;font-weight:700}
+.quiz-riga.giusta{border-color:var(--verde-testo);background:#EEF6EA}
+.quiz-riga.giusta .lettera{background:var(--verde-testo)}
+.quiz-riga.altra .quiz-testo{opacity:.6}
+.quiz-bar{display:flex;height:1.35em;background:#F2F3F5;border-radius:6px;overflow:hidden}
+.quiz-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.68em;font-weight:700;color:#fff;min-width:0;overflow:hidden}
+.quiz-bar .s2,.quiz-legenda .q.s2::before{background:#1F4E79}
+.quiz-bar .s1,.quiz-legenda .q.s1::before{background:#5B83AD}
+.quiz-bar .s0,.quiz-legenda .q.s0::before{background:#A9BFD6}
+.quiz-bar .s0{color:#1F4E79}
+.quiz-num{font-size:.68em;color:var(--tenue);margin-top:.15em}
+.quiz-num b{color:var(--testo);font-size:1.25em}
+.quiz-legenda{display:flex;gap:1.3em;font-size:.68em;color:var(--tenue);align-items:center}
+.quiz-legenda b{color:var(--testo);font-size:1.3em}
+.quiz-legenda .q::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.4em;vertical-align:-.1em}
+.quiz-spieg{background:#EEF6EA;border-left:7px solid var(--verde-testo);border-radius:6px;padding:.45em .8em;line-height:1.35;font-size:.86em}
+.rimando{color:var(--tenue);font-size:.85em}
+.att-sotto .modo.svelata{color:var(--verde-testo)}
+.att-sotto .saltabile{border:1px dashed #999;border-radius:6px;padding:0 8px;font-size:18px}
+
+/* quiz sul telefono */
+.disp-quiz .disp-lista .disp-btn{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.disp-quiz .lettera,.disp-riep .lettera{font-size:14px;margin-top:1px}
+.disp-quiz .disp-opz button{min-width:28%}
+.disp-riep ul{list-style:none;margin:0 0 10px;padding:0}
+.disp-riep li{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;margin-bottom:4px;font-size:15px;line-height:1.35;border:2px solid transparent}
+.disp-riep li .tx{flex:1;min-width:0}
+.disp-riep li.giusta{background:#EEF6EA;border-color:var(--verde-testo)}
+.disp-riep li.giusta .lettera{background:var(--verde-testo)}
+.disp-riep li.vostra{border-style:dashed;border-color:var(--blu)}
+.disp-riep li.giusta.vostra{border-style:solid;border-color:var(--verde-testo)}
+.disp-riep .et{display:inline-block;font-size:12px;font-weight:700;color:var(--blu);background:#E8F0F8;border-radius:4px;padding:0 6px;margin-left:4px}
+.disp-riep .spieg{font-size:15px;line-height:1.45;margin:0}
+
+/* vista docente */
+.aula-docente .disp-testata{background:#333}
+.doc-barra{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.doc-barra button{font:inherit;font-size:15px;min-width:40px;padding:7px 10px;border-radius:8px;border:2px solid var(--bordo);background:#fff;cursor:pointer}
+.doc-barra button.scelto{border-color:var(--blu);background:#E8F0F8;font-weight:700}
+.doc-barra button.salt{border-style:dashed}
+.doc-dom{font-weight:700;font-size:16px;line-height:1.35;margin:0 0 6px}
+.doc-giusta{font-size:14px;color:var(--tenue);margin:0 0 10px}
+.doc-tab{width:100%;border-collapse:collapse;font-size:15px}
+.doc-tab th{text-align:left;font-size:12px;color:var(--tenue);border-bottom:1px solid var(--bordo);padding:4px 6px}
+.doc-tab td{padding:7px 6px;border-bottom:1px solid #eee}
+.doc-tab td.cod{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+.doc-tab tr.allarme td,.doc-leg .allarme{background:#FDE7E8}
+.doc-tab tr.divisa td,.doc-leg .divisa{background:#FFF2CC}
+.doc-leg{font-size:12px;margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.doc-leg span{padding:2px 8px;border-radius:4px}
+
+/* ===================== FONTI STORICHE ===================== */
+/* tabella di dati (proiezione e telefono) */
+.tabella-dati{border-collapse:collapse;font-size:26px;line-height:1.3;margin:0 auto}
+.tabella-dati caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 8px}
+.tabella-dati th,.tabella-dati td{padding:8px 18px;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
+.tabella-dati thead th{border-bottom:3px solid var(--testo);font-size:.8em;text-transform:uppercase;letter-spacing:.5px;color:var(--tenue)}
+.tabella-dati td.num,.tabella-dati th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabella-dati tfoot td{font-weight:700;border-top:3px solid var(--testo);border-bottom:none}
+.aula-dispositivo .tabella-dati{font-size:15px;width:100%}
+.aula-dispositivo .tabella-dati th,.aula-dispositivo .tabella-dati td{padding:6px 8px}
+.scorre{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* punto sulla carta */
+.punto-carta{position:relative;margin:0 auto;border:1px solid var(--bordo);background:#fff;overflow:hidden}
+.punto-img,.punto-img>img,.punto-img>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.punto-segno{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:rgba(227,20,28,.55);border:2px solid #fff;pointer-events:none;animation:aula-entra .3s ease}
+.punto-segno.mio{width:26px;height:26px;margin:-13px 0 0 -13px;background:var(--rosso);box-shadow:0 0 0 3px rgba(0,0,0,.3)}
+.punto-zona{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--verde-testo);border-radius:50%;background:rgba(46,125,50,.12);pointer-events:none}
+/* etichetta sotto il cerchio; .sopra la porta sopra */
+.punto-zona span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:20px;font-weight:700;color:var(--verde-testo);background:rgba(255,255,255,.9);padding:0 6px;border-radius:4px;margin-top:2px}
+button.punto-tocca{display:block;width:100%;padding:0;font:inherit;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+button.punto-tocca:disabled{cursor:default;opacity:.8}
+.punto-zona.sopra span{top:auto;bottom:100%;margin:0 0 2px}
+
+/* ===================== AGGIUNTE DELLA PROVA ===================== */
+/* slide a stati */
+.stati{position:absolute;inset:0;background:#fff}
+.stati .aula-slide{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.stati .aula-slide.v{opacity:1}
+.sopra,.eti{position:absolute;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sopra.v,.eti.v{opacity:1;visibility:visible;transition:opacity .35s}
+.sopra{background:#F4F7F8;border:4px solid #5B7E92;border-radius:18px;padding:22px 34px;display:flex;gap:40px;align-items:center}
+.sopra .testo{flex:1;min-width:0}
+.sopra h2{margin:0 0 16px;font-size:38px;line-height:1.2;font-weight:700}
+.sopra ol{list-style:none;margin:0;padding:0;font-size:36px;line-height:1.2}
+.sopra li{display:flex;gap:20px;padding:8px 0}
+.sopra li b{flex:none;width:34px;color:#2F5468}
+.sopra .conto{flex:none;width:190px;text-align:center;font-size:30px;color:#2F5468}
+.sopra .conto strong{display:block;font-size:116px;line-height:1.05;font-variant-numeric:tabular-nums}
+.eti{background:#2F5468;color:#fff;font-weight:700;font-size:36px;line-height:1;border-radius:40px;padding:11px 24px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* sulla fascia rossa della slide il piede è bianco */
+.aula-con-stati .aula-piede{height:38px;font-size:17px;color:#fff;opacity:1;padding:0 20px}
+.aula-con-stati .aula-piede .punto.ok{background:#8BE28F}
+.aula-con-stati .aula-piede .punto.ko{background:#FFD54A}
+/* copertina sulla slide del docente */
+.aula-cop .aula-piede{display:none}
+.cop-slide{position:absolute;left:190px;top:636px;display:flex;gap:28px;align-items:center}
+.cop-slide .qr{width:256px;height:256px}
+.cop-slide .qr svg{display:block;width:100%;height:100%}
+.cop-slide .dati{font-size:28px;line-height:1.35}
+.cop-slide .codice{font-family:ui-monospace,Menlo,monospace;font-size:60px;letter-spacing:6px;color:#A61C00}
+.cop-slide .avv{color:#A61C00;font-weight:700}
+/* LIM: le frecce restano sulla fascia rossa e non coprono l'ultima casella */
+@media (hover:none){.aula-nav{bottom:4px}.aula-nav button{height:60px}}
+body.aula-touch .aula-nav{bottom:4px}body.aula-touch .aula-nav button{height:60px}
+/* telefono: lettere davanti alle opzioni */
+.disp-btn.con-lettera{display:flex;gap:12px;align-items:baseline;text-align:left}
+.disp-lett{flex:none;color:var(--blu)}
+.disp-btn.scelto .disp-lett{color:inherit}
+@media (prefers-reduced-motion:reduce){.stati .aula-slide,.sopra,.eti{transition:none!important}}
