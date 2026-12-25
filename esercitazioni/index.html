@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Esercitazioni</title>
+<link rel="stylesheet" href="../lib/aula.v1.css">
+<link rel="stylesheet" href="../lib/portale.v1.css">
+<style>
+  :root{--po:#0F6E56;--po-scuro:#085041}
+  .es-qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:14px 18px;margin-top:28px}
+  .es-qr .q{width:120px;flex-shrink:0}
+  .es-qr .t{flex:1;min-width:220px}
+  .es-qr .t p{margin:0 0 8px}
+  .q svg{display:block;width:100%;height:auto}
+  .indirizzo{overflow-wrap:anywhere}
+  dialog.es-grande{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--testo);text-align:center;font-family:var(--sans)}
+  dialog.es-grande[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh}
+  .es-grande h2{margin:0;font-size:min(6vh,8vw);color:var(--po-scuro)}
+  .es-grande .q{width:min(68vh,90vw)}
+  .es-grande p{margin:0;padding:0 16px;font-size:min(3vh,4.4vw)}
+</style>
+</head>
+<body class="portale">
+<header class="p-testata"><h1>Esercitazioni</h1><p>Per allenarsi, senza account · Filosofia e storia · Liceo Classico «G.B. Vico»</p></header>
+<main id="main"><p class="tenue">Caricamento…</p></main>
+<script src="../lib/vendor/qrcode.js"></script>
+<script src="../lib/portale.v1.js"></script>
+<script>
+/*
+ * Pagina degli studenti: niente PIN, niente account, nessun dato chiesto o salvato (nome e classe li chiede la singola esercitazione).
+ *  - ?c=4A apre direttamente la classe;
+ *  - le esercitazioni aperte stanno in un solo documento Firestore pubblico, esercitazioni_aperte/elenco, scritto dal docente
+ *    nel Portale (Esercitazioni → Assegna) e letto qui via REST;
+ *  - titoli e indirizzi vengono dagli indice.json dei due repository (li genera l'azione GitHub «indice-esercitazioni»).
+ * Se una lettura fallisce lo si dice, con «Riprova»: mai un elenco vuoto che sembri «nessuna esercitazione».
+ */
+(function () {
+  'use strict';
+  var LOCALE = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  // in locale si legge l'emulatore, come fa il Portale
+  var ELENCO = (LOCALE ? 'http://127.0.0.1:8080' : 'https://firestore.googleapis.com') +
+    '/v1/projects/laboratorio-vico/databases/(default)/documents/esercitazioni_aperte/elenco';
+  var REPO = [
+    { materia: 'filosofia', nome: 'Filosofia', base: new URL('../', location.href).href },
+    { materia: 'storia', nome: 'Storia', base: new URL('../../laboratori_storia/', location.href).href }
+  ];
+  var main = document.getElementById('main');
+  var esc = Portale.esc, el = Portale.el;
+  var classi = null, turno = 0;
+
+  // Risposta JSON con tempo massimo di 15 secondi: { stato, json }
+  function leggi(url) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000);
+    return fetch(url, { cache: 'no-store', signal: c.signal }).then(function (r) {
+      return r.json().then(function (j) { return { stato: r.status, json: j }; }, function () {
+        if (c.signal.aborted) throw new Error('tempo scaduto');
+        return { stato: r.status, json: null };
+      });
+    }, function () { throw new Error(c.signal.aborted ? 'tempo scaduto' : 'nessuna connessione'); })
+      .finally(function () { clearTimeout(t); });
+  }
+  function leggiFile(url, nome) {
+    return leggi(url).then(function (r) {
+      if (r.stato !== 200 || !r.json) throw new Error(nome + ': HTTP ' + r.stato);
+      return r.json;
+    }, function (e) { throw new Error(nome + ': ' + e.message); });
+  }
+  // → { labId: ['4A', …] }. Il documento non esiste solo finché il docente non ha mai aperto nulla.
+  function leggiAperte() {
+    return leggi(ELENCO).then(function (r) {
+      var err = r.json && r.json.error;
+      if (r.stato === 404 && err && /esercitazioni_aperte\/elenco/.test(err.message || '')) return {};
+      var voci = r.json && r.json.fields && r.json.fields.voci && r.json.fields.voci.mapValue;
+      if (r.stato !== 200 || !voci) throw new Error('elenco aperte: HTTP ' + r.stato);
+      var out = {}, f = voci.fields || {};
+      Object.keys(f).forEach(function (id) {
+        out[id] = ((f[id].arrayValue || {}).values || []).map(function (v) { return v.stringValue; });
+      });
+      return out;
+    }, function (e) { throw new Error('elenco aperte: ' + e.message); });
+  }
+
+  function errore(e, riprova) {
+    main.innerHTML = '';
+    main.appendChild(el('div', 'msg err', '<b>Non riesco a caricare le esercitazioni.</b><br>Controlla la connessione e riprova. ' +
+      'Se il problema resta, avvisa il docente.<br><small>(' + esc(e.message) + ')</small>')).setAttribute('role', 'alert');
+    var b = el('button', 'p pieno', 'Riprova'); b.type = 'button'; b.onclick = riprova;
+    main.appendChild(b);
+  }
+
+  function indirizzo(codice) { return location.origin + location.pathname.replace(/index\.html$/, '') + '?c=' + encodeURIComponent(codice); }
+  function qrSvg(testo) {
+    var q = window.qrcode(0, 'M'); q.addData(testo); q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+  }
+
+  function trova(codice) {
+    var c = String(codice || '').trim().toUpperCase();
+    return classi.filter(function (k) { return k.codice.toUpperCase() === c; })[0] || null;
+  }
+
+  function avvia() {
+    main.innerHTML = '<p class="tenue">Caricamento…</p>';
+    leggiFile('../lezioni/classi.json', 'classi').then(function (j) {
+      var n = Portale.classiNorm(j);
+      classi = Object.keys(n).reduce(function (l, k) { return l.concat(n[k]); }, []);
+      if (!classi.length) throw new Error('classi: elenco vuoto');
+      daIndirizzo();
+    }).catch(function (e) { errore(e, avvia); });
+  }
+  function daIndirizzo() {
+    var c = new URLSearchParams(location.search).get('c');
+    mostra(trova(c), c);
+  }
+  function vai(k) {
+    history.pushState(null, '', '?c=' + encodeURIComponent(k.codice));
+    mostra(k);
+  }
+
+  function mostra(k, chiesta) {
+    var mio = ++turno; // se nel frattempo si cambia classe, la risposta vecchia si scarta
+    main.innerHTML = '';
+    document.title = k ? 'Esercitazioni · ' + k.etichetta : 'Esercitazioni';
+    var box = el('div', 'po-scelta'), g = el('div', 'po-gruppo', '<span class="po-et">La tua classe</span>'), b = el('div', 'po-bottoni');
+    classi.forEach(function (x) {
+      var bt = el('button', '', esc(x.etichetta)); bt.type = 'button';
+      bt.setAttribute('aria-pressed', k && k.codice === x.codice ? 'true' : 'false');
+      bt.onclick = function () { vai(x); };
+      b.appendChild(bt);
+    });
+    g.appendChild(b); box.appendChild(g); main.appendChild(box);
+    if (!k) {
+      if (chiesta) main.appendChild(el('div', 'msg err', 'La classe «' + esc(chiesta) + '» non è in elenco.'));
+      main.appendChild(el('div', 'po-invito', 'Scegli la tua classe.'));
+      return;
+    }
+    var elenco = el('div', '', '<p class="tenue">Caricamento…</p>');
+    main.appendChild(elenco);
+    Promise.all([leggiAperte()].concat(REPO.map(function (r) { return leggiFile(r.base + 'esercitazioni/indice.json', 'elenco di ' + r.materia); })))
+      .then(function (x) { if (mio === turno) { disegna(elenco, k, x[0], x.slice(1)); } })
+      .catch(function (e) { if (mio === turno) errore(e, function () { mostra(k); }); });
+  }
+
+  function disegna(elenco, k, aperte, indici) {
+    var totale = 0;
+    elenco.innerHTML = '';
+    REPO.forEach(function (r, i) {
+      var voci = indici[i].esercitazioni.filter(function (v) { return (aperte[v.labId] || []).indexOf(k.codice) >= 0; });
+      if (!voci.length) return;
+      totale += voci.length;
+      elenco.appendChild(el('div', 'po-titolo', '<h2>' + esc(r.nome) + '</h2><span>' + voci.length + (voci.length === 1 ? ' esercitazione' : ' esercitazioni') + '</span>'));
+      voci.forEach(function (v) {
+        var s = el('div', 'po-voce', '<div><div class="t">' + esc(v.titolo) + '</div><div class="d">' + esc(v.descrizione) + '</div></div><div class="classi"></div>');
+        var a = el('a', '', 'Apri'); a.href = r.base + v.url; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Apri: ' + v.titolo);
+        s.lastChild.appendChild(a);
+        elenco.appendChild(s);
+      });
+    });
+    if (!totale) elenco.appendChild(el('div', 'po-invito', 'In questo momento non ci sono esercitazioni aperte per la ' + esc(k.etichetta) + '.'));
+    elenco.appendChild(riquadroQr(k));
+  }
+
+  function riquadroQr(k) {
+    var url = indirizzo(k.codice), svg = qrSvg(url);
+    var r = el('div', 'es-qr', '<div class="q">' + svg + '</div><div class="t"><p><b>Questa pagina per la ' + esc(k.etichetta) + '</b></p>' +
+      '<p class="tenue indirizzo">' + esc(url) + '</p></div>');
+    var b = el('button', 'p', 'QR in grande'); b.type = 'button';
+    b.onclick = function () {
+      var d = el('dialog', 'es-grande', '<h2>Esercitazioni · ' + esc(k.etichetta) + '</h2><div class="q">' + svg + '</div><p class="indirizzo">' + esc(url) + '</p>');
+      var c = el('button', 'p pieno', 'Chiudi'); c.type = 'button'; c.onclick = function () { d.close(); };
+      d.appendChild(c); d.addEventListener('close', function () { d.remove(); });
+      document.body.appendChild(d); d.showModal();
+    };
+    r.lastChild.appendChild(b);
+    return r;
+  }
+
+  window.addEventListener('popstate', function () { if (classi) daIndirizzo(); });
+  avvia();
+})();
+</script>
+</body>
+</html>
