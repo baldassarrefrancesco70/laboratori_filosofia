@@ -199,6 +199,17 @@
       ]
     },
     {
+      "labId": "filosofia_machiavelli_verita_effettuale",
+      "url": "addestramento/filosofia_machiavelli_verita_effettuale.html",
+      "titolo": "La verità effettuale",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Un brano del Principe in quattro blocchi, con parafrasi a richiesta: trovare la tesi centrale, l’argomento che la sostiene e un’evidenza che lo conferma.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_quattro_filosofi_stessa_esperienza",
       "url": "addestramento/filosofia_quattro_filosofi_stessa_esperienza.html",
       "titolo": "Quattro filosofi davanti alla stessa esperienza",
