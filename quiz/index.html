@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Quiz</title>
+<title>Attività in classe</title>
 <link rel="stylesheet" href="../lib/aula.v1.css">
 <link rel="stylesheet" href="../lib/portale.v1.css">
 <style>
@@ -12,7 +12,7 @@
 </style>
 </head>
 <body class="portale">
-<header class="p-testata"><h1>Quiz</h1><p>Verifiche in classe · Filosofia e storia · Liceo Classico «G.B. Vico»</p></header>
+<header class="p-testata"><h1>Attività in classe</h1><p>Individuali e in gruppo · Filosofia e storia · Liceo Classico «G.B. Vico»</p></header>
 <main id="main"><p class="tenue">Caricamento…</p></main>
 <script src="../lib/portale.v1.js"></script>
 <script>
@@ -35,18 +35,18 @@
       INDICE = (x[0].quiz || []).concat(x[2].quiz || []); CLASSI = Portale.classiNorm(x[1]);
       disegna();
     }).catch(function (e) {
-      main.innerHTML = '<div class="msg err">Non riesco a leggere l’elenco dei quiz (' + esc(e.message) + ').</div>';
+      main.innerHTML = '<div class="msg err">Non riesco a leggere l’elenco delle attività (' + esc(e.message) + ').</div>';
     });
   }
 
   function disegna() {
     main.innerHTML = '';
-    main.appendChild(el('p', 'tenue', 'Anno scolastico ' + Portale.AS_LEGGIBILE + '. Scegli anno e disciplina, poi tocca la classe: il quiz si apre con il QR per le squadre. ' +
-      'Riaprendo la stessa classe, anche da un altro computer, il quiz riprende dalla domanda in cui ti eri fermato. «Apri» indica una pagina semplice, uguale per tutte le classi.'));
-    if (!INDICE.length) { main.appendChild(el('p', 'tenue', 'Nessun quiz disponibile.')); return; }
+    main.appendChild(el('p', 'tenue', 'Anno scolastico ' + Portale.AS_LEGGIBILE + '. Scegli anno e disciplina, poi tocca la classe: il quiz a squadre si apre con il QR. ' +
+      'Riaprendo la stessa classe, anche da un altro computer, il quiz riprende dalla domanda in cui ti eri fermato. «Apri» indica un’attività su una pagina semplice, uguale per tutte le classi.'));
+    if (!INDICE.length) { main.appendChild(el('p', 'tenue', 'Nessuna attività disponibile.')); return; }
     var c = el('div'); main.appendChild(c);
     Portale.scelta({
-      contenitore: c, voci: INDICE, classi: CLASSI, nome: ['quiz', 'quiz'], chiave: 'portale-quiz:scelta',
+      contenitore: c, voci: INDICE, classi: CLASSI, nome: ['attività', 'attività'], chiave: 'portale-quiz:scelta',
       pulsanti: function (l, elenco) {
         if (l.url) return [{ testo: 'Apri', href: l.url, title: 'Pagina semplice, uguale per tutte le classi' }];
         return elenco.map(function (k) {
