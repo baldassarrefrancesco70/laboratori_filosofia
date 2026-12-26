@@ -304,3 +304,89 @@ body.aula-dispositivo{background:#F4F5F7;font-family:var(--sans);color:var(--tes
 button.punto-tocca{display:block;width:100%;padding:0;font:inherit;cursor:crosshair;-webkit-tap-highlight-color:transparent}
 button.punto-tocca:disabled{cursor:default;opacity:.8}
 .punto-zona.sopra span{top:auto;bottom:100%;margin:0 0 2px}
+
+/* ===================== SLIDE CHE SI MONTANO A CLIC ===================== */
+.aula-nudo .aula-testata{display:none}
+.aula-nudo .aula-corpo{top:0;padding:64px 90px 10px}
+.aula-nudo.aula-con-slide .aula-corpo{padding:0}
+.aula-senza-piede .aula-piede{display:none}
+.aula-senza-piede .aula-corpo{bottom:0}
+.aula-nudo .aula-piede{height:37px;font-size:15px;padding:0 20px;gap:16px}
+.aula-nudo .aula-piede .firma{display:none}
+.aula-nudo .aula-piede .punto{width:10px;height:10px}
+/* la fascia della slide ha già le sue scritte ai lati: il piede sta fra quella a sinistra e le frecce */
+.aula-con-stati .aula-piede{left:590px;right:auto;width:auto;color:#fff;opacity:1;padding:0;font-size:14px;gap:12px}
+.aula-con-stati .aula-piede .punto.ok{background:#8BE28F}
+.aula-con-stati .aula-piede .punto.ko{background:#FFD54A}
+/* frecce dentro la fascia: sulla LIM non coprono le caselle in basso */
+body.aula-su-slide .aula-nav{left:auto;transform:none;gap:calc(10px*var(--s,1));right:calc((100vw - 1600px*var(--s,1))/2 + 420px*var(--s,1));bottom:var(--giu,0px)}
+body.aula-su-slide .aula-nav button{width:calc(150px*var(--s,1));height:calc(37px*var(--s,1));font-size:calc(34px*var(--s,1));line-height:.8;padding:0;border-radius:calc(6px*var(--s,1));position:relative;background:rgba(0,0,0,.6)}
+body.aula-su-slide .aula-nav button::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-14px}
+.sl-stati{position:absolute;inset:0;background:#fff}
+.sl-stati .aula-slide{position:absolute;inset:0;background:transparent;opacity:0;transition:opacity .35s}
+.sl-stati .aula-slide.v{opacity:1}
+.sl-sopra,.sl-eti,.sl-lett,.sl-conteggio{position:absolute;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sl-sopra.v,.sl-eti.v,.sl-lett.v,.sl-conteggio.v{opacity:1;visibility:visible;transition:opacity .35s}
+.sl-sopra{background:#F4F7F8;border:4px solid #5B7E92;border-radius:18px;padding:0 34px;display:flex;gap:40px;align-items:center;font-size:36px}
+.sl-sopra .sl-blocco{flex:1;min-width:0}
+.sl-sopra h2{margin:0 0 .4em;font-size:1.05em;line-height:1.2;font-weight:700}
+.sl-sopra ol{list-style:none;margin:0;padding:0;line-height:1.2}
+.sl-sopra li{display:flex;gap:20px;padding:.19em 0}
+.sl-sopra li b{flex:none;width:1em;color:#2F5468}
+.sl-sopra .sl-conto{flex:none;width:190px;text-align:center;font-size:30px;color:#2F5468}
+.sl-sopra .sl-conto strong{display:block;font-size:116px;line-height:1.05;font-variant-numeric:tabular-nums}
+.sl-eti,.sl-lett{background:#2F5468;color:#fff;font-weight:700;font-size:28px;line-height:46px;height:46px;border-radius:23px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl-eti{padding:0 17px}
+.sl-lett{width:46px;text-align:center}
+.sl-conteggio{background:#F4F7F8;border:3px solid #5B7E92;border-radius:14px;padding:8px 20px;font-size:28px;color:#1A1A1A;white-space:nowrap}
+/* passi di solo testo, copertina, esercitazione */
+.sl-testo{font-size:44px;line-height:1.4}
+.sl-testo p{margin:0 0 .7em}.sl-testo p:last-child{margin-bottom:0}
+.sl-testo ol{margin:.2em 0;padding-left:1.2em}.sl-testo li{padding:.12em 0 .12em .2em}
+.sl-testo h2{margin:0 0 .6em;font-size:64px;line-height:1.15}
+.cop-testo{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center;height:100%}
+.cop-testo .sl-testo h2{font-size:84px}
+.cop-testo .qr svg,.cop-slide .qr svg,.sl-eserc .qr svg{display:block;width:100%;height:auto}
+.cop-testo .dati{font-size:28px;line-height:1.35;text-align:center;margin-top:14px}
+.cop-testo .codice,.cop-slide .codice{font-family:ui-monospace,Menlo,monospace;font-size:60px;letter-spacing:6px;color:#A61C00}
+.cop-avv{color:#A61C00;font-weight:700}
+.cop-slide{position:absolute;left:190px;top:636px;display:flex;gap:28px;align-items:center}
+.cop-slide .qr{width:256px;height:256px}
+.cop-slide .dati{font-size:28px;line-height:1.35}
+.sl-eserc{display:grid;grid-template-columns:1fr 620px;gap:60px;align-items:center;height:100%}
+.sl-eserc.sl-carta{grid-template-columns:1fr;text-align:center}
+.sl-eserc p{margin:0 0 18px;font-size:38px;font-weight:700;letter-spacing:8px;color:#2F5468}
+.sl-eserc h2{margin:0;font-size:92px;line-height:1.12}
+/* domanda a tutto schermo, risultati coperti */
+.sl-coperta{display:flex;flex-direction:column;height:100%}
+.sl-coperta h2{margin:0 0 30px;font-size:50px;line-height:1.22}
+.sl-caselle{list-style:none;margin:0;padding:0;font-size:38px;line-height:1.2}
+.sl-caselle li{position:relative;display:flex;align-items:center;gap:22px;border:3px solid #5B7E92;border-radius:16px;padding:15px 26px;margin:0 0 18px;overflow:hidden}
+.sl-caselle li>*{position:relative}
+.sl-caselle li>i{position:absolute;left:0;top:0;bottom:0;background:#D5E3EB;transition:width .4s}
+.sl-caselle b{flex:none;width:1em;color:#2F5468}
+.sl-caselle span{flex:1}
+.sl-caselle em{flex:none;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.sl-caselle em small{font-weight:400;color:var(--tenue);font-size:.75em}
+.sl-coperta .sl-tot{margin:4px 0 0;font-size:32px;color:#2F5468}
+.sl-grande{margin:auto;font-size:48px;color:#2F5468;text-align:center}
+.sl-grande strong{display:block;font-size:220px;line-height:1.05;font-variant-numeric:tabular-nums}
+.sl-coperta .bigl{position:relative;min-height:56px}
+.sl-coperta .bigl .sl-via{float:right;width:46px;height:46px;margin:-6px -8px 4px 10px;border:0;border-radius:23px;background:rgba(0,0,0,.08);color:#555;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation}
+.legenda .sl-torna{font:inherit;border:1px solid var(--bordo);border-radius:8px;background:#fff;color:var(--tenue);padding:6px 14px;cursor:pointer}
+/* telefono */
+.disp-btn.con-lettera{display:flex;gap:12px;align-items:baseline}
+.disp-lett{flex:none;color:var(--blu)}
+.disp-nota{background:#FFF4CC;border-radius:8px;padding:9px 12px;margin:0 0 12px;font-weight:700;font-size:16px}
+.disp-eserc p{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--blu)}
+.disp-eserc h2{font-size:24px}
+a.disp-invia{display:block;text-align:center;text-decoration:none}
+.testo-tel{line-height:1.45}.testo-tel p{margin:0 0 12px}.testo-tel h2{margin:0 0 10px;font-size:21px}.testo-tel ol{margin:0 0 12px;padding-left:1.3em}
+.disp-slide{display:block;width:100%;padding:0;border:1px solid var(--bordo);border-radius:10px;background:#fff;overflow:hidden;font:inherit;font-size:14px;color:var(--tenue);cursor:pointer;margin:0 0 14px}
+.disp-lettura+.disp-slide{margin-top:14px}
+.disp-slide img{display:block;width:100%;height:auto}.disp-slide span{display:block;padding:8px}
+.disp-zoom{position:fixed;inset:0;z-index:20;background:#222}
+.disp-zoom div{position:absolute;inset:0;overflow:auto;display:flex}
+.disp-zoom img{display:block;width:max(100vw,calc(80vh*16/9));height:auto;flex:none;margin:auto 0}
+.disp-zoom button{position:fixed;right:14px;bottom:18px;font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:#fff;color:#222}
+/* i nomi sl-… evitano conflitti con gli stili scritti nelle singole lezioni */
+@media (prefers-reduced-motion:reduce){.sl-stati .aula-slide,.sl-sopra,.sl-eti,.sl-lett,.sl-conteggio{transition:none!important}}
