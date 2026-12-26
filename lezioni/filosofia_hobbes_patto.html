@@ -58,6 +58,16 @@ var I = {
 // Brano: stesso testo di addestramento/filosofia_hobbes_guerra_di_tutti.html. Se si corregge una traduzione, va corretta in entrambi i file.
 var BRANO = "<div class=\"testo-tel\"><h2>Hobbes, <em>Leviatano</em>, capitolo XIII</h2><span class=\"etichetta\">traduzione di lavoro</span><div class=\"brano\"><p><strong>A</strong> La natura ha fatto gli uomini così uguali nelle facoltà del corpo e della mente che [...], tutto considerato, la differenza fra uomo e uomo non è tanto grande da permettere a qualcuno di pretendere per sé un vantaggio a cui un altro non possa aspirare quanto lui. Quanto alla forza del corpo, infatti, il più debole ne ha abbastanza per uccidere il più forte, con un inganno nascosto o alleandosi con altri che corrono lo stesso pericolo.</p><p><strong>B</strong> [...] Da questa uguaglianza di capacità nasce un’uguale speranza di raggiungere i nostri fini. Perciò, se due uomini desiderano la stessa cosa e non possono goderne entrambi, diventano nemici; e per raggiungere il loro fine (che è soprattutto la propria conservazione, e a volte soltanto il proprio piacere) cercano di distruggersi o di sottomettersi l’un l’altro.</p><p><strong>C</strong> [...] Contro questa diffidenza reciproca non c’è modo di mettersi al sicuro più ragionevole che giocare d’anticipo: cioè dominare, con la forza o con l’astuzia, quanti più uomini è possibile, finché non si vede nessun altro potere abbastanza grande da metterci in pericolo.</p><p><strong>D</strong> [...] Da ciò è chiaro che, finché gli uomini vivono senza un potere comune che li tenga tutti in soggezione, si trovano in quella condizione che si chiama guerra, e in una guerra di ciascuno contro ciascuno. [...] La natura della guerra non consiste nel combattimento in atto, ma nella disposizione a combattere, nota a tutti, per tutto il tempo in cui non c’è sicurezza del contrario.</p><p><strong>E</strong> [...] Chi ne dubita consideri [...] se stesso: quando si mette in viaggio si arma e cerca di andare ben accompagnato; quando va a dormire chiude a chiave le porte; perfino in casa sua chiude a chiave i bauli; e questo quando sa che ci sono leggi e pubblici ufficiali armati per vendicare ogni torto che gli venga fatto.</p><p><strong>F</strong> [...] I desideri e le altre passioni dell’uomo non sono in se stessi un peccato. E non lo sono nemmeno le azioni che derivano da quelle passioni, finché non si conosce una legge che le vieti: e finché le leggi non sono fatte non si possono conoscere; né si può fare alcuna legge, finché gli uomini non si sono accordati sulla persona che la deve fare.</p></div><p class=\"fonte\">Traduzione dall’edizione inglese del 1651</p></div>";
 
+// il brano sulla LIM: due blocchi per volta, ogni clic copre la pagina precedente
+var LETTURA = (function () {
+  var p = BRANO.match(/<p><strong>[A-F]<\/strong>[\s\S]*?<\/p>/g);
+  var piede = ['Traduzione di lavoro dall’edizione inglese del 1651', '<b>diffidenza</b> · non potersi fidare degli altri &nbsp; <b>giocare d’anticipo</b> · muoversi per primi &nbsp; <b>in soggezione</b> · tenuti a freno da un potere che si teme', 'Leviatano, capitolo XIII'];
+  return '<div style="position:relative;height:100%;min-height:700px">' + [0, 1, 2].map(function (i) {
+    return '<div' + (i ? ' data-f="' + i + '"' : '') + ' style="position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;font-size:34px;line-height:1.38">' +
+      p[2 * i] + p[2 * i + 1] + '<p style="margin-top:auto;font-size:24px;color:#555">' + piede[i] + '</p></div>';
+  }).join('') + '</div>';
+})();
+
 Aula.avvia({
   titolo: "Hobbes: la paura e il patto",
   sottotitolo: 'Filosofia, classe quarta',
@@ -154,22 +164,17 @@ Aula.avvia({
     { // passo 8 · lettura
       titolo: "Il testo di Hobbes",
       minuti: 7,
-      soloTesto: "<p><strong>Thomas Hobbes, <em>Leviatano</em>, capitolo XIII</strong></p><p><strong>diffidenza</strong> · non potersi fidare degli altri<br><strong>giocare d’anticipo</strong> · muoversi per primi<br><strong>in soggezione</strong> · tenuti a freno da un potere che si teme</p>",
+      html: LETTURA,
       dispositivo: BRANO,
-      note: "<ul><li>Lettura ad alta voce, un blocco per studente.</li><li>Chiarisci solo le parole. Il ragionamento lo ricostruiscono da soli.</li></ul>"
+      note: "<ul><li>Lettura ad alta voce, un blocco per studente. Con → compaiono C e D, poi E e F.</li><li>Chiarisci solo le parole. Il ragionamento lo ricostruiscono da soli.</li></ul>"
     },
-    { // passo 9 · allenamento_2
-      titolo: "Esercitazione · La guerra di tutti contro tutti",
-      esercitazione: { titolo: "La guerra di tutti contro tutti", url: 'https://baldassarrefrancesco70.github.io/laboratori_filosofia/addestramento/filosofia_hobbes_guerra_di_tutti.html' },
-      note: "<ul><li>Si lavora da soli: dillo a voce, sulla LIM non è scritto.</li><li>L’esercitazione chiede nome e classe, la lezione no.</li><li>Alla fine tutti tornano alla scheda della lezione.</li></ul>"
-    },
-    { // passo 10 · non_convince
+    { // passo 9 · non_convince
       titolo: "Che cosa non ti convince?",
       minuti: 7,
       attivita: {"id": "non_convince", "tipo": "sondaggio", "lettere": true, "domanda": "Quale passaggio di Hobbes ti convince di meno?", "opzioni": ["Siamo tutti uguali: anche il più debole può uccidere il più forte", "Chi vuole la stessa cosa di un altro ne diventa nemico", "Per mettersi al sicuro conviene muoversi per primi", "Senza un potere comune si è in guerra", "Chiudere a chiave la porta prova che temiamo gli altri"], "coperto": true},
-      note: "<ul><li>1 minuto per votare, 6 per discutere.</li><li>Ascolta una persona per ciascuna delle due opzioni più votate: devono dire se è falsa la premessa o se non segue la conclusione.</li><li>Riprendi qui «gli uomini sono malvagi per natura»: chi l’ha abbinata a un blocco? Il blocco F la esclude.</li><li>Le opzioni seguono l’ordine dei blocchi del brano.</li></ul>"
+      note: "<ul><li>1 minuto per votare, 6 per discutere.</li><li>Ascolta una persona per ciascuna delle due opzioni più votate: devono dire se è falsa la premessa o se non segue la conclusione.</li><li>Se qualcuno dice «gli uomini sono malvagi per natura», torna al blocco F: lo esclude.</li><li>Le opzioni seguono l’ordine dei blocchi del brano.</li></ul>"
     },
-    { // passo 11 · casella_sbagliata
+    { // passo 10 · casella_sbagliata
       titolo: "La casella sbagliata",
       minuti: 10,
       stati: [
@@ -184,13 +189,16 @@ Aula.avvia({
       attivita: {"id": "casella_sbagliata", "tipo": "sondaggio", "lettere": true, "domanda": "Una di queste quattro caselle non corrisponde al testo di Hobbes. Quale?", "opzioni": ["Siamo uguali, senza un potere comune", "Si combatte ogni giorno", "Diritto di natura: usare ogni mezzo per conservare la vita", "Ognuno ha diritto a tutto, niente è giusto o ingiusto"], "testo": BRANO},
       note: "<ul><li>3 minuti per cercare, 2 per votare, 5 per la ripresa.</li><li>Regola: vale solo la risposta con <strong>una frase del testo</strong>.</li><li>Attese. A: blocchi A e D. <strong>B è sbagliata</strong>: la guerra «non consiste nel combattimento in atto» (blocco D). C: blocchi B e C. D: blocco F, dove manca la legge non c’è nulla di vietato.</li><li>La slide falsa non va lasciata alla fine: chiudi sempre con quella giusta.</li></ul>"
     },
+    { // passo 11 · allenamento_2
+      titolo: "Esercitazione · La guerra di tutti contro tutti",
+      esercitazione: { titolo: "La guerra di tutti contro tutti", url: 'https://baldassarrefrancesco70.github.io/laboratori_filosofia/addestramento/filosofia_hobbes_guerra_di_tutti.html' },
+      note: "<ul><li>Si lavora da soli: dillo a voce, sulla LIM non è scritto.</li><li>L’esercitazione chiede nome e classe, la lezione no.</li><li>Alla fine tutti tornano alla scheda della lezione.</li></ul>"
+    },
     { // passo 12 · casa
       titolo: "A casa · Quattro fonti per una slide",
       minuti: 3,
-      soloTesto: "<p><strong>Quattro fonti per una slide.</strong> Riprendi la slide sul patto di Hobbes e scegli tre caselle. Per ognuna scrivi:</p><ol><li>la pagina del manuale;</li><li>una frase di Hobbes, dal brano letto o dal manuale;</li><li>che cosa hai negli appunti.</li></ol><p>Poi segna <strong>una cosa che si trova in una sola fonte</strong>. Tempo: 20 minuti.</p>",
-      dispositivo: "<div class=\"testo-tel\"><p><strong>Quattro fonti per una slide.</strong> Riprendi la slide sul patto di Hobbes e scegli tre caselle. Per ognuna scrivi:</p><ol><li>la pagina del manuale;</li><li>una frase di Hobbes, dal brano letto o dal manuale;</li><li>che cosa hai negli appunti.</li></ol><p>Poi segna <strong>una cosa che si trova in una sola fonte</strong>. Tempo: 20 minuti.</p></div>",
-      slideTelefono: { img: I.freccia_11_0, alt: "ASSOLUTISMO E STATO MODERNO. CONTRATTUALISMO. lo Stato è una creazione artificiale. UN SOLO PATTO UNIONE + SOTTOMISSIONE. ognuno rinuncia al diritto a tutto, se lo fanno anche gli altri. tutto il potere passa a un sovrano, che non firma il patto. firmano gli individui, fra loro. ASSOLUTISMO. il potere del sovrano è irrevocabile indivisibile al di sopra delle leggi. la legge stabilisce che cosa è giusto, anche nella religione pubblica. GIUSPOSITIVISMO. Limite: nessuno rinuncia a difendere la propria vita." },
-      note: "<ul><li>La slide in questione è la 11: mostrala di nuovo se serve, tornando al passo «Il patto e il sovrano».</li><li>La lacuna segnalata vale quanto i rimandi: dice che hanno confrontato davvero.</li><li>Si controlla a campione all’inizio dell’ora 5.</li></ul>"
+      esercitazione: { titolo: "Quattro fonti per una slide", url: 'https://baldassarrefrancesco70.github.io/laboratori_filosofia/addestramento/filosofia_hobbes_quattro_fonti.html' },
+      note: "<ul><li>Si svolge a casa, circa 20 minuti: l’esercitazione chiede nome e classe e registra le risposte.</li><li>La slide sul patto è dentro l’esercitazione.</li><li>La lacuna segnalata vale quanto i rimandi: dice che hanno confrontato davvero.</li><li>Si controlla a campione all’inizio dell’ora 5.</li></ul>"
     }
   ]
 });
