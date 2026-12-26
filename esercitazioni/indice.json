@@ -199,6 +199,17 @@
       ]
     },
     {
+      "labId": "filosofia_hobbes_quattro_fonti",
+      "url": "addestramento/filosofia_hobbes_quattro_fonti.html",
+      "titolo": "Quattro fonti per una slide",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Hobbes: riprendere la slide sul patto e confrontare tre caselle con il manuale, le parole di Hobbes e gli appunti.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_kant_hegel_pace",
       "url": "addestramento/filosofia_kant_hegel_pace.html",
       "titolo": "Chi lo direbbe?",
