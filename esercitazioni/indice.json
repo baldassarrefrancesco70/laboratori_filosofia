@@ -177,6 +177,39 @@
       ]
     },
     {
+      "labId": "filosofia_dichiarazione_1789",
+      "url": "addestramento/filosofia_dichiarazione_1789.html",
+      "titolo": "Chi c’è dietro la Dichiarazione?",
+      "materia": "filosofia",
+      "tipologia": "contestualizzare",
+      "descrizione": "Cinque articoli della Dichiarazione del 1789: riconoscere le idee di Hobbes, Locke, Montesquieu e Rousseau e la parola che le rivela, prima da soli e poi in coppia.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_hobbes_guerra_di_tutti",
+      "url": "addestramento/filosofia_hobbes_guerra_di_tutti.html",
+      "titolo": "La guerra di tutti contro tutti",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Hobbes, Leviatano, cap. XIII: ritrovare nel brano i passaggi del ragionamento, controllare come sono legati fra loro e riconoscere l’evidenza che lo conferma.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_kant_hegel_pace",
+      "url": "addestramento/filosofia_kant_hegel_pace.html",
+      "titolo": "Chi lo direbbe?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Otto frasi sulla guerra e sulla pace fra gli Stati: decidere se le direbbe Kant, Hegel, entrambi o nessuno dei due, poi formulare il loro vero disaccordo.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_locke_che_cosa_resta_mela",
       "url": "addestramento/filosofia_locke_che_cosa_resta_mela.html",
       "titolo": "Che cosa resta della mela?",
@@ -199,6 +232,17 @@
       ]
     },
     {
+      "labId": "filosofia_locke_legge_di_natura",
+      "url": "addestramento/filosofia_locke_legge_di_natura.html",
+      "titolo": "Una legge prima dello Stato",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Locke, Secondo trattato, cap. II: capire il brano sullo stato di natura, trovare la tesi centrale e gli argomenti che la sostengono, poi confrontarlo con Hobbes.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_machiavelli_verita_effettuale",
       "url": "addestramento/filosofia_machiavelli_verita_effettuale.html",
       "titolo": "La verità effettuale",
@@ -210,12 +254,34 @@
       ]
     },
     {
+      "labId": "filosofia_montesquieu_dividere_il_potere",
+      "url": "addestramento/filosofia_montesquieu_dividere_il_potere.html",
+      "titolo": "Dividere il potere?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Montesquieu, Lo spirito delle leggi, libro XI: riconoscere la tesi sulla divisione dei poteri e usarla per costruire un’obiezione a Hobbes.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_quattro_filosofi_stessa_esperienza",
       "url": "addestramento/filosofia_quattro_filosofi_stessa_esperienza.html",
       "titolo": "Quattro filosofi davanti alla stessa esperienza",
       "materia": "filosofia",
       "tipologia": "contestualizzare",
       "descrizione": "A coppie: come interpretano Cartesio, Locke, Hume e Kant la stessa situazione, e quanto è certa la conoscenza in gioco. Risposte in diretta alla LIM.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
+      "labId": "filosofia_rousseau_patto",
+      "url": "addestramento/filosofia_rousseau_patto.html",
+      "titolo": "Cedere tutto, restare liberi",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Rousseau, Il contratto sociale, I, 6: ricostruire con parole proprie problema, soluzione e argomento del patto, poi scegliere fra formulazioni diverse.",
       "anni": [
         "quarta"
       ]
