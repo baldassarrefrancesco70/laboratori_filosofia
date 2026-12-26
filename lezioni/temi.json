@@ -1,0 +1,19 @@
+{
+  "_nota": "Gruppi del portale «Lezioni interattive», nell'ordine in cui compaiono. Per spostare una lezione, sposta il nome del file. Le lezioni non elencate finiscono in «Altre lezioni».",
+  "temi": [
+    { "titolo": "Percorso 1 · Il problema della conoscenza", "file": [
+      "filosofia_hume_sostanza.html", "filosofia_hume_causalita.html", "filosofia_kant_copernicana.html", "filosofia_kant_forme.html", "filosofia_kant_isola.html",
+      "filosofia_gnoseologia_correzione_verifica_a.html", "filosofia_gnoseologia_correzione_verifica_b.html" ] },
+    { "titolo": "Percorso 2 · Politica: perché obbedire?", "file": [
+      "filosofia_perche_obbedire.html", "filosofia_hobbes_patto.html", "filosofia_locke_stato_liberale.html", "filosofia_montesquieu_poteri.html",
+      "filosofia_rousseau_contratto.html", "filosofia_kant_pace.html", "filosofia_hegel_stati.html" ] },
+    { "titolo": "Marx", "file": [ "filosofia_marx_liberalismo.html", "filosofia_marx_capitale.html", "filosofia_marx_correzione_verifica.html" ] },
+    { "titolo": "Popper", "file": [ "filosofia_popper_societa_aperta.html" ] },
+    { "titolo": "Il Settecento", "file": [ "storia_settecento.html" ] },
+    { "titolo": "La Rivoluzione francese e Napoleone", "file": [
+      "storia_rf_1789.html", "storia_rf_convenzione.html", "storia_rf_guerre.html", "storia_rivoluzione_apertura.html", "storia_terrore.html", "storia_napoleone.html" ] },
+    { "titolo": "La rivoluzione russa e l'URSS", "file": [ "storia_rivoluzione_russa.html", "storia_urss_stalin.html" ] },
+    { "titolo": "Dalla guerra alla Costituzione", "file": [
+      "storia_verso_costituente.html", "storia_voto_donne.html", "storia_costituzione_principi.html", "storia_costituzione_genere.html" ] }
+  ]
+}

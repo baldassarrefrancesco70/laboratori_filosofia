@@ -49,19 +49,37 @@
   var annoScolastico = Portale.annoScolastico, codiceSessione = Portale.codiceSessione;
 
   // ------------------------------------------------------------------ elenco lezioni (scelta di anno e disciplina in lib/portale.v1.js)
-  var INDICE = [], CLASSI = {};
+  var INDICE = [], CLASSI = {}, TEMI = [];
   function carica() {
     Promise.all([
       fetch('indice.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('indice.json: HTTP ' + r.status); return r.json(); }),
-      fetch('classi.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('classi.json: HTTP ' + r.status); return r.json(); })
+      fetch('classi.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('classi.json: HTTP ' + r.status); return r.json(); }),
+      // temi e ordine delle lezioni: se il file manca o è sbagliato, l'elenco resta quello dell'indice
+      fetch('temi.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (x) {
       INDICE = x[0].lezioni || []; CLASSI = Portale.classiNorm(x[1]);
+      TEMI = (x[2] && x[2].temi) || []; ordina();
       disegna();
     }).catch(function (e) {
       main.innerHTML = '<div class="msg err">Non riesco a leggere l’elenco delle lezioni (' + esc(e.message) + ').</div>';
     });
   }
 
+  // ogni lezione prende il suo tema e il suo posto da temi.json
+  function ordina() {
+    INDICE.forEach(function (l) {
+      l.tema = TEMI.length; l.posto = 999;
+      TEMI.forEach(function (t, i) { var n = (t.file || []).indexOf(l.file); if (n >= 0) { l.tema = i; l.posto = n; } });
+    });
+    INDICE.sort(function (a, b) { return a.tema - b.tema || a.posto - b.posto || a.file.localeCompare(b.file); });
+  }
+  function gruppi() {
+    return TEMI.map(function (t, i) { return { titolo: t.titolo, filtro: function (l) { return l.tema === i; } }; })
+      .concat([
+        { titolo: TEMI.length ? 'Altre lezioni' : '', filtro: function (l) { return l.tema === TEMI.length && l.uso !== 'correzione'; } },
+        { titolo: 'Correzioni delle verifiche', nome: ['correzione', 'correzioni'], filtro: function (l) { return l.tema === TEMI.length && l.uso === 'correzione'; } }
+      ]);
+  }
   function disegna() {
     main.innerHTML = '';
     main.appendChild(el('p', 'tenue', 'Anno scolastico ' + Portale.AS_LEGGIBILE + '. Scegli anno e disciplina, poi tocca la classe: la lezione si apre con il QR per gli studenti. ' +
@@ -69,10 +87,7 @@
     var c = el('div'); main.appendChild(c);
     Portale.scelta({
       contenitore: c, voci: INDICE, classi: CLASSI, nome: ['lezione', 'lezioni'], chiave: 'portale-lezioni:scelta',
-      gruppi: [
-        { filtro: function (l) { return l.uso !== 'correzione'; } },
-        { titolo: 'Correzioni delle verifiche', nome: ['correzione', 'correzioni'], filtro: function (l) { return l.uso === 'correzione'; } }
-      ],
+      gruppi: gruppi(),
       pulsanti: function (l, elenco) {
         // le correzioni si proiettano soltanto: niente sessione di classe
         if (l.uso === 'correzione') return [{ testo: 'Apri', href: l.file, title: 'Apri la correzione' }];
