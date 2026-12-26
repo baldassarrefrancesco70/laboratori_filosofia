@@ -2,7 +2,7 @@
 """Rigenera lezioni/indice.json (lezioni) e lezioni/indice_quiz.json (quiz, letti dal portale quiz/) leggendo i campi <meta name="portale:..."> e il percorso Firebase
 di ogni lezione in lezioni/*.html. Lo esegue l'azione GitHub «indice-lezioni» a ogni caricamento;
 si può lanciare anche a mano: python3 strumenti/indice_lezioni.py"""
-import json, re, pathlib, sys
+import html, json, re, pathlib, sys
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 CARTELLA = RADICE / 'lezioni'
@@ -11,7 +11,8 @@ PERCORSO = re.compile(r"percorso:\s*['\"]([A-Za-z0-9_]+)['\"]")
 
 def leggi(f, tipologia='lezione'):
     testo = f.read_text(encoding='utf-8')
-    campi = {k.lower(): v for k, v in META.findall(testo)}
+    # unescape: nei meta l'apostrofo può essere scritto &#x27;, e il portale mostra il testo così com'è
+    campi = {k.lower(): html.unescape(v) for k, v in META.findall(testo)}
     if campi.get('tipologia') != tipologia:
         return None
     m = PERCORSO.search(testo)
@@ -47,9 +48,18 @@ def scrivi(nome, chiave, tipologia):
     if senza:
         print('ATTENZIONE, manca portale:classe o percorso in:', ', '.join(senza), file=sys.stderr)
 
+def fuori_posto():
+    # temi.json dice al portale in quale tema e in che ordine mostrare le lezioni
+    temi = json.loads((CARTELLA / 'temi.json').read_text(encoding='utf-8'))['temi']
+    messe = {f for t in temi for f in t['file']}
+    senza = [f.name for f in sorted(CARTELLA.glob('*.html')) if f.name != 'index.html' and leggi(f) and f.name not in messe]
+    if senza:
+        print('::warning::Lezioni da inserire in lezioni/temi.json (ora sono in «Altre lezioni»): ' + ', '.join(senza))
+
 def main():
     scrivi('indice.json', 'lezioni', 'lezione')
     scrivi('indice_quiz.json', 'quiz', 'quiz')
+    fuori_posto()
 
 if __name__ == '__main__':
     main()

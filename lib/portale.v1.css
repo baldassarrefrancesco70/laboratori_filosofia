@@ -28,6 +28,15 @@ button.p:disabled{opacity:.5;cursor:default}
 .po-titolo h2{margin:0;font-size:24px;color:var(--po-scuro)}
 .po-titolo span{color:var(--tenue);font-size:15px}
 
+/* Temi apribili */
+.po-tema{margin-bottom:10px}
+.po-tema summary{cursor:pointer;list-style:none;background:#fff;border:1px solid var(--bordo);border-bottom:3px solid var(--po);padding:12px 14px;margin:0 0 10px}
+.po-tema summary::-webkit-details-marker{display:none}
+.po-tema summary::before{content:'▸';color:var(--po);font-size:20px;align-self:center}
+.po-tema[open] summary::before{content:'▾'}
+.po-tema summary h2{font-size:20px}
+.po-tema summary span{margin-left:auto;white-space:nowrap}
+
 /* Schede compatte */
 .po-voce{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--bordo);border-left:5px solid var(--po);border-radius:0;padding:10px 14px;margin-bottom:8px}
 .po-voce .t{font-weight:700;font-size:17px;line-height:1.3}

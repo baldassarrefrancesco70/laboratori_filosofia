@@ -1,10 +1,10 @@
 {
   "_nota": "Gruppi del portale «Lezioni interattive», nell'ordine in cui compaiono. Per spostare una lezione, sposta il nome del file. Le lezioni non elencate finiscono in «Altre lezioni».",
   "temi": [
-    { "titolo": "Percorso 1 · Il problema della conoscenza", "file": [
+    { "titolo": "Percorso IV_1 · Il problema della conoscenza", "file": [
       "filosofia_hume_sostanza.html", "filosofia_hume_causalita.html", "filosofia_kant_copernicana.html", "filosofia_kant_forme.html", "filosofia_kant_isola.html",
       "filosofia_gnoseologia_correzione_verifica_a.html", "filosofia_gnoseologia_correzione_verifica_b.html" ] },
-    { "titolo": "Percorso 2 · Politica: perché obbedire?", "file": [
+    { "titolo": "Percorso IV_2 · Politica: perché obbedire?", "file": [
       "filosofia_perche_obbedire.html", "filosofia_hobbes_patto.html", "filosofia_locke_stato_liberale.html", "filosofia_montesquieu_poteri.html",
       "filosofia_rousseau_contratto.html", "filosofia_kant_pace.html", "filosofia_hegel_stati.html" ] },
     { "titolo": "Marx", "file": [ "filosofia_marx_liberalismo.html", "filosofia_marx_capitale.html", "filosofia_marx_correzione_verifica.html" ] },
