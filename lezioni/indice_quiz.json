@@ -1,6 +1,14 @@
 {
   "quiz": [
     {
+      "file": "filosofia_politica_due_minuti.html",
+      "titolo": "Due minuti per convincere",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Verifica orale (Filosofia IV): domanda estratta, due minuti per rispondere, un minuto per replicare a un'obiezione, osservazioni dei compagni dal telefono.",
+      "percorso": "lezioni_filosofia_politica_due_minuti"
+    },
+    {
       "file": "filosofia_marx_quiz.html",
       "titolo": "Marx · quiz di riepilogo a squadre",
       "materia": "filosofia",
