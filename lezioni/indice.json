@@ -19,6 +19,14 @@
       "uso": "correzione"
     },
     {
+      "file": "filosofia_hobbes_patto.html",
+      "titolo": "Hobbes: la paura e il patto",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): Grozio e il diritto naturale, lo stato di natura e il patto in Hobbes, lettura del Leviatano, XIII.",
+      "percorso": "lezioni_filosofia_hobbes_patto"
+    },
+    {
       "file": "filosofia_hume_causalita.html",
       "titolo": "Domani sorgerà il sole? Hume e la causalità",
       "materia": "filosofia",
@@ -57,6 +65,22 @@
       "classe": "quarta",
       "descrizione": "Lezione interattiva (Filosofia IV): fenomeno e noumeno, la metafora dell'isola e quella della colomba, le idee della ragione e la loro funzione regolativa, il nuovo concetto di metafisica, tre modi di guardare il problema della conoscenza.",
       "percorso": "lezioni_filosofia_kant_isola"
+    },
+    {
+      "file": "filosofia_locke_stato_liberale.html",
+      "titolo": "Locke: diritti prima dello Stato",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): diritti naturali, consenso e resistenza in Locke, tolleranza, confronto con Hobbes.",
+      "percorso": "lezioni_filosofia_locke_stato_liberale"
+    },
+    {
+      "file": "filosofia_perche_obbedire.html",
+      "titolo": "Perché obbedire? Machiavelli e il potere",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): perché obbediamo allo Stato, potere di fatto e potere legittimo, Machiavelli e l'autonomia della politica.",
+      "percorso": "lezioni_filosofia_perche_obbedire"
     },
     {
       "file": "filosofia_marx_capitale.html",
