@@ -388,5 +388,6 @@ a.disp-invia{display:block;text-align:center;text-decoration:none}
 .disp-zoom div{position:absolute;inset:0;overflow:auto;display:flex}
 .disp-zoom img{display:block;width:max(100vw,calc(80vh*16/9));height:auto;flex:none;margin:auto 0}
 .disp-zoom button{position:fixed;right:14px;bottom:18px;font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:#fff;color:#222}
+.sl-coperta .abb-riga{font-size:32px}.sl-coperta .abb-legenda,.sl-coperta .abb-atteso{font-size:26px}
 /* i nomi sl-… evitano conflitti con gli stili scritti nelle singole lezioni */
 @media (prefers-reduced-motion:reduce){.sl-stati .aula-slide,.sl-sopra,.sl-eti,.sl-lett,.sl-conteggio{transition:none!important}}
