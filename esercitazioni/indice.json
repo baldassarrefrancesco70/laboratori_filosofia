@@ -199,6 +199,17 @@
       ]
     },
     {
+      "labId": "filosofia_hobbes_leggere_il_gigante",
+      "url": "addestramento/filosofia_hobbes_leggere_il_gigante.html",
+      "titolo": "Leggere il gigante",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Il frontespizio del Leviatano (1651): collegare quattro dettagli alle idee di Hobbes nelle slide, leggere le due colonne e trovare l’idea che l’immagine lascia fuori.",
+      "anni": [
+        "quarta"
+      ]
+    },
+    {
       "labId": "filosofia_hobbes_quattro_fonti",
       "url": "addestramento/filosofia_hobbes_quattro_fonti.html",
       "titolo": "Quattro fonti per una slide",
