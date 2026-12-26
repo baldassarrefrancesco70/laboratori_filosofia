@@ -19,6 +19,14 @@
       "uso": "correzione"
     },
     {
+      "file": "filosofia_hegel_stati.html",
+      "titolo": "Hegel: nessun giudice sopra gli Stati",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): Hegel, la sovranità e il senso della guerra; Kant e Hegel a confronto; ritorno alla domanda del percorso.",
+      "percorso": "lezioni_filosofia_hegel_stati"
+    },
+    {
       "file": "filosofia_hobbes_patto.html",
       "titolo": "Hobbes: la paura e il patto",
       "materia": "filosofia",
@@ -67,6 +75,14 @@
       "percorso": "lezioni_filosofia_kant_isola"
     },
     {
+      "file": "filosofia_kant_pace.html",
+      "titolo": "Kant: la pace fra gli Stati",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): il patto può funzionare anche fra gli Stati? Kant e la pace perpetua.",
+      "percorso": "lezioni_filosofia_kant_pace"
+    },
+    {
       "file": "filosofia_locke_stato_liberale.html",
       "titolo": "Locke: diritti prima dello Stato",
       "materia": "filosofia",
@@ -75,12 +91,28 @@
       "percorso": "lezioni_filosofia_locke_stato_liberale"
     },
     {
+      "file": "filosofia_montesquieu_poteri.html",
+      "titolo": "Dividere il potere",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): il pensiero politico illuminista e la divisione dei poteri in Montesquieu.",
+      "percorso": "lezioni_filosofia_montesquieu_poteri"
+    },
+    {
       "file": "filosofia_perche_obbedire.html",
       "titolo": "Perché obbedire? Machiavelli e il potere",
       "materia": "filosofia",
       "classe": "quarta",
       "descrizione": "Lezione interattiva (Filosofia IV): perché obbediamo allo Stato, potere di fatto e potere legittimo, Machiavelli e l'autonomia della politica.",
       "percorso": "lezioni_filosofia_perche_obbedire"
+    },
+    {
+      "file": "filosofia_rousseau_contratto.html",
+      "titolo": "Rousseau: un altro patto",
+      "materia": "filosofia",
+      "classe": "quarta",
+      "descrizione": "Lezione interattiva (Filosofia IV): natura e disuguaglianza, il contratto sociale e la volontà generale in Rousseau, i filosofi e la Dichiarazione del 1789.",
+      "percorso": "lezioni_filosofia_rousseau_contratto"
     },
     {
       "file": "filosofia_marx_capitale.html",
