@@ -445,6 +445,28 @@
       ]
     },
     {
+      "labId": "filosofia_horkheimer_preda",
+      "url": "addestramento/filosofia_horkheimer_preda.html",
+      "titolo": "Il mondo come una preda",
+      "materia": "filosofia",
+      "tipologia": "analizzare",
+      "descrizione": "Horkheimer, Eclissi della ragione: capire le parole del brano, trovarne la tesi e scegliere l’obiezione che la mette in difficoltà.",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_kuhn_urano",
+      "url": "addestramento/filosofia_kuhn_urano.html",
+      "titolo": "Urano non segue i calcoli",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Il caso di Urano e di Nettuno: raccontarlo con i concetti di Kuhn, trovare l’obiezione che colpisce Popper e poi difenderlo.",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
       "labId": "filosofia_marx_dialettica_casa",
       "url": "addestramento/filosofia_marx_dialettica_casa.html",
       "titolo": "Rimetti la dialettica sui piedi (versione a casa)",
@@ -462,6 +484,28 @@
       "materia": "filosofia",
       "tipologia": "analizzare",
       "descrizione": "Marx, Prefazione del 1859: ricostruire lo schema del materialismo storico, applicarlo alla prima rivoluzione industriale e trovarne il limite. Determina o condiziona?",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_popper_falsificabile",
+      "url": "addestramento/filosofia_popper_falsificabile.html",
+      "titolo": "Falsificabile o no?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Otto affermazioni da classificare con il criterio di Popper, tre osservazioni da trovare e un astrologo a cui rispondere, con una domanda aperta finale.",
+      "anni": [
+        "quinta"
+      ]
+    },
+    {
+      "labId": "filosofia_sociologia_voto",
+      "url": "addestramento/filosofia_sociologia_voto.html",
+      "titolo": "Perché si vota sempre meno?",
+      "materia": "filosofia",
+      "tipologia": "argomentare",
+      "descrizione": "Nove frasi sull’astensione da attribuire a Durkheim, Pareto o Weber, due confronti fra i loro metodi e una domanda aperta.",
       "anni": [
         "quinta"
       ]
